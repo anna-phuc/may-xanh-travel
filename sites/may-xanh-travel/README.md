@@ -12,7 +12,7 @@ Ba hãng bay là hư cấu (Sao Mai Air, Lam Sơn Airlines, Biển Xanh Jet); d�
 
 ## Demo
 
-- Bản tĩnh (Vercel, chỉ xem giao diện + nội dung): `<điền link https://<project>.vercel.app sau khi deploy>`
+- Bản tĩnh (Vercel, chỉ xem giao diện + nội dung): https://may-xanh-travel.vercel.app/
 - Video bản WordPress đầy đủ (tìm chuyến → hành khách → thanh toán sandbox → xác nhận + vé PDF → tra cứu → admin):
   `<điền link video sau khi quay>`
 - Case study 1 trang: [`docs/CASE-STUDY.md`](docs/CASE-STUDY.md)

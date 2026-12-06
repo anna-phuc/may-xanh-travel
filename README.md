@@ -4,7 +4,7 @@ Domestic flight booking (Vietnamese, VND) – custom booking plugin on Kadence +
 
 Portfolio demo website – not a real business. All people and companies on the site are fictional.
 
-- **Live static preview (Vercel):** _add the link after the first deploy_
+- **Live static preview (Vercel):** https://may-xanh-travel.vercel.app/
 - **Full case study, features and screenshots:** [sites/may-xanh-travel/README.md](sites/may-xanh-travel/README.md)
 
 ## What is in this repository
