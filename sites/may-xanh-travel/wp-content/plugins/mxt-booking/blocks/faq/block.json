@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mxt/faq",
+	"title": "Câu hỏi thường gặp",
+	"category": "mxt",
+	"icon": "editor-help",
+	"description": "Danh sách câu hỏi mở/đóng (khối con \"Câu hỏi\"); trang chủ tự sinh JSON-LD FAQPage.",
+	"keywords": [
+		"faq",
+		"hỏi đáp"
+	],
+	"textdomain": "mxt",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "Câu hỏi thường gặp"
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": true
+	},
+	"example": {
+		"attributes": {},
+		"innerBlocks": [
+			{
+				"name": "mxt/faq-item",
+				"attributes": {
+					"question": "Vé điện tử gửi khi nào?",
+					"answer": "Ngay sau khi thanh toán, qua email.",
+					"open": true
+				}
+			},
+			{
+				"name": "mxt/faq-item",
+				"attributes": {
+					"question": "Làm sao để tra cứu đặt chỗ?",
+					"answer": "Nhập mã đặt chỗ 6 ký tự và email."
+				}
+			}
+		]
+	},
+	"editorScript": "mxt-blocks",
+	"editorStyle": "mxt-blocks-editor"
+}

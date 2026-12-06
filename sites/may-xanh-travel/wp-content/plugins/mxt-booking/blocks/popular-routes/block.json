@@ -1,0 +1,56 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mxt/popular-routes",
+	"title": "Đường bay phổ biến",
+	"category": "mxt",
+	"icon": "location-alt",
+	"description": "Tiêu đề, mô tả, liên kết và thẻ tuyến kèm giá thấp nhất 60 ngày (tự tính từ lịch bay).",
+	"keywords": [
+		"tuyến",
+		"giá",
+		"routes"
+	],
+	"textdomain": "mxt",
+	"attributes": {
+		"layout": {
+			"type": "string",
+			"default": "grid"
+		},
+		"heading": {
+			"type": "string",
+			"default": "Đường bay phổ biến"
+		},
+		"intro": {
+			"type": "string",
+			"default": "Giá thấp nhất trong 60 ngày tới cho 1 người lớn, hạng Phổ thông, đã gồm thuế phí."
+		},
+		"moreText": {
+			"type": "string",
+			"default": "Xem tất cả chuyến"
+		},
+		"moreUrl": {
+			"type": "string",
+			"default": "/tim-chuyen/"
+		},
+		"limit": {
+			"type": "integer",
+			"default": 8
+		},
+		"from": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": true
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "mxt-blocks",
+	"editorStyle": "mxt-blocks-editor"
+}

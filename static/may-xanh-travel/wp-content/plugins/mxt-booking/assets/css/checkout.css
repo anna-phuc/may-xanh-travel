@@ -1,0 +1,211 @@
+/*
+ * Mây Xanh Booking – trang Thanh toán (WooCommerce checkout classic) và trang Xác nhận (T12–T16).
+ * Theo design/wireframes/checkout.html + confirmation.html. Dùng biến trong forms.css. Chữ ≥ 16 px, vùng chạm ≥ 44 px.
+ */
+
+/* ---------- Dải demo + lưới ---------- */
+.mxt-ui .mxt-demo-band { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 16px 0 0; padding: 10px 16px; background: var(--mxt-warn-bg); color: var(--mxt-warn); border: 1px solid #ffd699; border-radius: var(--mxt-r-md); font-size: 16px; font-weight: 600; text-align: center; }
+.mxt-ui .mxt-demo-band .mxt-ic { width: 20px; height: 20px; }
+.mxt-co-page { padding-bottom: 64px; }
+.mxt-co-page .mxt-co-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.mxt-co-page .mxt-co-grid > * { min-width: 0; margin: 0; }
+@media (min-width: 1024px) {
+	.mxt-co-page .mxt-co-grid { grid-template-columns: minmax(0, 1fr) 380px; column-gap: 32px; }
+	.mxt-co-page .mxt-co-grid > * { grid-column: 1; }
+	.mxt-co-page .mxt-co-grid > .mxt-co-sum { grid-column: 2; grid-row: 1 / span 4; position: sticky; top: 96px; }
+}
+.mxt-co-page .mxt-co-sum:empty { display: none; }
+.mxt-co-page .mxt-co-sum .mxt-mob-sum { margin: 0; }
+.mxt-co-page .mxt-co-sum .mxt-desk-sum { position: static; }
+.mxt-ui .mxt-disc .r dt, .mxt-ui .mxt-disc .r dd, .mxt-ui .mxt-disc-r dt, .mxt-ui .mxt-disc-r dd { color: var(--mxt-ok); font-weight: 600; }
+
+/* ---------- Thẻ chung ---------- */
+.mxt-co-page .woocommerce-billing-fields, .mxt-co-page form.checkout #order_review, .mxt-ui .mxt-card {
+	padding: 20px; background: #fff; border: 1px solid var(--mxt-border); border-radius: var(--mxt-r-md); box-shadow: var(--mxt-sh);
+}
+.mxt-co-page h3, .mxt-co-page h2.mxt-pay-h, .mxt-ui .mxt-card h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 20px; }
+.mxt-co-page #order_review_heading, .mxt-co-page .woocommerce-form-coupon-toggle, .mxt-co-page #customer_details .col-2 { display: none; }
+.mxt-co-page #customer_details, .mxt-co-page #customer_details .col-1 { float: none; width: 100%; margin: 0; padding: 0; }
+.mxt-co-page #customer_details::before, .mxt-co-page #customer_details::after { display: none; }
+
+/* ---------- Trường người liên hệ ---------- */
+.mxt-co-page .woocommerce-billing-fields__field-wrapper { display: grid; gap: 0 20px; }
+@media (min-width: 768px) { .mxt-co-page .woocommerce-billing-fields__field-wrapper { grid-template-columns: 1fr 1fr; } }
+.mxt-co-page .woocommerce-billing-fields__field-wrapper .form-row { float: none; width: auto; margin: 0 0 16px; padding: 0; }
+.mxt-co-page .woocommerce-billing-fields__field-wrapper .form-row-wide { grid-column: 1 / -1; }
+.mxt-co-page .form-row label { display: block; margin: 0 0 6px; font-size: 16px; font-weight: 600; line-height: 1.35; }
+.mxt-co-page .form-row .required { color: var(--mxt-err); text-decoration: none; border: 0; }
+.mxt-co-page .form-row input.input-text, .mxt-co-page .checkout_coupon input.input-text {
+	display: block; width: 100%; min-height: 52px; margin: 0; padding: 0 16px;
+	border: 1px solid var(--mxt-border-strong); border-radius: var(--mxt-r-sm); background: #fff; box-shadow: none;
+	color: var(--mxt-text); font: inherit; font-size: 17px; line-height: 1.4;
+}
+.mxt-co-page .form-row input.input-text:focus, .mxt-co-page .checkout_coupon input.input-text:focus { outline: 3px solid var(--mxt-text); outline-offset: 2px; border-color: var(--mxt-text); }
+.mxt-co-page .form-row.woocommerce-invalid input.input-text { border: 2px solid var(--mxt-err); }
+.mxt-co-page .checkout-inline-error-message { margin: 6px 0 0; color: var(--mxt-err); font-size: 16px; font-weight: 500; }
+
+/* ---------- Form WooCommerce: bỏ float/50% của Kadence, mọi khối rộng hết cột trái ---------- */
+.mxt-co-page form.checkout { display: grid; gap: 20px; margin: 0; }
+.mxt-co-page form.checkout::before, .mxt-co-page form.checkout::after { content: none; }
+.mxt-co-page form.checkout #order_review, .mxt-co-page form.checkout .woocommerce-checkout-review-order { float: none; width: 100%; margin: 0; padding: 20px; }
+.mxt-co-page .woocommerce-billing-fields h3 { margin-top: 0; }
+.mxt-co-page .woocommerce-privacy-policy-text p { margin: 0 0 16px; font-size: 16px; color: var(--mxt-muted); }
+
+/* ---------- Mã giảm giá: thẻ riêng, form một hàng ---------- */
+.mxt-co-page .mxt-coupon .mxt-muted { margin: 0 0 12px; font-size: 16px; }
+.mxt-co-page form.checkout_coupon { display: flex !important; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin: 0; padding: 0; border: 0; border-radius: 0; } /* luôn hiện (checkout.js ẩn bằng style nội tuyến) */
+.mxt-co-page .mxt-coupon-field { flex: 1 1 120px; min-width: 0; }
+.mxt-co-page .checkout_coupon input.input-text { text-transform: uppercase; }
+.mxt-co-page .checkout_coupon input.has-error { border: 2px solid var(--mxt-err); }
+.mxt-co-page .checkout_coupon .coupon-error-notice { display: block; margin: 6px 0 0; color: var(--mxt-err); font-size: 16px; font-weight: 500; }
+.mxt-co-page .checkout_coupon button.button { flex: none; min-height: 52px; padding: 0 22px; border: 0; border-radius: var(--mxt-r-sm); background: var(--mxt-primary); color: #fff; font: inherit; font-size: 17px; font-weight: 700; }
+.mxt-co-page .checkout_coupon button.button:hover, .mxt-co-page .checkout_coupon button.button:focus { background: var(--mxt-primary-dark); color: #fff; }
+.mxt-co-page .mxt-coupon > .woocommerce-message, .mxt-co-page .mxt-coupon > .woocommerce-info { display: none; } /* đã có dòng "Đã áp dụng mã…" */
+.mxt-co-page .mxt-coupon-applied:empty { display: none; }
+.mxt-co-page .mxt-coupon-applied .mxt-alert { margin: 12px 0 0; }
+.mxt-co-page .mxt-coupon-applied a { color: inherit; font-weight: 700; }
+
+/* ---------- Phương thức thanh toán ---------- */
+.mxt-co-page #payment ul.payment_methods { margin: 0 0 16px; padding: 0; border: 0; list-style: none; }
+.mxt-co-page #payment ul.payment_methods::before { content: none; }
+.mxt-co-page #payment ul.payment_methods li { position: relative; margin: 0 0 12px; padding: 14px 16px; border: 1px solid var(--mxt-border); border-radius: var(--mxt-r-md); background: #fff; line-height: 1.45; }
+.mxt-co-page #payment ul.payment_methods li:has(input:checked) { border: 2px solid var(--mxt-primary); background: var(--mxt-sky-pale); }
+.mxt-co-page #payment ul.payment_methods li input { width: 22px; height: 22px; margin: 0 10px 0 0; vertical-align: middle; accent-color: var(--mxt-primary); }
+.mxt-co-page #payment ul.payment_methods li.wc_payment_method > label { display: inline; margin: 0; padding: 0; border: 0; background: none; font-size: 17px; font-weight: 700; cursor: pointer; }
+.mxt-co-page #payment ul.payment_methods li.wc_payment_method > label::before { content: none; } /* chấm tròn giả của Kadence – đã có radio thật */
+.mxt-co-page #payment ul.payment_methods li.wc_payment_method input[type=radio]:first-child:checked + label { border: 0; background: none; }
+.mxt-co-page #payment { margin: 0; padding: 0; background: none; border: 0; border-radius: 0; }
+.mxt-co-page #payment ul.payment_methods li.wc_payment_method > input[type=radio]:first-child { position: static !important; clip: auto; }
+/* BUG-023: vùng bấm chọn phương thức thanh toán ≥ 44 px ở mọi khung – thẻ là hàng flex, nhãn chiếm phần còn lại của hàng
+   (cao 44) nên bấm vào khoảng trống của hàng vẫn chọn được; padding dọc giảm tương ứng để thẻ giữ nguyên chiều cao (≈ 50 px). */
+.mxt-co-page #payment ul.payment_methods li.wc_payment_method { display: flex; flex-wrap: wrap; align-items: center; padding-top: 3px; padding-bottom: 3px; }
+.mxt-co-page #payment ul.payment_methods li.wc_payment_method > input[type=radio]:first-child { flex: none; }
+.mxt-co-page #payment ul.payment_methods li.wc_payment_method > label { display: flex; flex: 1 1 0; align-items: center; min-width: 0; min-height: 44px; }
+.mxt-co-page #payment ul.payment_methods li.wc_payment_method > div.payment_box { flex: 0 0 100%; margin: 0 0 11px; }
+.mxt-co-page #payment .woocommerce-terms-and-conditions-wrapper { margin: 0; }
+.mxt-co-page .mxt-pay-h { margin: 0 0 12px; }
+.mxt-co-page #payment div.payment_box { margin: 6px 0 0; padding: 0 0 0 32px; background: none; color: var(--mxt-muted); font-size: 16px; }
+.mxt-co-page #payment div.payment_box::before { content: none; }
+.mxt-co-page #payment div.payment_box p { margin: 0; }
+.mxt-co-page #payment .place-order { margin: 0; padding: 0; }
+.mxt-co-page .mxt-gw-off { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 16px; padding: 14px 16px; border: 1px solid var(--mxt-border); border-radius: var(--mxt-r-md); background: var(--mxt-bg); color: var(--mxt-muted); font-size: 16px; }
+.mxt-co-page .mxt-gw-off strong { color: var(--mxt-muted); }
+.mxt-co-page .mxt-trust { display: grid; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; font-size: 16px; color: var(--mxt-muted); }
+@media (min-width: 768px) { .mxt-co-page .mxt-trust { grid-template-columns: repeat(3, 1fr); } }
+.mxt-co-page .mxt-trust li { display: flex; gap: 8px; align-items: flex-start; margin: 0; }
+.mxt-co-page .mxt-trust .mxt-ic { width: 20px; height: 20px; color: var(--mxt-primary); margin-top: 2px; }
+.mxt-co-page #place_order { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; padding: 0 24px; border: 0; border-radius: var(--mxt-r-sm); background: var(--mxt-cta); color: var(--mxt-text); font: inherit; font-size: 17px; font-weight: 700; float: none; }
+.mxt-co-page #place_order:hover, .mxt-co-page #place_order:focus { background: var(--mxt-cta-hover); color: var(--mxt-text); }
+.mxt-co-page #place_order[disabled] { background: #e3eaf3; color: #4a5d73; cursor: not-allowed; }
+.mxt-co-page .woocommerce-NoticeGroup, .mxt-co-page .woocommerce-error, .mxt-co-page .woocommerce-message, .mxt-co-page .woocommerce-info { font-size: 16px; }
+.mxt-co-page .blockUI.blockOverlay { border-radius: var(--mxt-r-md); }
+
+/* ---------- Trang xác nhận ---------- */
+.mxt-conf { padding-bottom: 64px; }
+.mxt-ui .mxt-card { margin: 0 0 20px; }
+.mxt-ui .mxt-card h2 .mxt-ic { color: var(--mxt-primary); }
+.mxt-ui .mxt-card-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 0 0 12px; }
+.mxt-ui .mxt-card-h h2 { margin: 0; }
+.mxt-ui .mxt-conf-status { margin-top: 24px; padding: 32px 20px; text-align: center; }
+.mxt-ui .mxt-conf-status h1 { margin: 12px 0 8px; font-size: 28px; }
+@media (min-width: 1024px) { .mxt-ui .mxt-conf-status h1 { font-size: 32px; } }
+.mxt-ui .mxt-conf-ic { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: var(--mxt-ok-bg); color: var(--mxt-ok); }
+.mxt-ui .mxt-conf-ic .mxt-ic { width: 32px; height: 32px; stroke-width: 2.25; }
+.mxt-ui .is-pending .mxt-conf-ic { background: var(--mxt-warn-bg); color: var(--mxt-warn); }
+.mxt-ui .is-cancelled .mxt-conf-ic { background: var(--mxt-err-bg); color: var(--mxt-err); }
+.mxt-ui .mxt-conf-status .mxt-muted { margin: 0 0 6px; }
+.mxt-ui .mxt-ref { display: inline-block; margin: 0 0 12px; padding: 8px 20px 8px calc(20px + .18em); border-radius: var(--mxt-r-md); background: var(--mxt-sky-pale); font-size: 40px; font-weight: 700; letter-spacing: .18em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.mxt-ui .mxt-conf-text { max-width: 560px; margin: 0 auto 16px; color: var(--mxt-muted); }
+.mxt-ui .mxt-conf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; }
+.mxt-ui .mxt-badge-ok { background: var(--mxt-ok-bg); color: var(--mxt-ok); }
+.mxt-ui .mxt-badge-warn { background: var(--mxt-warn-bg); color: var(--mxt-warn); }
+.mxt-ui .mxt-badge-err { background: var(--mxt-err-bg); color: var(--mxt-err); }
+.mxt-ui .mxt-badge .mxt-ic { width: 18px; height: 18px; }
+.mxt-ui .mxt-conf .mxt-layout { padding-top: 4px; }
+.mxt-ui .mxt-timeline { margin: 0; padding: 0 0 0 24px; list-style: none; border-left: 2px solid var(--mxt-border); }
+.mxt-ui .mxt-timeline li { position: relative; margin: 0 0 16px; }
+.mxt-ui .mxt-timeline li:last-child { margin-bottom: 0; }
+.mxt-ui .mxt-timeline li::before { content: ""; position: absolute; left: -32px; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: var(--mxt-primary); }
+.mxt-ui .mxt-timeline strong { display: block; font-size: 19px; font-variant-numeric: tabular-nums; }
+.mxt-ui .mxt-timeline span { display: block; color: var(--mxt-muted); font-size: 16px; }
+.mxt-ui .mxt-tbl-wrap { overflow-x: auto; }
+.mxt-ui .mxt-tbl { width: 100%; min-width: 420px; border-collapse: collapse; font-size: 16px; }
+.mxt-ui .mxt-tbl th { padding: 12px; background: var(--mxt-alt); text-align: left; font-weight: 700; }
+.mxt-ui .mxt-tbl td { padding: 12px; border-bottom: 1px solid var(--mxt-border); }
+.mxt-ui .mxt-qr { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 20px; border: 1px dashed var(--mxt-border-strong); border-radius: var(--mxt-r-md); background: #fff; }
+.mxt-ui .mxt-qr figure { margin: 0; text-align: center; }
+.mxt-ui .mxt-qr img { display: block; width: 160px; height: 160px; padding: 6px; border: 1px solid var(--mxt-border); background: #fff; }
+.mxt-ui .mxt-qr figcaption { margin-top: 6px; font-size: 16px; color: var(--mxt-muted); }
+.mxt-ui .mxt-qr .mxt-dl { flex: 1 1 240px; margin: 0; }
+.mxt-ui .mxt-qr .mxt-dl dd { white-space: normal; }
+.mxt-ui .mxt-pay .mxt-hint { margin-top: 12px; }
+.mxt-ui .mxt-qr .mxt-dl dt { flex: none; white-space: nowrap; }
+
+/* Thanh tổng tiền bám đáy ở trang thanh toán (< 1024 px; .mxt-buybar dùng chung trong forms.css) – T20. */
+@media (max-width: 1023px) {
+	.mxt-co-page.has-co-buybar { padding-bottom: 104px; }
+}
+
+/* Bảng hành khách trang xác nhận: < 560 px xếp chồng từng hành khách (nhãn từ data-label), không cuộn ngang (QC r1 BUG-005). */
+.mxt-site .mxt-ui table.mxt-tbl.mxt-tbl--stack { position: relative; min-width: 0; }
+@media (max-width: 559px) {
+	.mxt-ui .mxt-tbl--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+	.mxt-site .mxt-ui table.mxt-tbl--stack, .mxt-site .mxt-ui table.mxt-tbl--stack tbody, .mxt-site .mxt-ui table.mxt-tbl--stack tr { display: block; width: 100%; }
+	.mxt-site .mxt-ui table.mxt-tbl--stack tr { padding: 10px 0; border-bottom: 1px solid var(--mxt-border); }
+	.mxt-site .mxt-ui table.mxt-tbl--stack tr:last-child { border-bottom: 0; }
+	.mxt-site .mxt-ui table.mxt-tbl--stack td { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; padding: 4px 0; border: 0; overflow-wrap: anywhere; }
+	.mxt-site .mxt-ui table.mxt-tbl--stack td::before { content: attr(data-label); font-weight: 600; color: var(--mxt-muted); }
+}
+
+/* ---------- Tài khoản WooCommerce /tai-khoan/ (QC r2 BUG-019, BUG-020) ----------
+   < 1024 px: H1 → thẻ menu (tên khách + các tab dạng viên thuốc xuống dòng) → nội dung, cùng lề trái.
+   ≥ 1024 px: menu cột trái 260 px (dính khi cuộn), nội dung cột phải; H1 trải hai cột. Thay float 30/70 + menu phải của Kadence. */
+.mxt-site.woocommerce-account .woocommerce:has(> .account-navigation-wrap) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.mxt-site.woocommerce-account .woocommerce:has(> .account-navigation-wrap)::before,
+.mxt-site.woocommerce-account .woocommerce:has(> .account-navigation-wrap)::after { display: none; }
+.mxt-site.woocommerce-account .woocommerce > .mxt-page-head { grid-column: 1 / -1; margin: 0; }
+.mxt-site.woocommerce-account .woocommerce > .account-navigation-wrap {
+	float: none; width: auto; margin: 0; padding: 12px; border: 1px solid var(--mxt-border); border-radius: var(--mxt-r-md);
+	background: #fff; box-shadow: var(--mxt-sh);
+}
+.mxt-site.woocommerce-account .woocommerce > .woocommerce-MyAccount-content { float: none; width: auto; min-width: 0; margin: 0; padding: 0; }
+.mxt-site.woocommerce-account .woocommerce > .woocommerce-MyAccount-content > :first-child:not(.woocommerce-notices-wrapper),
+.mxt-site.woocommerce-account .woocommerce > .woocommerce-MyAccount-content > .woocommerce-notices-wrapper:empty + * { margin-top: 0; }
+.mxt-site.woocommerce-account .account-navigation-wrap .mxt-acc-user {
+	display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 4px 4px 12px; border-bottom: 1px solid var(--mxt-border); line-height: 1.4;
+}
+.mxt-site.woocommerce-account .account-navigation-wrap .mxt-acc-user .mxt-ic { width: 24px; height: 24px; color: var(--mxt-primary); }
+.mxt-site.woocommerce-account .account-navigation-wrap .mxt-acc-hi { color: var(--mxt-muted); }
+.mxt-site.woocommerce-account .account-navigation-wrap .woocommerce-MyAccount-navigation ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.mxt-site.woocommerce-account .account-navigation-wrap .woocommerce-MyAccount-navigation li { margin: 0; padding: 0; }
+.mxt-site.woocommerce-account .account-navigation-wrap .woocommerce-MyAccount-navigation li a,
+.mxt-site.woocommerce-account .account-navigation-wrap .woocommerce-MyAccount-navigation li:hover a {
+	display: flex; align-items: center; min-height: 44px; margin: 0; padding: 0 16px; border: 1px solid var(--mxt-border-strong); border-radius: 999px;
+	background: #fff; color: var(--mxt-text); font-size: 16px; font-weight: 600; line-height: 1.3; text-decoration: none;
+}
+.mxt-site.woocommerce-account .account-navigation-wrap .woocommerce-MyAccount-navigation li:hover a { border-color: var(--mxt-primary); color: var(--mxt-primary-dark); }
+.mxt-site.woocommerce-account .account-navigation-wrap .woocommerce-MyAccount-navigation li.is-active a,
+.mxt-site.woocommerce-account .account-navigation-wrap .woocommerce-MyAccount-navigation li.is-active a:hover {
+	border-color: var(--mxt-primary); background: var(--mxt-primary); color: #fff; font-weight: 700;
+}
+@media (min-width: 1024px) {
+	.mxt-site.woocommerce-account .woocommerce:has(> .account-navigation-wrap) { grid-template-columns: 260px minmax(0, 1fr); column-gap: 40px; row-gap: 24px; align-items: start; }
+	.mxt-site.woocommerce-account .woocommerce > .account-navigation-wrap { position: sticky; top: 96px; }
+	.mxt-site.woocommerce-account .account-navigation-wrap .woocommerce-MyAccount-navigation ul { display: block; }
+	.mxt-site.woocommerce-account .account-navigation-wrap .woocommerce-MyAccount-navigation li + li { margin-top: 2px; }
+	.mxt-site.woocommerce-account .account-navigation-wrap .woocommerce-MyAccount-navigation li a,
+	.mxt-site.woocommerce-account .account-navigation-wrap .woocommerce-MyAccount-navigation li:hover a {
+		min-height: 48px; padding: 0 12px; border: 0; border-left: 4px solid transparent; border-radius: 0 var(--mxt-r-sm) var(--mxt-r-sm) 0;
+	}
+	.mxt-site.woocommerce-account .account-navigation-wrap .woocommerce-MyAccount-navigation li:hover a { background: var(--mxt-alt); border-left-color: var(--mxt-border-strong); }
+	.mxt-site.woocommerce-account .account-navigation-wrap .woocommerce-MyAccount-navigation li.is-active a,
+	.mxt-site.woocommerce-account .account-navigation-wrap .woocommerce-MyAccount-navigation li.is-active a:hover {
+		border-left-color: var(--mxt-primary); background: var(--mxt-sky-pale); color: var(--mxt-primary-dark);
+	}
+}
+/* Vùng chạm ≥ 44 px: nút Woo trong tài khoản ("Xem", "Lưu địa chỉ", "Lưu thay đổi", "Thanh toán"…) và ô chọn, cao bằng ô nhập 48 px. */
+.mxt-site.woocommerce-account .woocommerce .button,
+.mxt-site.woocommerce-account .woocommerce button.button {
+	display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding-top: 0; padding-bottom: 0; line-height: 1.3;
+}
+.mxt-site.woocommerce-account .woocommerce form select { min-height: 48px; }

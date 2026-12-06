@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mxt/search-form",
+	"title": "Form tìm chuyến",
+	"category": "mxt",
+	"icon": "search",
+	"description": "Form tìm chuyến bay (một chiều/khứ hồi, điểm đi/đến, ngày, số khách). Ghi chú và chữ nút sửa trực tiếp.",
+	"keywords": [
+		"tìm chuyến",
+		"search"
+	],
+	"textdomain": "mxt",
+	"attributes": {
+		"compact": {
+			"type": "boolean",
+			"default": false
+		},
+		"note": {
+			"type": "string",
+			"default": "Giá hiển thị đã gồm thuế phí"
+		},
+		"buttonText": {
+			"type": "string",
+			"default": "Tìm chuyến bay"
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": true
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "mxt-blocks",
+	"editorStyle": "mxt-blocks-editor"
+}

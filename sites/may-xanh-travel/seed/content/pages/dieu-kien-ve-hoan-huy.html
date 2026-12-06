@@ -1,0 +1,55 @@
+<!-- wp:paragraph -->
+<p>Trang này tóm tắt điều kiện áp dụng cho vé đặt trên Mây Xanh Travel: giữ chỗ, giá theo loại khách, hành lý và phí đổi, hoàn vé theo từng hạng. Đây là dữ liệu giả lập của trang web demo, được trình bày giống cách một đại lý vé thật công bố điều kiện.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Giữ chỗ {{token:hold}}</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Khi bạn bấm "Tiếp tục thanh toán", ghế được giữ trong {{token:hold}}. Đồng hồ đếm ngược hiện ở trang thanh toán. Hết thời gian mà chưa thanh toán, ghế được trả lại cho chuyến bay và bạn cần tìm chuyến lại. Với hình thức chuyển khoản, đơn chờ xác nhận được giữ thêm tối đa 4 giờ (mỗi email chỉ một đơn chuyển khoản đang chờ).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Giá theo loại khách</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Người lớn (từ 12 tuổi): 100% giá vé.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Trẻ em (từ 2 đến dưới 12 tuổi tại ngày bay): {{token:child_pct}} giá vé, có ghế riêng.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Em bé (dưới 2 tuổi): {{token:infant_pct}} giá vé, ngồi cùng người lớn; số em bé không nhiều hơn số người lớn.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Thuế phí {{token:tax}} mỗi khách mỗi chiều bay, đã cộng sẵn trong giá hiển thị. Mỗi đơn tối đa {{token:max_pax}} khách.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Hành lý và phí đổi, hoàn theo hạng vé</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"className":"mxt-fee-table"} -->
+<figure class="wp-block-table mxt-fee-table"><table><thead><tr><th scope="col">Hạng vé</th><th scope="col">Hành lý</th><th scope="col">Đổi ngày, giờ bay</th><th scope="col">Hoàn vé</th></tr></thead><tbody><tr><td>Phổ thông</td><td>Xách tay 7 kg</td><td>Phí 300.000 ₫ + chênh lệch giá</td><td>Không hoàn</td></tr><tr><td>Phổ thông đặc biệt</td><td>Xách tay 7 kg + ký gửi 20 kg</td><td>Phí 150.000 ₫ + chênh lệch giá</td><td>Phí 400.000 ₫</td></tr><tr><td>Thương gia</td><td>Xách tay 10 kg + ký gửi 40 kg, phòng chờ</td><td>Miễn phí, chỉ trả chênh lệch giá</td><td>Phí 200.000 ₫</td></tr></tbody></table><figcaption class="wp-element-caption">Phí tính trên mỗi khách, mỗi chiều bay; yêu cầu đổi, hoàn phải gửi trước giờ khởi hành ít nhất 3 tiếng (số liệu giả lập).</figcaption></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Cách gửi yêu cầu đổi hoặc hoàn vé</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Chuẩn bị mã đặt chỗ 6 ký tự và email đã dùng khi đặt, sau đó gửi yêu cầu qua trang <a href="{{url:lien-he}}">Liên hệ</a> với chủ đề "Đổi hoặc hoàn vé". Bạn có thể kiểm tra trạng thái vé bất cứ lúc nào tại trang <a href="{{url:tra-cuu-dat-cho}}">Tra cứu đặt chỗ</a>. Tiền hoàn (nếu có) trả về đúng phương thức đã thanh toán.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"mxt-callout"} -->
+<div class="wp-block-group mxt-callout"><!-- wp:paragraph -->
+<p><strong>Bản demo:</strong> vé không có giá trị sử dụng, không có khoản tiền thật nào được thu hay hoàn. Mọi con số trên trang chỉ để minh hoạ.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->

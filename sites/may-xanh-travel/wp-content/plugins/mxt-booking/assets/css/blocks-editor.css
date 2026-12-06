@@ -1,0 +1,54 @@
+/**
+ * Chỉ dùng trong trình soạn thảo cho các khối "Mây Xanh" (assets/js/blocks.js). Giao diện chính lấy từ CSS của theme
+ * (add_editor_style) và forms.css / search-form.css / routes.css của plugin.
+ */
+.mxt-ed .mxt-reveal { opacity: 1; transform: none; }
+/*
+ * BE-MXT-R3-02: nút "bấm ảnh để thay" phủ kín khung ảnh (ảnh trong khung tự định vị absolute/100% như trang thật).
+ * CSS lõi đặt pointer-events:none cho img trong khối → cú bấm rơi vào nút.
+ */
+.mxt-ed .mxt-ed-pick { position: absolute; inset: 0; isolation: isolate; display: block; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; cursor: pointer; overflow: hidden; }
+.mxt-ed .mxt-ed-pick img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Viền khi rê chuột / focus bàn phím vẽ bằng lớp phủ trên ảnh (outline của nút bị ảnh che). */
+.mxt-ed .mxt-ed-pick::after { content: ""; position: absolute; inset: 0; z-index: 1; border: 3px solid transparent; border-radius: inherit; pointer-events: none; }
+.mxt-ed .mxt-ed-pick:hover::after { border-color: var(--mxt-cta, #f5a524); }
+.mxt-ed .mxt-ed-pick:focus { outline: none; }
+.mxt-ed .mxt-ed-pick:focus-visible::after { border-color: var(--wp-admin-theme-color, #3858e9); box-shadow: inset 0 0 0 2px #fff; }
+.mxt-ed .mxt-ed-pick__hint { position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%); white-space: nowrap; padding: 4px 10px; border-radius: 999px; background: rgba(11, 37, 69, .85); color: #fff; font-size: 13px; line-height: 1.4; opacity: 0; transition: opacity .15s; pointer-events: none; }
+.mxt-ed .mxt-ed-pick:hover .mxt-ed-pick__hint,
+.mxt-ed .mxt-ed-pick:focus-visible .mxt-ed-pick__hint { opacity: 1; }
+/* Lớp phủ tối của hero (khung hẹp) không chặn cú bấm vào ảnh. */
+.mxt-ed .mxt-hero-media::after { pointer-events: none; }
+
+/*
+ * BE-MXT-R3-01: ô giá trị từ Cài đặt website (định dạng mxt/setting-token) – nền nhạt + chú thích khi rê chuột.
+ * Trang công khai không có các class này (ô được thay bằng chữ thường).
+ */
+.mxt-token { position: relative; padding: 0 3px; border-radius: 4px; background: rgba(245, 165, 36, .22); box-shadow: inset 0 -2px 0 rgba(245, 165, 36, .75); cursor: help; }
+.mxt-token:hover::after { content: "Tự cập nhật từ Cài đặt website"; position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 30; padding: 4px 8px; border-radius: 4px; background: #1e1e1e; color: #fff; font: 400 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: 0; text-transform: none; white-space: nowrap; pointer-events: none; }
+.mxt-token-pop__in { max-width: 280px; padding: 10px 12px; font-size: 13px; line-height: 1.45; }
+.mxt-token-pop__in p { margin: 4px 0 6px; }
+.mxt-ed-token-list { margin: 0 0 12px; padding-left: 0; list-style: none; }
+.mxt-ed-token-list li { margin-bottom: 4px; }
+.mxt-ed-settings-panel .components-button { margin-top: 4px; }
+.mxt-ed .mxt-ed-notice { margin: 0 0 12px; font-size: 14px; }
+.mxt-ed .mxt-ed-badge { cursor: text; }
+
+/* Dòng hỏi FAQ và nút giả: chữ sửa được, không đóng/mở, không gửi form. */
+.mxt-ed .mxt-faq-item > summary { cursor: text; }
+.mxt-ed .mxt-sf .mxt-btn { cursor: text; }
+.mxt-ed .mxt-sf .mxt-btn [contenteditable] { min-width: 4em; }
+
+/* Nút thêm khối con nằm cùng hàng chip / lưới thẻ. */
+.mxt-ed .mxt-chips > .block-list-appender { display: inline-flex; align-items: center; position: static; }
+.mxt-ed .mxt-promo-grid > .block-list-appender,
+.mxt-ed .mxt-why > .block-list-appender,
+.mxt-ed .mxt-reviews > .block-list-appender,
+.mxt-ed .mxt-faq > .block-list-appender { display: flex; align-items: center; justify-content: center; position: static; min-height: 48px; }
+
+/* Ô chọn ảnh khi chưa có ảnh. */
+.mxt-ed .mxt-hero-media .components-placeholder { min-height: 240px; }
+.mxt-ed .mxt-zoom .components-placeholder { min-height: 180px; }
+
+/* Popover liên kết (nút "Liên kết" trên thanh công cụ của khối). */
+.mxt-ed-linkpop { min-width: 320px; padding: 4px; }

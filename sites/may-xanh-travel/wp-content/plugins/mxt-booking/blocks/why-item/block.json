@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mxt/why-item",
+	"title": "Lý do",
+	"category": "mxt",
+	"icon": "star-filled",
+	"description": "Biểu tượng, tiêu đề và mô tả ngắn.",
+	"parent": [
+		"mxt/why"
+	],
+	"textdomain": "mxt",
+	"attributes": {
+		"icon": {
+			"type": "string",
+			"default": "check"
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": false
+	},
+	"example": {
+		"attributes": {
+			"icon": "tag",
+			"title": "Giá minh bạch, đã gồm thuế phí",
+			"text": "Không phí ẩn khi thanh toán."
+		}
+	},
+	"editorScript": "mxt-blocks",
+	"editorStyle": "mxt-blocks-editor"
+}

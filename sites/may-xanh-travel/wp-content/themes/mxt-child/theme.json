@@ -1,0 +1,93 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": false,
+		"layout": { "contentSize": "720px", "wideSize": "1200px" },
+		"color": {
+			"defaultPalette": false,
+			"palette": [
+				{ "slug": "bg", "name": "Nền", "color": "#F5F9FE" },
+				{ "slug": "surface", "name": "Bề mặt", "color": "#FFFFFF" },
+				{ "slug": "surface-alt", "name": "Bề mặt xen kẽ", "color": "#E8F2FC" },
+				{ "slug": "text", "name": "Chữ", "color": "#0B2545" },
+				{ "slug": "text-muted", "name": "Chữ phụ", "color": "#4A5D73" },
+				{ "slug": "primary", "name": "Xanh chính", "color": "#0B66C3" },
+				{ "slug": "primary-dark", "name": "Xanh đậm", "color": "#084E97" },
+				{ "slug": "sky", "name": "Xanh trời", "color": "#1E88E5" },
+				{ "slug": "sky-pale", "name": "Xanh nhạt", "color": "#DCEBFA" },
+				{ "slug": "cta", "name": "Cam đặt vé", "color": "#FF8A00" },
+				{ "slug": "cta-hover", "name": "Cam hover", "color": "#E87A00" },
+				{ "slug": "footer-bg", "name": "Nền footer", "color": "#0B2545" },
+				{ "slug": "success", "name": "Thành công", "color": "#176B36" },
+				{ "slug": "error", "name": "Lỗi", "color": "#B3261E" }
+			]
+		},
+		"typography": {
+			"fluid": false,
+			"fontFamilies": [
+				{
+					"slug": "be-vietnam-pro",
+					"name": "Be Vietnam Pro",
+					"fontFamily": "'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
+				}
+			],
+			"fontSizes": [
+				{ "slug": "sm", "name": "Nhỏ", "size": "16px" },
+				{ "slug": "base", "name": "Thường", "size": "17px" },
+				{ "slug": "lg", "name": "Lớn", "size": "19px" },
+				{ "slug": "xl", "name": "XL", "size": "22px" },
+				{ "slug": "2xl", "name": "2XL", "size": "26px" },
+				{ "slug": "3xl", "name": "3XL", "size": "32px" },
+				{ "slug": "4xl", "name": "4XL", "size": "36px" }
+			]
+		},
+		"spacing": {
+			"units": [ "px", "rem", "%" ],
+			"spacingSizes": [
+				{ "slug": "10", "name": "1 (8px)", "size": "8px" },
+				{ "slug": "20", "name": "2 (16px)", "size": "16px" },
+				{ "slug": "30", "name": "3 (24px)", "size": "24px" },
+				{ "slug": "40", "name": "4 (32px)", "size": "32px" },
+				{ "slug": "50", "name": "5 (40px)", "size": "40px" },
+				{ "slug": "60", "name": "6 (48px)", "size": "48px" },
+				{ "slug": "70", "name": "8 (64px)", "size": "64px" },
+				{ "slug": "80", "name": "10 (80px)", "size": "80px" }
+			]
+		},
+		"custom": {
+			"radius": { "sm": "8px", "md": "12px", "lg": "20px", "pill": "999px" },
+			"shadow": {
+				"card": "0 1px 2px rgba(11,37,69,.06), 0 4px 12px rgba(11,37,69,.06)",
+				"cardHover": "0 10px 28px rgba(11,37,69,.14)",
+				"panel": "0 12px 40px rgba(11,37,69,.18)"
+			},
+			"control": { "height": "52px" }
+		}
+	},
+	"styles": {
+		"color": { "background": "var(--wp--preset--color--bg)", "text": "var(--wp--preset--color--text)" },
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--be-vietnam-pro)",
+			"fontSize": "var(--wp--preset--font-size--base)",
+			"lineHeight": "1.6"
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "var(--wp--preset--color--primary)" },
+				":hover": { "color": { "text": "var(--wp--preset--color--primary-dark)" } }
+			},
+			"heading": {
+				"typography": { "fontWeight": "700", "lineHeight": "1.22" },
+				"color": { "text": "var(--wp--preset--color--text)" }
+			},
+			"button": {
+				"color": { "background": "var(--wp--preset--color--cta)", "text": "var(--wp--preset--color--text)" },
+				"typography": { "fontWeight": "700", "fontSize": "var(--wp--preset--font-size--base)" },
+				"border": { "radius": "8px" },
+				"spacing": { "padding": { "top": "14px", "bottom": "14px", "left": "24px", "right": "24px" } },
+				":hover": { "color": { "background": "var(--wp--preset--color--cta-hover)" } }
+			}
+		}
+	}
+}

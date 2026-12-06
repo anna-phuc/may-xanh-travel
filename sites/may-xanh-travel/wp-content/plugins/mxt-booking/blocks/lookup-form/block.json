@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mxt/lookup-form",
+	"title": "Form tra cứu đặt chỗ",
+	"category": "mxt",
+	"icon": "search",
+	"description": "Nhập mã đặt chỗ 6 ký tự và email để xem đặt chỗ.",
+	"textdomain": "mxt",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": true
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "mxt-blocks",
+	"editorStyle": "mxt-blocks-editor"
+}

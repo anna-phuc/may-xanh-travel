@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Mây Xanh Travel</title>
+  <rect width="64" height="64" rx="14" fill="#0B66C3"/>
+  <path d="M18 46a9 9 0 0 1-1.4-17.9A12.5 12.5 0 0 1 40.6 26 10 10 0 0 1 44 46Z" fill="#FFFFFF"/>
+  <path d="M52 12 32 38l-4.5-10.5L17 23Z" fill="#FF8A00"/>
+</svg>

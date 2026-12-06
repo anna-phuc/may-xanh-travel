@@ -1,0 +1,74 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mxt/promos",
+	"title": "Khuyến mãi",
+	"category": "mxt",
+	"icon": "megaphone",
+	"description": "Lưới thẻ khuyến mãi (khối con \"Thẻ khuyến mãi\"); số tiền giảm lấy từ mã ưu đãi WooCommerce.",
+	"keywords": [
+		"khuyến mãi",
+		"mã giảm giá",
+		"promo"
+	],
+	"providesContext": {
+		"mxt/cardLevel": "cardLevel",
+		"mxt/promoLayout": "layout"
+	},
+	"textdomain": "mxt",
+	"attributes": {
+		"layout": {
+			"type": "string",
+			"default": "section"
+		},
+		"heading": {
+			"type": "string",
+			"default": "Khuyến mãi đang chạy"
+		},
+		"intro": {
+			"type": "string",
+			"default": "Mã giảm giá nhập ở bước thanh toán, mỗi đơn dùng một mã. Giá hiển thị luôn đã gồm thuế phí."
+		},
+		"moreText": {
+			"type": "string",
+			"default": "Xem khuyến mãi"
+		},
+		"moreUrl": {
+			"type": "string",
+			"default": "/khuyen-mai/"
+		},
+		"cardLevel": {
+			"type": "integer",
+			"default": 3
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": true
+	},
+	"example": {
+		"attributes": {},
+		"innerBlocks": [
+			{
+				"name": "mxt/promo-card",
+				"attributes": {
+					"badge": "Cuối tuần",
+					"title": "Combo khứ hồi Hà Nội – Đà Nẵng cuối tuần",
+					"text": "Bay sáng thứ Bảy, về tối Chủ Nhật."
+				}
+			},
+			{
+				"name": "mxt/promo-card",
+				"attributes": {
+					"badge": "Biển xanh",
+					"title": "Săn vé Phú Quốc mùa biển xanh",
+					"text": "Từ TP. Hồ Chí Minh chỉ khoảng 1 giờ bay."
+				}
+			}
+		]
+	},
+	"editorScript": "mxt-blocks",
+	"editorStyle": "mxt-blocks-editor"
+}

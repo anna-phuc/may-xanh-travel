@@ -1,0 +1,15 @@
+/*
+Theme Name:   Mây Xanh Travel Child
+Description:  Child theme của Kadence cho Mây Xanh Travel – đại lý vé máy bay nội địa (portfolio demo, vé không có giá trị sử dụng). Nghiệp vụ nằm trong plugin mxt-booking.
+Author:       Mây Xanh Travel (portfolio demo)
+Template:     kadence
+Version:      0.3.0
+Requires at least: 6.6
+Requires PHP: 8.2
+License:      GNU General Public License v2 or later
+License URI:  https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:  mxt
+Domain Path:  /languages
+*/
+
+/* Style chính sẽ nằm trong assets/css/ (T20), enqueue trong functions.php. */

@@ -1,0 +1,370 @@
+# Copyright (C) 2026 Mây Xanh Travel (portfolio demo)
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Mây Xanh Travel Child 0.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/mxt-child\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-05T09:01:52+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: mxt\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Mây Xanh Travel Child"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Child theme của Kadence cho Mây Xanh Travel – đại lý vé máy bay nội địa (portfolio demo, vé không có giá trị sử dụng). Nghiệp vụ nằm trong plugin mxt-booking."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Mây Xanh Travel (portfolio demo)"
+msgstr ""
+
+#: 404.php:16
+msgid "Không tìm thấy trang này"
+msgstr ""
+
+#: 404.php:17
+msgid "Đường dẫn có thể đã đổi hoặc gõ nhầm. Hãy tìm chuyến bay ngay bên dưới hoặc quay về trang chủ."
+msgstr ""
+
+#: 404.php:18
+msgid "Về trang chủ"
+msgstr ""
+
+#: 404.php:24
+msgid "Gợi ý cho bạn"
+msgstr ""
+
+#: archive.php:34
+#: home.php:47
+msgid "Chưa có bài viết nào."
+msgstr ""
+
+#: functions.php:29
+#: inc/template-tags.php:221
+msgid "Menu chính"
+msgstr ""
+
+#: functions.php:30
+msgid "Menu footer (Hỗ trợ)"
+msgstr ""
+
+#: functions.php:79
+msgid "Bỏ qua, tới nội dung chính"
+msgstr ""
+
+#: functions.php:300
+msgid "Bảng (kéo ngang để xem đủ cột)"
+msgstr ""
+
+#: home.php:13
+#: inc/template-tags.php:99
+msgid "Cẩm nang bay"
+msgstr ""
+
+#: home.php:14
+msgid "Kinh nghiệm thực tế về hành lý, giấy tờ, check-in và săn vé rẻ cho chuyến bay nội địa."
+msgstr ""
+
+#: home.php:41
+msgid "Trang trước"
+msgstr ""
+
+#: home.php:42
+msgid "Trang sau"
+msgstr ""
+
+#. translators: %s: tên website.
+#: inc/template-tags.php:58
+#, php-format
+msgid "%s – Trang chủ"
+msgstr ""
+
+#: inc/template-tags.php:91
+msgid "Điều kiện vé & hoàn huỷ"
+msgstr ""
+
+#: inc/template-tags.php:92
+msgid "Chính sách bảo mật"
+msgstr ""
+
+#: inc/template-tags.php:93
+#: inc/template-tags.php:101
+#: inc/template-tags.php:324
+msgid "Liên hệ"
+msgstr ""
+
+#: inc/template-tags.php:94
+#: inc/template-tags.php:124
+#: inc/template-tags.php:212
+msgid "Tra cứu đặt chỗ"
+msgstr ""
+
+#: inc/template-tags.php:97
+msgid "Tìm chuyến"
+msgstr ""
+
+#: inc/template-tags.php:98
+msgid "Khuyến mãi"
+msgstr ""
+
+#: inc/template-tags.php:100
+msgid "Giới thiệu"
+msgstr ""
+
+#: inc/template-tags.php:106
+#: inc/template-tags.php:350
+msgid "Trang chủ"
+msgstr ""
+
+#: inc/template-tags.php:226
+msgid "Tra cứu"
+msgstr ""
+
+#: inc/template-tags.php:226
+msgid "đặt chỗ"
+msgstr ""
+
+#: inc/template-tags.php:229
+msgid "Mở menu"
+msgstr ""
+
+#: inc/template-tags.php:233
+msgid "Menu chính (di động)"
+msgstr ""
+
+#: inc/template-tags.php:273
+msgid "Mây Xanh Travel"
+msgstr ""
+
+#: inc/template-tags.php:274
+msgid "1900 12 34 (giả lập)"
+msgstr ""
+
+#: inc/template-tags.php:277
+msgid "08:00 – 21:00 hằng ngày"
+msgstr ""
+
+#: inc/template-tags.php:278
+msgid "Đại lý vé máy bay nội địa: tìm chuyến, giữ chỗ nhanh, nhận vé điện tử qua email. Giá hiển thị đã gồm thuế phí ngay từ bước chọn chuyến."
+msgstr ""
+
+#: inc/template-tags.php:308
+msgid "Hãng bay hợp tác"
+msgstr ""
+
+#: inc/template-tags.php:316
+msgid "Hỗ trợ"
+msgstr ""
+
+#. translators: %s: hotline.
+#: inc/template-tags.php:326
+#, php-format
+msgid "Hotline: %s"
+msgstr ""
+
+#. translators: %s: giờ làm việc.
+#: inc/template-tags.php:329
+#, php-format
+msgid "Giờ làm việc: %s."
+msgstr ""
+
+#: inc/template-tags.php:334
+msgid "Website demo — vé không có giá trị sử dụng"
+msgstr ""
+
+#: inc/template-tags.php:338
+msgid "Lên đầu trang"
+msgstr ""
+
+#: inc/template-tags.php:350
+msgid "Breadcrumb"
+msgstr ""
+
+#. translators: %s: tên tác giả.
+#: single.php:37
+#, php-format
+msgid "Bởi %s"
+msgstr ""
+
+#. translators: %d: số phút.
+#: single.php:44
+#, php-format
+msgid "%d phút đọc"
+msgstr ""
+
+#: single.php:70
+msgid "Thẻ"
+msgstr ""
+
+#: single.php:101
+msgid "Bài liên quan"
+msgstr ""
+
+#: template-parts/newsletter.php:28
+msgid "Nhận ưu đãi vé rẻ mỗi tuần"
+msgstr ""
+
+#: template-parts/newsletter.php:29
+msgid "Mỗi thứ Năm một email ngắn: đường bay đang giảm giá và mã khuyến mãi mới. Huỷ đăng ký bất cứ lúc nào."
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Nền"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Bề mặt"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Bề mặt xen kẽ"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Chữ"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Chữ phụ"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Xanh chính"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Xanh đậm"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Xanh trời"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Xanh nhạt"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Cam đặt vé"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Cam hover"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Nền footer"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Thành công"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Lỗi"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Be Vietnam Pro"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Nhỏ"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Thường"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Lớn"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "2XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "3XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "4XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "1 (8px)"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2 (16px)"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "3 (24px)"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "4 (32px)"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "5 (40px)"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "6 (48px)"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "8 (64px)"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "10 (80px)"
+msgstr ""

@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mxt/hero-chip",
+	"title": "Chip hero",
+	"category": "mxt",
+	"icon": "yes-alt",
+	"description": "Một dòng ngắn có biểu tượng dưới tiêu đề hero.",
+	"parent": [
+		"mxt/hero"
+	],
+	"textdomain": "mxt",
+	"attributes": {
+		"icon": {
+			"type": "string",
+			"default": "check"
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": false
+	},
+	"example": {
+		"attributes": {
+			"icon": "headset",
+			"text": "Hỗ trợ tiếng Việt"
+		}
+	},
+	"editorScript": "mxt-blocks",
+	"editorStyle": "mxt-blocks-editor"
+}

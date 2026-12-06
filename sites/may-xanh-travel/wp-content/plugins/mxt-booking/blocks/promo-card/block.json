@@ -1,0 +1,73 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mxt/promo-card",
+	"title": "Thẻ khuyến mãi",
+	"category": "mxt",
+	"icon": "tickets-alt",
+	"description": "Ảnh, nhãn, tiêu đề có liên kết, mô tả, mã và dòng \"Xem …\".",
+	"parent": [
+		"mxt/promos"
+	],
+	"usesContext": [
+		"mxt/cardLevel"
+	],
+	"textdomain": "mxt",
+	"attributes": {
+		"imageId": {
+			"type": "integer",
+			"default": 0
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"imageAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"badge": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"code": {
+			"type": "string",
+			"default": ""
+		},
+		"cue": {
+			"type": "string",
+			"default": "Xem chuyến"
+		},
+		"coupon": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": false
+	},
+	"example": {
+		"attributes": {
+			"badge": "Cuối tuần",
+			"title": "Combo khứ hồi Hà Nội – Đà Nẵng cuối tuần",
+			"text": "Bay sáng thứ Bảy, về tối Chủ Nhật."
+		}
+	},
+	"editorScript": "mxt-blocks",
+	"editorStyle": "mxt-blocks-editor"
+}

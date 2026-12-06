@@ -1,0 +1,16 @@
+{
+  "name": "wp-agent-team-qa",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "urls": "node scripts/collect-urls.mjs",
+    "test": "playwright test",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "lighthouse": "^12.0.0"
+  }
+}

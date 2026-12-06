@@ -1,0 +1,4435 @@
+# Copyright (C) 2026 Mây Xanh Travel (portfolio demo)
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Mây Xanh Booking 0.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mxt-booking\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-05T09:01:48+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: mxt\n"
+
+#. Plugin Name of the plugin
+#: mxt-booking.php
+msgid "Mây Xanh Booking"
+msgstr ""
+
+#. Description of the plugin
+#: mxt-booking.php
+msgid "Nghiệp vụ đặt vé máy bay cho Mây Xanh Travel: chuyến bay giả lập, tìm chuyến, giữ chỗ, tính giá, đặt chỗ, email, vé PDF, trang quản trị. Lõi không phụ thuộc WooCommerce. Website demo – vé không có giá trị sử dụng."
+msgstr ""
+
+#. Author of the plugin
+#: mxt-booking.php
+msgid "Mây Xanh Travel (portfolio demo)"
+msgstr ""
+
+#: data/airports.php:14
+msgid "Hà Nội"
+msgstr ""
+
+#: data/airports.php:15
+msgid "Sân bay Nội Bài (giả lập)"
+msgstr ""
+
+#: data/airports.php:20
+msgid "TP. Hồ Chí Minh"
+msgstr ""
+
+#: data/airports.php:21
+msgid "Sân bay Tân Sơn Nhất (giả lập)"
+msgstr ""
+
+#: data/airports.php:26
+msgid "Đà Nẵng"
+msgstr ""
+
+#: data/airports.php:27
+msgid "Sân bay Đà Nẵng (giả lập)"
+msgstr ""
+
+#: data/airports.php:32
+msgid "Nha Trang"
+msgstr ""
+
+#: data/airports.php:33
+msgid "Sân bay Cam Ranh (giả lập)"
+msgstr ""
+
+#: data/airports.php:38
+msgid "Phú Quốc"
+msgstr ""
+
+#: data/airports.php:39
+msgid "Sân bay Phú Quốc (giả lập)"
+msgstr ""
+
+#: data/airports.php:44
+msgid "Hải Phòng"
+msgstr ""
+
+#: data/airports.php:45
+msgid "Sân bay Cát Bi (giả lập)"
+msgstr ""
+
+#: data/airports.php:50
+msgid "Cần Thơ"
+msgstr ""
+
+#: data/airports.php:51
+msgid "Sân bay Cần Thơ (giả lập)"
+msgstr ""
+
+#: data/airports.php:56
+msgid "Đà Lạt"
+msgstr ""
+
+#: data/airports.php:57
+msgid "Sân bay Liên Khương (giả lập)"
+msgstr ""
+
+#: includes/admin-airports.php:23
+msgid "Mây Xanh – Sân bay"
+msgstr ""
+
+#: includes/admin-airports.php:23
+#: includes/admin-airports.php:262
+msgid "Sân bay"
+msgstr ""
+
+#: includes/admin-airports.php:157
+msgid "Hành động không hợp lệ."
+msgstr ""
+
+#. translators: %s: mã sân bay.
+#: includes/admin-airports.php:195
+#, php-format
+msgid "Đã thêm sân bay %s."
+msgstr ""
+
+#. translators: %s: mã sân bay.
+#: includes/admin-airports.php:197
+#, php-format
+msgid "Đã lưu sân bay %s."
+msgstr ""
+
+#. translators: %s: mã sân bay.
+#: includes/admin-airports.php:199
+#, php-format
+msgid "Đã bật sân bay %s: có lại trong form tìm chuyến, lịch bay được sinh tiếp."
+msgstr ""
+
+#. translators: %s: mã sân bay.
+#: includes/admin-airports.php:201
+#, php-format
+msgid "Đã tắt sân bay %s: không còn trong form tìm chuyến; chuyến mẫu của sân bay này ngừng sinh ngày bay mới. Đặt chỗ cũ không đổi."
+msgstr ""
+
+#. translators: %s: mã sân bay.
+#: includes/admin-airports.php:203
+#, php-format
+msgid "Đã xoá sân bay %s."
+msgstr ""
+
+#: includes/admin-airports.php:204
+msgid "Mã IATA phải gồm đúng 3 chữ cái in hoa A–Z, ví dụ HUI."
+msgstr ""
+
+#. translators: %s: mã sân bay.
+#: includes/admin-airports.php:206
+#, php-format
+msgid "Mã %s đã có trong danh sách. Mỗi sân bay một mã IATA."
+msgstr ""
+
+#: includes/admin-airports.php:207
+msgid "Vui lòng nhập thành phố (tối đa 60 ký tự)."
+msgstr ""
+
+#: includes/admin-airports.php:208
+msgid "Tên sân bay tối đa 100 ký tự."
+msgstr ""
+
+#. translators: 1: mã sân bay, 2: số chuyến bay mẫu.
+#: includes/admin-airports.php:210
+#, php-format
+msgid "Không xoá được sân bay %1$s: còn %2$d chuyến bay mẫu dùng sân bay này. Hãy sửa/xoá các chuyến mẫu đó trước, hoặc chỉ tắt sân bay."
+msgstr ""
+
+#: includes/admin-airports.php:211
+msgid "Không xoá được sân bay cuối cùng."
+msgstr ""
+
+#. translators: %s: mã sân bay.
+#: includes/admin-airports.php:213
+#, php-format
+msgid "Không tìm thấy sân bay %s."
+msgstr ""
+
+#: includes/admin-airports.php:264
+msgid "Danh sách sân bay của form tìm chuyến, lịch bay và chuyến bay mẫu. Tắt sân bay để tạm ngừng bán; chỉ xoá được sân bay không còn chuyến bay mẫu nào."
+msgstr ""
+
+#: includes/admin-airports.php:265
+#: includes/admin-airports.php:285
+msgid "Mã IATA"
+msgstr ""
+
+#: includes/admin-airports.php:265
+#: includes/admin-airports.php:286
+#: assets/js/blocks.js:907
+msgid "Thành phố"
+msgstr ""
+
+#: includes/admin-airports.php:265
+#: includes/admin-airports.php:287
+msgid "Tên sân bay"
+msgstr ""
+
+#: includes/admin-airports.php:265
+#: includes/admin-airports.php:289
+#: includes/class-mxt-bookings-table.php:60
+#: includes/csv-export.php:34
+#: includes/csv-export.php:119
+#: includes/emails-status.php:73
+msgid "Trạng thái"
+msgstr ""
+
+#: includes/admin-airports.php:265
+#: includes/post-types.php:110
+#: includes/post-types.php:111
+msgid "Chuyến bay mẫu"
+msgstr ""
+
+#: includes/admin-airports.php:265
+msgid "Thao tác"
+msgstr ""
+
+#: includes/admin-airports.php:269
+#: includes/admin-airports.php:289
+msgid "Đang mở bán"
+msgstr ""
+
+#: includes/admin-airports.php:269
+msgid "Đã tắt"
+msgstr ""
+
+#. translators: %s: mã sân bay.
+#: includes/admin-airports.php:272
+#: includes/admin-airports.php:281
+#, php-format
+msgid "Sửa sân bay %s"
+msgstr ""
+
+#. translators: %s: mã sân bay.
+#. translators: 1: số hiệu, 2: ngày.
+#: includes/admin-airports.php:272
+#: includes/admin-flights.php:104
+msgid "Sửa"
+msgstr ""
+
+#: includes/admin-airports.php:273
+msgid "Tắt"
+msgstr ""
+
+#: includes/admin-airports.php:273
+msgid "Bật"
+msgstr ""
+
+#. translators: %s: mã sân bay.
+#: includes/admin-airports.php:275
+msgid "Xoá"
+msgstr ""
+
+#. translators: %s: mã sân bay.
+#: includes/admin-airports.php:275
+#, php-format
+msgid "Xoá sân bay %s?"
+msgstr ""
+
+#. translators: %s: mã sân bay.
+#: includes/admin-airports.php:281
+#: includes/admin-airports.php:292
+msgid "Thêm sân bay"
+msgstr ""
+
+#: includes/admin-airports.php:285
+msgid "3 chữ cái in hoa, không trùng. Không đổi được sau khi tạo."
+msgstr ""
+
+#: includes/admin-airports.php:286
+msgid "Hiện trong form tìm chuyến và vé."
+msgstr ""
+
+#: includes/admin-airports.php:292
+msgid "Lưu sân bay"
+msgstr ""
+
+#: includes/admin-airports.php:294
+msgid "← Thêm sân bay mới"
+msgstr ""
+
+#: includes/admin-bookings.php:24
+msgid "Mây Xanh – Đặt chỗ"
+msgstr ""
+
+#: includes/admin-bookings.php:24
+#: includes/blocks.php:47
+msgid "Mây Xanh"
+msgstr ""
+
+#: includes/admin-bookings.php:25
+#: includes/admin-bookings.php:208
+#: includes/lookup.php:396
+#: includes/ui.php:290
+msgid "Đặt chỗ"
+msgstr ""
+
+#: includes/admin-bookings.php:26
+#: includes/admin-flights.php:59
+msgid "Lịch bay theo ngày"
+msgstr ""
+
+#: includes/admin-bookings.php:26
+msgid "Lịch bay"
+msgstr ""
+
+#: includes/admin-bookings.php:27
+#: includes/csv-export.php:115
+msgid "Xuất CSV đặt chỗ"
+msgstr ""
+
+#: includes/admin-bookings.php:27
+#: includes/admin-bookings.php:209
+msgid "Xuất CSV"
+msgstr ""
+
+#: includes/admin-bookings.php:54
+#: includes/schedule-generator.php:348
+msgid "Bạn không có quyền truy cập trang này."
+msgstr ""
+
+#: includes/admin-bookings.php:54
+#: includes/schedule-generator.php:348
+msgid "Không có quyền"
+msgstr ""
+
+#: includes/admin-bookings.php:114
+msgid "Quản trị xác nhận đã nhận chuyển khoản (website demo, không có tiền thật)."
+msgstr ""
+
+#: includes/admin-bookings.php:135
+msgid "Quản trị huỷ đặt chỗ – ghế đã trả lại."
+msgstr ""
+
+#: includes/admin-bookings.php:158
+#: includes/admin-flights.php:186
+msgid "Yêu cầu không hợp lệ."
+msgstr ""
+
+#: includes/admin-bookings.php:158
+#: includes/admin-flights.php:186
+msgid "Lỗi"
+msgstr ""
+
+#: includes/admin-bookings.php:181
+msgid "Đã xác nhận thanh toán. Khách nhận email xác nhận kèm vé PDF."
+msgstr ""
+
+#: includes/admin-bookings.php:182
+msgid "Đã huỷ đặt chỗ và trả ghế."
+msgstr ""
+
+#: includes/admin-bookings.php:183
+msgid "Không thực hiện được: đặt chỗ đã đổi trạng thái hoặc đã hết hạn giữ chỗ."
+msgstr ""
+
+#: includes/admin-bookings.php:184
+msgid "Đã lưu giá và số ghế của chuyến bay."
+msgstr ""
+
+#: includes/admin-bookings.php:185
+msgid "Chưa lưu: giá phải là số nguyên dương, số ghế là số nguyên không âm (0–999)."
+msgstr ""
+
+#: includes/admin-bookings.php:211
+msgid "Website demo — vé không có giá trị sử dụng. \"Xác nhận thanh toán\" chỉ dành cho đơn chuyển khoản đang chờ; dữ liệu khách là dữ liệu thử."
+msgstr ""
+
+#: includes/admin-bookings.php:219
+msgid "Tìm mã / email / tên"
+msgstr ""
+
+#: includes/admin-bookings.php:252
+#: includes/confirmation.php:232
+#: includes/passenger-form.php:565
+msgid "Không tìm thấy đặt chỗ"
+msgstr ""
+
+#: includes/admin-bookings.php:252
+#: includes/admin-bookings.php:266
+msgid "← Danh sách đặt chỗ"
+msgstr ""
+
+#: includes/admin-bookings.php:260
+#: includes/passenger-form.php:516
+msgid "Nam"
+msgstr ""
+
+#: includes/admin-bookings.php:261
+#: includes/passenger-form.php:517
+msgid "Nữ"
+msgstr ""
+
+#. translators: %s: mã đặt chỗ.
+#: includes/admin-bookings.php:264
+#, php-format
+msgid "Đặt chỗ %s"
+msgstr ""
+
+#: includes/admin-bookings.php:270
+#: includes/class-mxt-bookings-table.php:175
+msgid "Xác nhận thanh toán"
+msgstr ""
+
+#: includes/admin-bookings.php:270
+msgid "Xác nhận đã nhận đủ tiền chuyển khoản? Khách sẽ nhận email xác nhận và vé PDF."
+msgstr ""
+
+#: includes/admin-bookings.php:273
+msgid "Huỷ đặt chỗ"
+msgstr ""
+
+#: includes/admin-bookings.php:273
+#: includes/class-mxt-bookings-table.php:178
+msgid "Huỷ đặt chỗ này và trả ghế? Thao tác không hoàn tác được."
+msgstr ""
+
+#: includes/admin-bookings.php:278
+#: includes/class-mxt-bookings-table.php:61
+#: includes/confirmation.php:276
+#: includes/csv-export.php:35
+#: includes/emails-status.php:150
+#: includes/emails-status.php:223
+msgid "Hành trình"
+msgstr ""
+
+#: includes/admin-bookings.php:278
+msgid "Chiều"
+msgstr ""
+
+#: includes/admin-bookings.php:278
+#: includes/post-types.php:112
+msgid "Chuyến bay"
+msgstr ""
+
+#: includes/admin-bookings.php:278
+#: includes/csv-export.php:40
+msgid "Hạng"
+msgstr ""
+
+#: includes/admin-bookings.php:278
+msgid "Giữ chỗ"
+msgstr ""
+
+#: includes/admin-bookings.php:280
+msgid "Đang giữ"
+msgstr ""
+
+#: includes/admin-bookings.php:281
+msgid "Đã chốt"
+msgstr ""
+
+#: includes/admin-bookings.php:282
+msgid "Đã trả ghế"
+msgstr ""
+
+#: includes/admin-bookings.php:283
+msgid "Hết hạn (đã trả ghế)"
+msgstr ""
+
+#: includes/admin-bookings.php:287
+#: includes/class-mxt-woo-bridge.php:404
+#: includes/confirmation.php:280
+#: includes/emails.php:43
+#: includes/lookup.php:80
+#: includes/passenger-form.php:286
+msgid "Chiều đi"
+msgstr ""
+
+#: includes/admin-bookings.php:287
+#: includes/class-mxt-woo-bridge.php:404
+#: includes/confirmation.php:280
+#: includes/emails.php:43
+#: includes/lookup.php:80
+#: includes/passenger-form.php:286
+msgid "Chiều về"
+msgstr ""
+
+#: includes/admin-bookings.php:287
+#: includes/admin-flights.php:148
+msgid "ghế"
+msgstr ""
+
+#: includes/admin-bookings.php:292
+#: includes/class-mxt-woo-bridge.php:406
+#: includes/confirmation.php:285
+#: includes/emails-status.php:224
+#: includes/emails.php:135
+#: includes/lookup.php:402
+#: includes/shortcodes.php:257
+#: includes/ui.php:242
+#: includes/ui.php:291
+#: templates/ticket.php:70
+#: assets/js/blocks.js:500
+msgid "Hành khách"
+msgstr ""
+
+#: includes/admin-bookings.php:292
+#: includes/confirmation.php:285
+#: includes/confirmation.php:289
+#: includes/form-contact.php:213
+#: includes/passenger-form.php:499
+#: includes/woo-config.php:84
+#: templates/ticket.php:72
+msgid "Họ và tên"
+msgstr ""
+
+#: includes/admin-bookings.php:292
+#: includes/confirmation.php:285
+#: includes/confirmation.php:289
+#: includes/inquiries.php:76
+#: includes/inquiries.php:157
+#: templates/ticket.php:72
+msgid "Loại"
+msgstr ""
+
+#: includes/admin-bookings.php:292
+#: includes/confirmation.php:285
+#: includes/confirmation.php:289
+#: includes/passenger-form.php:507
+#: templates/ticket.php:72
+msgid "Ngày sinh"
+msgstr ""
+
+#: includes/admin-bookings.php:292
+#: includes/passenger-form.php:514
+msgid "Giới tính"
+msgstr ""
+
+#: includes/admin-bookings.php:300
+#: includes/class-mxt-bookings-table.php:63
+#: includes/csv-export.php:44
+#: includes/woo-config.php:250
+#: includes/woo-config.php:251
+msgid "Người liên hệ"
+msgstr ""
+
+#: includes/admin-bookings.php:301
+#: includes/csv-export.php:45
+msgid "Điện thoại"
+msgstr ""
+
+#: includes/admin-bookings.php:302
+#: includes/csv-export.php:46
+#: includes/form-contact.php:164
+#: includes/form-contact.php:216
+#: includes/form-newsletter.php:86
+#: includes/inquiries.php:79
+#: includes/inquiries.php:159
+#: includes/passenger-form.php:405
+#: includes/passenger-form.php:478
+#: includes/site-settings.php:647
+msgid "Email"
+msgstr ""
+
+#: includes/admin-bookings.php:303
+#: includes/csv-export.php:52
+msgid "Tạo lúc"
+msgstr ""
+
+#: includes/admin-bookings.php:304
+msgid "Giữ chỗ đến"
+msgstr ""
+
+#: includes/admin-bookings.php:305
+#: includes/csv-export.php:53
+msgid "Thanh toán lúc"
+msgstr ""
+
+#: includes/admin-bookings.php:306
+msgid "Phương thức"
+msgstr ""
+
+#: includes/admin-bookings.php:307
+msgid "Ghi chú huỷ"
+msgstr ""
+
+#: includes/admin-bookings.php:308
+msgid "Vé"
+msgstr ""
+
+#: includes/admin-bookings.php:309
+#: includes/class-mxt-woo-bridge.php:409
+msgid "Thuế phí"
+msgstr ""
+
+#: includes/admin-bookings.php:310
+msgid "Giảm giá"
+msgstr ""
+
+#. translators: %d: số khách.
+#: includes/admin-bookings.php:311
+#: includes/passenger-form.php:309
+#: includes/woo-config.php:546
+msgid "Tổng thanh toán"
+msgstr ""
+
+#: includes/admin-bookings.php:313
+msgid "Thông tin"
+msgstr ""
+
+#: includes/admin-bookings.php:318
+msgid "Đơn WooCommerce"
+msgstr ""
+
+#: includes/admin-bookings.php:322
+msgid "Trang xác nhận"
+msgstr ""
+
+#: includes/admin-bookings.php:322
+msgid "Mở trang của khách"
+msgstr ""
+
+#. translators: %d: số ngày.
+#: includes/admin-flights.php:66
+#, php-format
+msgid "Lịch bay tự sinh cho %d ngày tới khi lưu chuyến bay mẫu và mỗi ngày một lần. Bấm để sinh ngay các ngày còn thiếu (ngày đã có giữ nguyên giá và ghế)."
+msgstr ""
+
+#: includes/admin-flights.php:67
+msgid "Sinh lịch ngay"
+msgstr ""
+
+#. translators: %s: thuế phí mỗi khách.
+#: includes/admin-flights.php:70
+#, php-format
+msgid "Giá là giá nền 1 người lớn (chưa gồm thuế phí %s). Số ghế là ghế còn lại, đã trừ ghế đang được giữ. Dữ liệu giả lập."
+msgstr ""
+
+#: includes/admin-flights.php:73
+#: includes/meta-boxes.php:57
+#: includes/shortcodes.php:220
+#: assets/js/blocks.js:492
+#: assets/js/blocks.js:556
+#: assets/js/blocks.js:613
+msgid "Điểm đi"
+msgstr ""
+
+#: includes/admin-flights.php:74
+#: includes/meta-boxes.php:61
+#: includes/shortcodes.php:221
+#: assets/js/blocks.js:493
+#: assets/js/blocks.js:557
+#: assets/js/blocks.js:614
+msgid "Điểm đến"
+msgstr ""
+
+#: includes/admin-flights.php:76
+#: includes/class-mxt-bookings-table.php:102
+msgid "Tất cả"
+msgstr ""
+
+#: includes/admin-flights.php:82
+msgid "Ngày bay"
+msgstr ""
+
+#: includes/admin-flights.php:83
+msgid "Lọc"
+msgstr ""
+
+#: includes/admin-flights.php:84
+msgid "Bỏ lọc ngày"
+msgstr ""
+
+#. translators: %s: số chuyến-ngày.
+#: includes/admin-flights.php:87
+#, php-format
+msgid "%s chuyến-ngày"
+msgstr ""
+
+#: includes/admin-flights.php:88
+#: includes/inquiries.php:160
+msgid "Ngày"
+msgstr ""
+
+#: includes/admin-flights.php:88
+msgid "Chuyến"
+msgstr ""
+
+#: includes/admin-flights.php:88
+#: includes/meta-boxes.php:187
+#: assets/js/blocks.js:555
+msgid "Tuyến"
+msgstr ""
+
+#: includes/admin-flights.php:88
+msgid "Giờ"
+msgstr ""
+
+#: includes/admin-flights.php:94
+msgid "Không có chuyến bay nào khớp bộ lọc."
+msgstr ""
+
+#. translators: %s: ngày dd/mm.
+#: includes/admin-flights.php:101
+#: includes/class-mxt-search.php:358
+#: includes/results-page.php:240
+#: includes/results-page.php:251
+msgid "Hết chỗ"
+msgstr ""
+
+#. translators: %d: số ghế.
+#: includes/admin-flights.php:101
+#, php-format
+msgid "%d ghế"
+msgstr ""
+
+#. translators: 1: số hiệu, 2: ngày.
+#: includes/admin-flights.php:104
+#, php-format
+msgid "Sửa %1$s ngày %2$s"
+msgstr ""
+
+#: includes/admin-flights.php:134
+#: includes/results-page.php:99
+#: includes/results-page.php:218
+#: includes/results-page.php:292
+msgid "Không tìm thấy chuyến bay"
+msgstr ""
+
+#: includes/admin-flights.php:134
+#: includes/admin-flights.php:141
+msgid "← Lịch bay"
+msgstr ""
+
+#. translators: 1: số hiệu, 2: tuyến, 3: ngày.
+#: includes/admin-flights.php:139
+#, php-format
+msgid "Sửa %1$s · %2$s · %3$s"
+msgstr ""
+
+#: includes/admin-flights.php:144
+msgid "Giá nền 1 người lớn (₫)"
+msgstr ""
+
+#: includes/admin-flights.php:144
+msgid "Ghế còn lại"
+msgstr ""
+
+#: includes/admin-flights.php:147
+msgid "giá"
+msgstr ""
+
+#: includes/admin-flights.php:151
+msgid "Lưu thay đổi"
+msgstr ""
+
+#: includes/booking-finalize.php:27
+#: includes/confirmation.php:211
+msgid "Chờ thanh toán"
+msgstr ""
+
+#: includes/booking-finalize.php:28
+msgid "Đã xác nhận"
+msgstr ""
+
+#: includes/booking-finalize.php:29
+msgid "Đã huỷ"
+msgstr ""
+
+#: includes/booking-finalize.php:42
+msgid "Hết thời gian giữ chỗ, ghế đã được trả lại."
+msgstr ""
+
+#: includes/booking-finalize.php:43
+msgid "Bạn đã bắt đầu một đặt chỗ mới thay cho đặt chỗ này."
+msgstr ""
+
+#: includes/booking-finalize.php:44
+msgid "Đặt chỗ đã được bỏ khỏi giỏ."
+msgstr ""
+
+#: includes/booking-finalize.php:45
+msgid "Đơn đã được huỷ."
+msgstr ""
+
+#: includes/booking-finalize.php:46
+msgid "Thanh toán không thành công."
+msgstr ""
+
+#: includes/booking-finalize.php:47
+msgid "Đơn đã được hoàn tiền."
+msgstr ""
+
+#: includes/booking-finalize.php:49
+msgid "Đặt chỗ đã được huỷ."
+msgstr ""
+
+#. translators: %d: số người lớn.
+#. translators: %d: số khách.
+#: includes/booking-finalize.php:180
+#: includes/class-mxt-search.php:381
+#: includes/ui.php:380
+#, php-format
+msgid "%d người lớn"
+msgstr ""
+
+#. translators: %d: số trẻ em.
+#. translators: %d: số khách.
+#: includes/booking-finalize.php:183
+#: includes/class-mxt-search.php:384
+#: includes/ui.php:381
+#, php-format
+msgid "%d trẻ em"
+msgstr ""
+
+#. translators: %d: số em bé.
+#. translators: %d: số khách.
+#: includes/booking-finalize.php:187
+#: includes/class-mxt-search.php:388
+#: includes/ui.php:382
+#, php-format
+msgid "%d em bé"
+msgstr ""
+
+#: includes/class-mxt-booking-service.php:55
+msgid "Lựa chọn chuyến bay không hợp lệ. Vui lòng tìm và chọn lại chuyến."
+msgstr ""
+
+#. translators: %d: số khách tối đa.
+#: includes/class-mxt-booking-service.php:57
+#, php-format
+msgid "Số hành khách không hợp lệ (tối đa %d khách, ít nhất 1 người lớn, em bé không nhiều hơn người lớn)."
+msgstr ""
+
+#: includes/class-mxt-booking-service.php:58
+msgid "Không tìm thấy chuyến bay đã chọn. Vui lòng tìm lại."
+msgstr ""
+
+#: includes/class-mxt-booking-service.php:59
+msgid "Chuyến bay đã chọn không còn mở bán (đã hoặc sắp cất cánh). Vui lòng chọn chuyến khác."
+msgstr ""
+
+#: includes/class-mxt-booking-service.php:60
+msgid "Chiều về phải là chiều ngược lại của chiều đi và bay sau chiều đi."
+msgstr ""
+
+#: includes/class-mxt-booking-service.php:61
+msgid "Chuyến về cùng ngày phải cất cánh sau giờ hạ cánh chiều đi ít nhất 2 giờ."
+msgstr ""
+
+#: includes/class-mxt-bookings-table.php:59
+msgid "Mã"
+msgstr ""
+
+#: includes/class-mxt-bookings-table.php:62
+msgid "Khách"
+msgstr ""
+
+#. translators: %d: số khách.
+#: includes/class-mxt-bookings-table.php:64
+#: includes/csv-export.php:51
+#: includes/passenger-form.php:547
+#: includes/woo-config.php:547
+msgid "Tổng tiền"
+msgstr ""
+
+#: includes/class-mxt-bookings-table.php:65
+#: includes/confirmation.php:299
+#: includes/ui.php:243
+#: includes/woo-config.php:512
+msgid "Thanh toán"
+msgstr ""
+
+#: includes/class-mxt-bookings-table.php:66
+msgid "Ngày tạo"
+msgstr ""
+
+#: includes/class-mxt-bookings-table.php:161
+msgid "Không có đặt chỗ nào khớp bộ lọc."
+msgstr ""
+
+#: includes/class-mxt-bookings-table.php:173
+msgid "Chi tiết"
+msgstr ""
+
+#: includes/class-mxt-bookings-table.php:175
+msgid "Xác nhận đã nhận đủ tiền chuyển khoản cho đặt chỗ này? Khách sẽ nhận email xác nhận và vé PDF."
+msgstr ""
+
+#: includes/class-mxt-bookings-table.php:178
+msgid "Huỷ"
+msgstr ""
+
+#. translators: %d: mã đơn.
+#: includes/class-mxt-bookings-table.php:256
+#, php-format
+msgid "Đơn #%d"
+msgstr ""
+
+#: includes/class-mxt-gateway-sandbox.php:27
+#: includes/class-mxt-gateway-sandbox.php:56
+msgid "Thanh toán thử (sandbox)"
+msgstr ""
+
+#: includes/class-mxt-gateway-sandbox.php:28
+msgid "Cổng giả lập của Mây Xanh Travel: không kết nối ngân hàng, không thu tiền thật, không cần khóa. Tự tắt khi WP_ENVIRONMENT_TYPE là production."
+msgstr ""
+
+#: includes/class-mxt-gateway-sandbox.php:48
+msgid "Bật/Tắt"
+msgstr ""
+
+#: includes/class-mxt-gateway-sandbox.php:50
+msgid "Bật cổng Thanh toán thử (sandbox)"
+msgstr ""
+
+#: includes/class-mxt-gateway-sandbox.php:54
+msgid "Tiêu đề"
+msgstr ""
+
+#: includes/class-mxt-gateway-sandbox.php:59
+#: assets/js/blocks.js:820
+#: assets/js/blocks.js:857
+msgid "Mô tả"
+msgstr ""
+
+#: includes/class-mxt-gateway-sandbox.php:61
+msgid "Giả lập thanh toán thành công, dùng để trải nghiệm trọn luồng đặt vé. Không thu tiền thật."
+msgstr ""
+
+#: includes/class-mxt-gateway-sandbox.php:84
+msgid "Cổng thanh toán thử không khả dụng."
+msgstr ""
+
+#: includes/class-mxt-gateway-sandbox.php:93
+msgid "Thanh toán thử (sandbox): giả lập thành công, không thu tiền thật."
+msgstr ""
+
+#. translators: 1: thuế phí, 2: % trẻ em, 3: % em bé.
+#: includes/class-mxt-search.php:94
+#, php-format
+msgid "Giá đã gồm thuế phí %1$s/khách/chiều. Trẻ em %2$s, em bé %3$s giá vé người lớn."
+msgstr ""
+
+#. translators: 1: số khách, 2: tổng tiền.
+#: includes/class-mxt-search.php:247
+#: includes/popular-routes.php:183
+#: includes/results-page.php:236
+#: templates/ticket.php:64
+msgid "Bay thẳng"
+msgstr ""
+
+#: includes/class-mxt-search.php:295
+#: includes/ui.php:369
+msgid "T2"
+msgstr ""
+
+#: includes/class-mxt-search.php:296
+#: includes/ui.php:369
+msgid "T3"
+msgstr ""
+
+#: includes/class-mxt-search.php:297
+#: includes/ui.php:369
+msgid "T4"
+msgstr ""
+
+#: includes/class-mxt-search.php:298
+#: includes/ui.php:369
+msgid "T5"
+msgstr ""
+
+#: includes/class-mxt-search.php:299
+#: includes/ui.php:369
+msgid "T6"
+msgstr ""
+
+#: includes/class-mxt-search.php:300
+#: includes/ui.php:369
+msgid "T7"
+msgstr ""
+
+#: includes/class-mxt-search.php:301
+#: includes/ui.php:369
+msgid "CN"
+msgstr ""
+
+#. translators: %d: số ghế còn.
+#: includes/class-mxt-search.php:361
+#, php-format
+msgid "Chỉ còn %d chỗ, không đủ cho đoàn"
+msgstr ""
+
+#. translators: %d: số ghế còn.
+#: includes/class-mxt-search.php:364
+#, php-format
+msgid "Chỉ còn %d chỗ"
+msgstr ""
+
+#. translators: %d: số ghế còn.
+#: includes/class-mxt-search.php:367
+#, php-format
+msgid "Còn %d chỗ"
+msgstr ""
+
+#: includes/class-mxt-ticket-pdf.php:56
+msgid "CHIỀU ĐI"
+msgstr ""
+
+#: includes/class-mxt-ticket-pdf.php:56
+msgid "CHIỀU VỀ"
+msgstr ""
+
+#: includes/class-mxt-woo-bridge.php:142
+msgid "Liên kết thanh toán không hợp lệ hoặc đã hết hạn. Vui lòng tìm chuyến và đặt lại."
+msgstr ""
+
+#: includes/class-mxt-woo-bridge.php:251
+msgid "Vé máy bay chỉ đặt được qua trang Tìm chuyến bay."
+msgstr ""
+
+#: includes/class-mxt-woo-bridge.php:365
+msgid "Mã giảm giá này không áp dụng cho vé máy bay."
+msgstr ""
+
+#. translators: 1: hành trình, 2: "một chiều"/"khứ hồi".
+#: includes/class-mxt-woo-bridge.php:391
+#, php-format
+msgid "Vé máy bay %1$s (%2$s)"
+msgstr ""
+
+#. translators: 1: hành trình, 2: "một chiều"/"khứ hồi".
+#: includes/class-mxt-woo-bridge.php:391
+#: includes/results-page.php:70
+msgid "khứ hồi"
+msgstr ""
+
+#. translators: 1: hành trình, 2: "một chiều"/"khứ hồi".
+#: includes/class-mxt-woo-bridge.php:391
+msgid "một chiều"
+msgstr ""
+
+#: includes/class-mxt-woo-bridge.php:408
+msgid "Giá vé"
+msgstr ""
+
+#: includes/class-mxt-woo-bridge.php:412
+#: includes/csv-export.php:33
+#: includes/emails-status.php:40
+#: includes/emails-status.php:72
+#: includes/emails.php:127
+#: includes/lookup.php:464
+#: templates/ticket.php:48
+msgid "Mã đặt chỗ"
+msgstr ""
+
+#: includes/class-mxt-woo-bridge.php:485
+msgid "Đặt chỗ này đã có đơn hàng. Vui lòng xem trang xác nhận hoặc tra cứu đặt chỗ."
+msgstr ""
+
+#: includes/class-mxt-woo-bridge.php:491
+msgid "Tổng tiền vừa thay đổi. Vui lòng tải lại trang để xem giá mới rồi đặt vé."
+msgstr ""
+
+#. translators: %d: id đơn đã có.
+#: includes/class-mxt-woo-bridge.php:557
+#, php-format
+msgid "Đặt chỗ này đã có đơn #%d – huỷ đơn trùng, không thu tiền."
+msgstr ""
+
+#: includes/class-mxt-woo-bridge.php:573
+msgid "Cảnh báo: tổng đơn khác báo giá Mây Xanh, cần kiểm tra."
+msgstr ""
+
+#. translators: %s: lý do.
+#: includes/class-mxt-woo-bridge.php:605
+#, php-format
+msgid "Không xác nhận được đặt chỗ: %s"
+msgstr ""
+
+#: includes/class-mxt-woo-bridge.php:607
+msgid "Đặt chỗ đã xác nhận, ghế đã chốt, email xác nhận + vé PDF đã gửi khách."
+msgstr ""
+
+#. translators: %s: giờ hết hạn.
+#: includes/class-mxt-woo-bridge.php:614
+#, php-format
+msgid "Chờ chuyển khoản: giữ ghế tới %s."
+msgstr ""
+
+#. translators: %s: thời gian giữ chỗ, vd 15 phút.
+#: includes/class-mxt-woo-bridge.php:619
+#, php-format
+msgid "Không gia hạn giữ chỗ cho chuyển khoản: email/IP này đã có một đặt chỗ chuyển khoản đang chờ. Ghế hết hạn theo thời gian giữ chỗ thường (%s)."
+msgstr ""
+
+#. translators: %s: thời gian giữ chỗ, vd 15 phút.
+#: includes/class-mxt-woo-bridge.php:621
+#, php-format
+msgid "Không gia hạn giữ chỗ cho chuyển khoản: chuyến đã chạm trần ghế dành cho chuyển khoản. Ghế hết hạn theo thời gian giữ chỗ thường (%s)."
+msgstr ""
+
+#: includes/class-mxt-woo-bridge.php:626
+msgid "Đặt chỗ đã huỷ, ghế đã trả lại."
+msgstr ""
+
+#: includes/class-mxt-woo-bridge.php:658
+msgid "Hết thời gian giữ chỗ – đặt chỗ đã huỷ, ghế đã trả lại."
+msgstr ""
+
+#: includes/class-mxt-woo-bridge.php:658
+msgid "Đặt chỗ đã huỷ."
+msgstr ""
+
+#: includes/confirmation.php:174
+msgid "Ngân hàng Mẫu (demo)"
+msgstr ""
+
+#: includes/confirmation.php:211
+msgid "Hướng dẫn chuyển khoản"
+msgstr ""
+
+#: includes/confirmation.php:212
+msgid "Mã QR minh họa – mẫu, không quét được"
+msgstr ""
+
+#: includes/confirmation.php:212
+msgid "QR minh họa"
+msgstr ""
+
+#: includes/confirmation.php:213
+msgid "Số tiền"
+msgstr ""
+
+#: includes/confirmation.php:214
+#: includes/form-contact.php:167
+#: includes/form-contact.php:231
+#: includes/inquiries.php:82
+msgid "Nội dung"
+msgstr ""
+
+#. translators: 1: số tài khoản mẫu, 2: tên ngân hàng mẫu.
+#: includes/confirmation.php:216
+#: includes/woo-config.php:602
+msgid "Tài khoản"
+msgstr ""
+
+#. translators: 1: số tài khoản mẫu, 2: tên ngân hàng mẫu.
+#: includes/confirmation.php:216
+#, php-format
+msgid "%1$s (mẫu) · %2$s"
+msgstr ""
+
+#: includes/confirmation.php:217
+msgid "Chủ tài khoản"
+msgstr ""
+
+#. translators: %s: hạn giữ chỗ.
+#: includes/confirmation.php:219
+#, php-format
+msgid "Đây là mã QR và tài khoản MẪU của website demo: không quét được, không chuyển khoản thật. Chỗ được giữ đến %s."
+msgstr ""
+
+#: includes/confirmation.php:232
+msgid "Liên kết không hợp lệ hoặc đã hết hạn. Bạn có thể tra cứu bằng mã đặt chỗ và email."
+msgstr ""
+
+#: includes/confirmation.php:232
+#: includes/confirmation.php:264
+#: includes/confirmation.php:268
+#: includes/lookup.php:451
+msgid "Tra cứu đặt chỗ"
+msgstr ""
+
+#: includes/confirmation.php:240
+msgid "Đặt vé thành công"
+msgstr ""
+
+#: includes/confirmation.php:241
+msgid "Đã giữ chỗ – chờ thanh toán"
+msgstr ""
+
+#: includes/confirmation.php:242
+#: includes/emails-status.php:213
+msgid "Đặt chỗ đã huỷ"
+msgstr ""
+
+#: includes/confirmation.php:259
+msgid "Mã đặt chỗ của bạn"
+msgstr ""
+
+#. translators: %s: email người liên hệ.
+#: includes/confirmation.php:263
+#, php-format
+msgid "Vé điện tử đã được gửi tới %s. Hãy lưu mã đặt chỗ để tra cứu khi cần."
+msgstr ""
+
+#: includes/confirmation.php:264
+msgid "Tải vé PDF"
+msgstr ""
+
+#. translators: %s: hạn giữ chỗ.
+#: includes/confirmation.php:267
+#, php-format
+msgid "Mây Xanh đang giữ chỗ cho bạn đến %s. Vé điện tử được gửi qua email ngay khi thanh toán được xác nhận."
+msgstr ""
+
+#: includes/confirmation.php:271
+#: includes/passenger-form.php:375
+#: includes/passenger-form.php:565
+#: includes/results-page.php:77
+#: includes/shortcodes.php:171
+#: includes/shortcodes.php:208
+#: includes/woo-config.php:261
+#: includes/woo-config.php:262
+msgid "Tìm chuyến bay"
+msgstr ""
+
+#: includes/confirmation.php:300
+#: includes/emails.php:140
+msgid "Vé và thuế phí"
+msgstr ""
+
+#: includes/confirmation.php:304
+msgid "Tổng cộng"
+msgstr ""
+
+#: includes/confirmation.php:304
+msgid "Đã gồm thuế phí"
+msgstr ""
+
+#: includes/confirmation.php:306
+msgid "lúc"
+msgstr ""
+
+#: includes/cron.php:25
+msgid "Mỗi phút (Mây Xanh)"
+msgstr ""
+
+#: includes/csv-export.php:36
+#: includes/shortcodes.php:242
+#: assets/js/blocks.js:495
+msgid "Ngày đi"
+msgstr ""
+
+#: includes/csv-export.php:37
+msgid "Chuyến đi"
+msgstr ""
+
+#: includes/csv-export.php:38
+#: includes/shortcodes.php:249
+#: assets/js/blocks.js:496
+msgid "Ngày về"
+msgstr ""
+
+#: includes/csv-export.php:39
+msgid "Chuyến về"
+msgstr ""
+
+#: includes/csv-export.php:41
+#: includes/passenger-form.php:30
+#: includes/shortcodes.php:263
+msgid "Người lớn"
+msgstr ""
+
+#. translators: %s: phần trăm giá, vd 75%.
+#: includes/csv-export.php:42
+#: includes/passenger-form.php:31
+#: includes/shortcodes.php:265
+msgid "Trẻ em"
+msgstr ""
+
+#. translators: %s: phần trăm giá, vd 10%.
+#: includes/csv-export.php:43
+#: includes/passenger-form.php:32
+#: includes/shortcodes.php:267
+msgid "Em bé"
+msgstr ""
+
+#: includes/csv-export.php:47
+msgid "Vé (đồng)"
+msgstr ""
+
+#: includes/csv-export.php:48
+msgid "Thuế phí (đồng)"
+msgstr ""
+
+#: includes/csv-export.php:49
+msgid "Giảm giá (đồng)"
+msgstr ""
+
+#: includes/csv-export.php:50
+msgid "Tổng (đồng)"
+msgstr ""
+
+#: includes/csv-export.php:54
+#: includes/form-contact.php:168
+#: includes/form-newsletter.php:88
+msgid "Ghi chú"
+msgstr ""
+
+#: includes/csv-export.php:116
+msgid "Tệp CSV mã hoá UTF-8 có BOM (mở bằng Excel vẫn đúng dấu tiếng Việt). Ô bắt đầu bằng = + - @ được thêm dấu nháy đơn để không bị hiểu là công thức. Tệp chứa dữ liệu cá nhân của khách (thử nghiệm) – không chia sẻ."
+msgstr ""
+
+#. translators: %d: số đặt chỗ.
+#: includes/csv-export.php:119
+#, php-format
+msgid "Tất cả (%d)"
+msgstr ""
+
+#: includes/csv-export.php:124
+msgid "Tải tệp CSV"
+msgstr ""
+
+#: includes/csv-export.php:145
+msgid "Không tạo được tệp CSV."
+msgstr ""
+
+#. translators: 1: hotline, 2: giờ làm việc.
+#: includes/emails-status.php:33
+#: includes/emails-status.php:56
+#: includes/emails.php:122
+#: includes/emails.php:148
+msgid "Website demo — vé không có giá trị sử dụng"
+msgstr ""
+
+#. translators: %s: tên người liên hệ.
+#. translators: %s: tên người nhận.
+#: includes/emails-status.php:36
+#: includes/emails-status.php:69
+#: includes/emails.php:125
+#: includes/i18n-overrides.php:39
+#, php-format
+msgid "Chào %s,"
+msgstr ""
+
+#: includes/emails-status.php:52
+#: includes/emails-status.php:83
+msgid "Xem đặt chỗ"
+msgstr ""
+
+#: includes/emails-status.php:54
+#: includes/emails.php:146
+msgid "Tra cứu đặt chỗ bằng mã và email"
+msgstr ""
+
+#. translators: 1: hotline, 2: giờ làm việc.
+#: includes/emails-status.php:55
+#, php-format
+msgid "Cần hỗ trợ? Gọi %1$s, %2$s."
+msgstr ""
+
+#: includes/emails-status.php:85
+msgid "Tra cứu đặt chỗ (mã + email)"
+msgstr ""
+
+#: includes/emails-status.php:87
+#: includes/forms.php:397
+msgid "Website demo — vé không có giá trị sử dụng."
+msgstr ""
+
+#: includes/emails-status.php:151
+msgid "Số tiền hoàn lần này"
+msgstr ""
+
+#: includes/emails-status.php:152
+msgid "Tổng đã hoàn"
+msgstr ""
+
+#: includes/emails-status.php:153
+msgid "Tổng thanh toán của đơn"
+msgstr ""
+
+#: includes/emails-status.php:156
+msgid "Lý do"
+msgstr ""
+
+#: includes/emails-status.php:159
+msgid "Đã hoàn tiền và huỷ đặt chỗ"
+msgstr ""
+
+#: includes/emails-status.php:159
+msgid "Hoàn tiền một phần"
+msgstr ""
+
+#: includes/emails-status.php:160
+msgid "Đã hoàn tiền · Đã huỷ"
+msgstr ""
+
+#: includes/emails-status.php:160
+msgid "Đã hoàn một phần · Vẫn giữ chỗ"
+msgstr ""
+
+#. translators: 1: số tiền, 2: mã đặt chỗ.
+#: includes/emails-status.php:166
+#, php-format
+msgid "Mây Xanh Travel đã hoàn %1$s cho đặt chỗ %2$s. Đặt chỗ đã được huỷ và ghế đã trả lại cho chuyến bay; vé điện tử gửi trước đó không còn hiệu lực."
+msgstr ""
+
+#. translators: 1: số tiền, 2: mã đặt chỗ.
+#: includes/emails-status.php:170
+#, php-format
+msgid "Mây Xanh Travel đã hoàn %1$s cho đặt chỗ %2$s. Đặt chỗ của bạn vẫn giữ nguyên, vé điện tử đã gửi vẫn dùng như trước."
+msgstr ""
+
+#: includes/emails-status.php:173
+msgid "Tiền hoàn về phương thức thanh toán ban đầu, thường trong 5–7 ngày làm việc. Đây là website demo: không có giao dịch thật."
+msgstr ""
+
+#. translators: 1: mã đặt chỗ, 2: số tiền.
+#: includes/emails-status.php:177
+#, php-format
+msgid "[Mây Xanh Travel] Đã hoàn tiền và huỷ đặt chỗ %1$s – %2$s"
+msgstr ""
+
+#. translators: 1: mã đặt chỗ, 2: số tiền.
+#: includes/emails-status.php:179
+#, php-format
+msgid "[Mây Xanh Travel] Hoàn tiền một phần đặt chỗ %1$s – %2$s"
+msgstr ""
+
+#: includes/emails-status.php:184
+msgid "Đã gửi email hoàn tiền tiếng Việt cho khách."
+msgstr ""
+
+#. translators: %s: mã đặt chỗ.
+#: includes/emails-status.php:219
+#, php-format
+msgid "Đặt chỗ %s đã được huỷ, ghế đã trả lại cho chuyến bay."
+msgstr ""
+
+#: includes/emails-status.php:225
+msgid "Tổng đặt chỗ"
+msgstr ""
+
+#: includes/emails-status.php:227
+msgid "Nếu bạn đã thanh toán, Mây Xanh sẽ hoàn tiền và gửi email xác nhận số tiền hoàn. Đây là website demo: không có giao dịch thật."
+msgstr ""
+
+#. translators: %s: mã đặt chỗ.
+#: includes/emails-status.php:230
+#, php-format
+msgid "[Mây Xanh Travel] Đặt chỗ %s đã huỷ"
+msgstr ""
+
+#: includes/emails.php:126
+msgid "Đặt chỗ của bạn đã được xác nhận. Vé điện tử (PDF) đính kèm email này."
+msgstr ""
+
+#. translators: %s: mã giảm giá.
+#: includes/emails.php:144
+#: templates/ticket.php:79
+msgid "Tổng thanh toán (đã gồm thuế phí)"
+msgstr ""
+
+#: includes/emails.php:145
+msgid "Xem đặt chỗ và tải vé"
+msgstr ""
+
+#: includes/emails.php:147
+msgid "Có mặt tại sân bay trước giờ khởi hành 90 phút, mang theo CCCD/hộ chiếu (trẻ em: giấy khai sinh)."
+msgstr ""
+
+#. translators: 1: mã đặt chỗ, 2: hành trình.
+#: includes/emails.php:174
+#, php-format
+msgid "[Mây Xanh Travel] Xác nhận đặt chỗ %1$s – %2$s"
+msgstr ""
+
+#. translators: %s: mã đặt chỗ.
+#: includes/emails.php:239
+#, php-format
+msgid "[Mây Xanh Travel] Đặt chỗ mới %s"
+msgstr ""
+
+#: includes/form-contact.php:28
+#: includes/site-settings.php:31
+msgid "Hỗ trợ đặt vé mới"
+msgstr ""
+
+#: includes/form-contact.php:29
+#: includes/site-settings.php:32
+msgid "Đổi chuyến, hoàn vé"
+msgstr ""
+
+#: includes/form-contact.php:30
+#: includes/site-settings.php:33
+msgid "Thanh toán, chuyển khoản"
+msgstr ""
+
+#: includes/form-contact.php:31
+#: includes/site-settings.php:34
+msgid "Hành lý, giấy tờ"
+msgstr ""
+
+#: includes/form-contact.php:32
+#: includes/site-settings.php:35
+msgid "Góp ý cho website"
+msgstr ""
+
+#: includes/form-contact.php:33
+#: includes/site-settings.php:36
+msgid "Chủ đề khác"
+msgstr ""
+
+#: includes/form-contact.php:82
+msgid "Vui lòng nhập họ và tên."
+msgstr ""
+
+#: includes/form-contact.php:84
+msgid "Họ và tên dài từ 2 đến 80 ký tự."
+msgstr ""
+
+#: includes/form-contact.php:87
+msgid "Vui lòng nhập email."
+msgstr ""
+
+#: includes/form-contact.php:89
+#: includes/form-newsletter.php:61
+#: includes/lookup.php:60
+#: includes/passenger-form.php:184
+#: includes/ui.php:320
+msgid "Email chưa đúng, ví dụ ten@example.com"
+msgstr ""
+
+#: includes/form-contact.php:92
+msgid "Số điện thoại cần 10 số, bắt đầu bằng 0 (ví dụ 0912 345 678), hoặc để trống."
+msgstr ""
+
+#: includes/form-contact.php:96
+msgid "Vui lòng chọn chủ đề."
+msgstr ""
+
+#: includes/form-contact.php:100
+msgid "Vui lòng nhập nội dung tin nhắn."
+msgstr ""
+
+#: includes/form-contact.php:102
+msgid "Nội dung cần ít nhất 20 ký tự để chúng tôi hiểu rõ yêu cầu."
+msgstr ""
+
+#: includes/form-contact.php:104
+msgid "Nội dung tối đa 2000 ký tự."
+msgstr ""
+
+#: includes/form-contact.php:107
+msgid "Vui lòng đồng ý với Chính sách bảo mật để gửi tin nhắn."
+msgstr ""
+
+#: includes/form-contact.php:155
+msgid "Không lưu được tin nhắn, vui lòng thử lại."
+msgstr ""
+
+#. translators: %s: họ tên người gửi.
+#: includes/form-contact.php:160
+#, php-format
+msgid "Tin nhắn liên hệ mới từ %s"
+msgstr ""
+
+#: includes/form-contact.php:162
+#: includes/inquiries.php:77
+msgid "Số tham chiếu"
+msgstr ""
+
+#: includes/form-contact.php:163
+#: includes/inquiries.php:78
+msgid "Họ tên"
+msgstr ""
+
+#: includes/form-contact.php:165
+#: includes/inquiries.php:80
+#: includes/passenger-form.php:404
+#: includes/passenger-form.php:471
+#: includes/woo-config.php:93
+msgid "Số điện thoại"
+msgstr ""
+
+#: includes/form-contact.php:166
+#: includes/form-contact.php:223
+#: includes/inquiries.php:81
+msgid "Chủ đề"
+msgstr ""
+
+#: includes/form-contact.php:168
+#: includes/form-newsletter.php:88
+msgid "Gửi khi trình duyệt tắt JavaScript (không có token thời gian)."
+msgstr ""
+
+#: includes/form-contact.php:209
+msgid "Gửi tin nhắn cho Mây Xanh Travel"
+msgstr ""
+
+#: includes/form-contact.php:220
+msgid "Số điện thoại (không bắt buộc)"
+msgstr ""
+
+#: includes/form-contact.php:224
+msgid "Chọn chủ đề"
+msgstr ""
+
+#: includes/form-contact.php:233
+msgid "Từ 20 đến 2000 ký tự. Nếu đã đặt vé, hãy ghi kèm mã đặt chỗ 6 ký tự."
+msgstr ""
+
+#. translators: %s: liên kết "Chính sách bảo mật".
+#: includes/form-contact.php:239
+#, php-format
+msgid "Tôi đồng ý để Mây Xanh Travel lưu thông tin trên nhằm trả lời tin nhắn, theo %s."
+msgstr ""
+
+#: includes/form-contact.php:240
+#: includes/passenger-form.php:535
+msgid "Chính sách bảo mật"
+msgstr ""
+
+#: includes/form-contact.php:243
+msgid "Gửi tin nhắn"
+msgstr ""
+
+#: includes/form-contact.php:244
+msgid "Bản demo: tin nhắn được lưu trong trang quản trị và báo về email quản trị của website; không có email nào gửi tới bạn."
+msgstr ""
+
+#: includes/form-newsletter.php:58
+msgid "Vui lòng nhập email để nhận ưu đãi."
+msgstr ""
+
+#. translators: %s: email.
+#: includes/form-newsletter.php:71
+#, php-format
+msgid "Đăng ký nhận tin: %s"
+msgstr ""
+
+#: includes/form-newsletter.php:80
+msgid "Không lưu được đăng ký, vui lòng thử lại."
+msgstr ""
+
+#: includes/form-newsletter.php:84
+msgid "Đăng ký nhận tin mới"
+msgstr ""
+
+#: includes/form-newsletter.php:87
+#: includes/inquiries.php:84
+msgid "Gửi từ trang"
+msgstr ""
+
+#: includes/form-newsletter.php:119
+msgid "Đăng ký nhận ưu đãi qua email"
+msgstr ""
+
+#: includes/form-newsletter.php:122
+#: includes/form-newsletter.php:123
+msgid "Email của bạn"
+msgstr ""
+
+#: includes/form-newsletter.php:124
+msgid "Đăng ký"
+msgstr ""
+
+#: includes/form-newsletter.php:127
+msgid "Bản demo: email chỉ được lưu trong trang quản trị, không có bản tin nào được gửi đi."
+msgstr ""
+
+#: includes/forms.php:53
+msgid "Bản xem tĩnh: form này chỉ hoạt động ở bản WordPress đầy đủ của Mây Xanh Travel (xem README và video demo)."
+msgstr ""
+
+#: includes/forms.php:84
+#: includes/lookup.php:473
+#: includes/passenger-form.php:457
+msgid "Để trống ô này"
+msgstr ""
+
+#: includes/forms.php:276
+msgid "Vui lòng kiểm tra lại các ô được đánh dấu bên dưới."
+msgstr ""
+
+#: includes/forms.php:277
+msgid "Phiên làm việc đã hết hạn. Vui lòng tải lại trang rồi gửi lại."
+msgstr ""
+
+#: includes/forms.php:278
+msgid "Bạn gửi hơi nhanh. Vui lòng đợi vài giây rồi bấm gửi lại."
+msgstr ""
+
+#: includes/forms.php:279
+msgid "Bạn đã gửi quá nhiều lần. Vui lòng thử lại sau 10 phút."
+msgstr ""
+
+#. translators: %s: số tham chiếu, ví dụ LH-K7M3PX.
+#: includes/forms.php:309
+#, php-format
+msgid "Số tham chiếu: %s"
+msgstr ""
+
+#: includes/forms.php:397
+msgid "Xem trong trang quản trị: Liên hệ & bản tin."
+msgstr ""
+
+#. translators: %d: số phút.
+#. translators: %d: số phút giữ chỗ.
+#: includes/helpers.php:157
+#: includes/i18n-overrides.php:105
+#: includes/rules.php:91
+#, php-format
+msgid "%d phút"
+msgstr ""
+
+#. translators: %d: số giờ.
+#: includes/helpers.php:161
+#: includes/i18n-overrides.php:103
+#, php-format
+msgid "%d giờ"
+msgstr ""
+
+#. translators: 1: số giờ, 2: số phút.
+#: includes/helpers.php:164
+#, php-format
+msgid "%1$d giờ %2$d phút"
+msgstr ""
+
+#: includes/helpers.php:175
+msgid "Sáng sớm (trước 09:00)"
+msgstr ""
+
+#: includes/helpers.php:180
+msgid "Buổi sáng (09:00–11:59)"
+msgstr ""
+
+#: includes/helpers.php:185
+msgid "Buổi chiều (12:00–17:59)"
+msgstr ""
+
+#: includes/helpers.php:190
+msgid "Buổi tối (từ 18:00)"
+msgstr ""
+
+#: includes/helpers.php:220
+msgid "Phổ thông"
+msgstr ""
+
+#: includes/helpers.php:221
+msgid "Phổ thông đặc biệt"
+msgstr ""
+
+#: includes/helpers.php:222
+msgid "Thương gia"
+msgstr ""
+
+#: includes/helpers.php:353
+msgid "Số hành khách không hợp lệ."
+msgstr ""
+
+#: includes/helpers.php:354
+msgid "Cần ít nhất 1 người lớn trong mỗi đặt chỗ."
+msgstr ""
+
+#: includes/helpers.php:355
+msgid "Mỗi đặt chỗ tối đa 9 hành khách (tính cả em bé)."
+msgstr ""
+
+#: includes/helpers.php:356
+msgid "Số em bé không được nhiều hơn số người lớn (mỗi em bé ngồi cùng một người lớn)."
+msgstr ""
+
+#: includes/helpers.php:357
+msgid "Giá vé của chuyến bay không hợp lệ."
+msgstr ""
+
+#: includes/helpers.php:358
+msgid "Hành trình không hợp lệ."
+msgstr ""
+
+#: includes/helpers.php:359
+msgid "Hết chỗ: chuyến bay không còn đủ ghế ở hạng này."
+msgstr ""
+
+#: includes/helpers.php:360
+msgid "Không tìm thấy chuyến bay."
+msgstr ""
+
+#: includes/helpers.php:361
+msgid "Hạng ghế không hợp lệ."
+msgstr ""
+
+#: includes/helpers.php:362
+msgid "Số ghế cần giữ không hợp lệ."
+msgstr ""
+
+#: includes/helpers.php:363
+msgid "Không tìm thấy lượt giữ chỗ."
+msgstr ""
+
+#: includes/helpers.php:364
+msgid "Lượt giữ chỗ đã kết thúc."
+msgstr ""
+
+#. translators: %s: thời gian giữ chỗ, vd 15 phút.
+#: includes/helpers.php:366
+#, php-format
+msgid "Đã hết %s giữ chỗ, ghế đã được trả lại. Vui lòng tìm chuyến lại."
+msgstr ""
+
+#: includes/helpers.php:367
+msgid "Không lưu được dữ liệu, vui lòng thử lại."
+msgstr ""
+
+#: includes/helpers.php:369
+#: includes/lookup.php:63
+msgid "Đã có lỗi xảy ra, vui lòng thử lại."
+msgstr ""
+
+#: includes/i18n-overrides.php:26
+msgid "<strong>Lỗi:</strong> Tên đăng nhập, email hoặc mật khẩu không đúng."
+msgstr ""
+
+#: includes/i18n-overrides.php:31
+msgid "<strong>Lỗi:</strong> Bạn đã đăng nhập sai quá nhiều lần."
+msgstr ""
+
+#: includes/i18n-overrides.php:32
+msgid "Vui lòng thử lại sau."
+msgstr ""
+
+#: includes/i18n-overrides.php:35
+msgid "[{site_title}] Đã bật cổng thanh toán \"{gateway_title}\""
+msgstr ""
+
+#: includes/i18n-overrides.php:36
+msgid "Đã bật cổng thanh toán \"{gateway_title}\""
+msgstr ""
+
+#: includes/i18n-overrides.php:37
+msgid "Đã bật cổng thanh toán"
+msgstr ""
+
+#. translators: 1: tên cổng thanh toán, 2: địa chỉ website.
+#: includes/i18n-overrides.php:41
+#, php-format
+msgid "Cổng thanh toán \"%1$s\" vừa được bật trên website %2$s"
+msgstr ""
+
+#: includes/i18n-overrides.php:42
+msgid "Nếu không phải bạn bật cổng này, hãy đăng nhập quản trị và cân nhắc tắt nó tại đây:"
+msgstr ""
+
+#. translators: %s: email quản trị.
+#: includes/i18n-overrides.php:44
+#, php-format
+msgid "Email này được gửi tới %s"
+msgstr ""
+
+#: includes/i18n-overrides.php:45
+msgid "Nếu bạn chủ động bật cổng này, có thể bỏ qua email."
+msgstr ""
+
+#: includes/i18n-overrides.php:47
+msgid "Tên này sẽ hiển thị trong trang Tài khoản của bạn."
+msgstr ""
+
+#. translators: %s: từ khóa tìm kiếm.
+#: includes/i18n-overrides.php:52
+#, php-format
+msgid "Kết quả tìm kiếm cho: %s"
+msgstr ""
+
+#: includes/i18n-overrides.php:53
+msgid "Không tìm thấy nội dung phù hợp. Vui lòng thử từ khóa khác."
+msgstr ""
+
+#: includes/i18n-overrides.php:54
+msgid "Đọc tiếp"
+msgstr ""
+
+#: includes/i18n-overrides.php:55
+msgid "Trang sau"
+msgstr ""
+
+#: includes/i18n-overrides.php:56
+msgid "Trang trước"
+msgstr ""
+
+#: includes/i18n-overrides.php:57
+msgid "Phân trang"
+msgstr ""
+
+#. translators: %d: số lần thử còn lại.
+#: includes/i18n-overrides.php:97
+#, php-format
+msgid "Còn <strong>%d</strong> lần thử."
+msgstr ""
+
+#. translators: %d: số giờ.
+#: includes/i18n-overrides.php:99
+#, php-format
+msgid "Vui lòng thử lại sau %d giờ."
+msgstr ""
+
+#. translators: %d: số phút.
+#: includes/i18n-overrides.php:101
+#, php-format
+msgid "Vui lòng thử lại sau %d phút."
+msgstr ""
+
+#: includes/inquiries.php:22
+#: includes/inquiries.php:39
+msgid "Liên hệ"
+msgstr ""
+
+#: includes/inquiries.php:23
+msgid "Bản tin"
+msgstr ""
+
+#: includes/inquiries.php:37
+msgid "Liên hệ & bản tin"
+msgstr ""
+
+#: includes/inquiries.php:38
+#: includes/inquiries.php:156
+msgid "Tin nhắn"
+msgstr ""
+
+#: includes/inquiries.php:40
+msgid "Tất cả tin nhắn"
+msgstr ""
+
+#: includes/inquiries.php:41
+#: includes/inquiries.php:237
+msgid "Chi tiết tin nhắn"
+msgstr ""
+
+#: includes/inquiries.php:42
+msgid "Xem tin nhắn"
+msgstr ""
+
+#: includes/inquiries.php:43
+msgid "Tìm tin nhắn"
+msgstr ""
+
+#: includes/inquiries.php:44
+msgid "Chưa có tin nhắn nào."
+msgstr ""
+
+#: includes/inquiries.php:45
+msgid "Thùng rác không có tin nhắn."
+msgstr ""
+
+#: includes/inquiries.php:83
+msgid "Đồng ý chính sách lúc"
+msgstr ""
+
+#: includes/inquiries.php:85
+msgid "Gửi không có JavaScript"
+msgstr ""
+
+#: includes/inquiries.php:141
+msgid "Có (không có token thời gian, chỉ qua honeypot + rate limit)"
+msgstr ""
+
+#: includes/inquiries.php:158
+msgid "Tên"
+msgstr ""
+
+#: includes/inquiries.php:202
+msgid "Lọc theo loại"
+msgstr ""
+
+#: includes/inquiries.php:204
+msgid "Mọi loại"
+msgstr ""
+
+#: includes/inquiries.php:261
+msgid "Gửi qua form trên website. Thông tin chỉ để xem, không sửa được."
+msgstr ""
+
+#: includes/lookup.php:55
+msgid "Không tìm thấy đặt chỗ phù hợp. Vui lòng kiểm tra lại mã đặt chỗ và email."
+msgstr ""
+
+#: includes/lookup.php:56
+msgid "Bạn đã tra cứu quá nhiều lần. Vui lòng thử lại sau 10 phút."
+msgstr ""
+
+#: includes/lookup.php:57
+msgid "Bạn thao tác hơi nhanh. Vui lòng đợi vài giây rồi bấm Tra cứu lại."
+msgstr ""
+
+#: includes/lookup.php:58
+msgid "Phiên làm việc đã hết hạn. Vui lòng tải lại trang rồi tra cứu lại."
+msgstr ""
+
+#: includes/lookup.php:59
+msgid "Mã đặt chỗ gồm 6 ký tự chữ và số, ví dụ K7M3PX."
+msgstr ""
+
+#: includes/lookup.php:61
+msgid "Dữ liệu gửi lên không hợp lệ."
+msgstr ""
+
+#: includes/lookup.php:94
+msgid "Vé điện tử đã được gửi tới email đặt vé. Mang theo giấy tờ tùy thân khi ra sân bay."
+msgstr ""
+
+#. translators: %s: hạn giữ chỗ (giờ, ngày).
+#: includes/lookup.php:97
+#, php-format
+msgid "Đang giữ chỗ đến %s. Vé được gửi qua email ngay khi thanh toán được xác nhận."
+msgstr ""
+
+#: includes/lookup.php:183
+msgid "Vui lòng kiểm tra lại thông tin tra cứu."
+msgstr ""
+
+#: includes/lookup.php:341
+msgid "Tên form"
+msgstr ""
+
+#: includes/lookup.php:451
+msgid "Nhập mã đặt chỗ 6 ký tự và email đã dùng khi đặt vé."
+msgstr ""
+
+#: includes/lookup.php:465
+msgid "Ví dụ: K7M3PX"
+msgstr ""
+
+#: includes/lookup.php:469
+msgid "Email đặt vé"
+msgstr ""
+
+#: includes/lookup.php:474
+msgid "Tra cứu"
+msgstr ""
+
+#: includes/lookup.php:475
+msgid "Mã đặt chỗ nằm trong email xác nhận và trên vé PDF. Vì lý do bảo mật, kết quả chỉ hiện tên hành khách đã che bớt."
+msgstr ""
+
+#: includes/lookup.php:485
+msgid "Không còn email xác nhận?"
+msgstr ""
+
+#: includes/lookup.php:485
+msgid "Liên hệ Mây Xanh"
+msgstr ""
+
+#: includes/meta-boxes.php:19
+msgid "Lịch bay mẫu"
+msgstr ""
+
+#: includes/meta-boxes.php:30
+#: includes/ui.php:149
+#: includes/ui.php:368
+msgid "Thứ Hai"
+msgstr ""
+
+#: includes/meta-boxes.php:31
+#: includes/ui.php:150
+#: includes/ui.php:368
+msgid "Thứ Ba"
+msgstr ""
+
+#: includes/meta-boxes.php:32
+#: includes/ui.php:151
+#: includes/ui.php:368
+msgid "Thứ Tư"
+msgstr ""
+
+#: includes/meta-boxes.php:33
+#: includes/ui.php:152
+#: includes/ui.php:368
+msgid "Thứ Năm"
+msgstr ""
+
+#: includes/meta-boxes.php:34
+#: includes/ui.php:153
+#: includes/ui.php:368
+msgid "Thứ Sáu"
+msgstr ""
+
+#: includes/meta-boxes.php:35
+#: includes/ui.php:154
+#: includes/ui.php:368
+msgid "Thứ Bảy"
+msgstr ""
+
+#: includes/meta-boxes.php:36
+msgid "Chủ nhật"
+msgstr ""
+
+#: includes/meta-boxes.php:54
+msgid "Số hiệu chuyến bay là tiêu đề (vd SM101). Hãng bay chọn ở hộp \"Hãng bay\". Giá là giá nền người lớn chưa gồm thuế phí, đơn vị đồng."
+msgstr ""
+
+#: includes/meta-boxes.php:65
+msgid "Giờ cất cánh"
+msgstr ""
+
+#: includes/meta-boxes.php:69
+msgid "Thời gian bay (phút)"
+msgstr ""
+
+#: includes/meta-boxes.php:73
+#: includes/meta-boxes.php:76
+msgid "Ngày bay trong tuần"
+msgstr ""
+
+#: includes/meta-boxes.php:87
+msgid "Giá nền (₫)"
+msgstr ""
+
+#: includes/meta-boxes.php:89
+msgid "Số ghế"
+msgstr ""
+
+#: includes/meta-boxes.php:95
+msgid "Dải giá Phổ thông theo ngày"
+msgstr ""
+
+#: includes/meta-boxes.php:97
+msgid "Thấp nhất (₫)"
+msgstr ""
+
+#: includes/meta-boxes.php:99
+msgid "Cao nhất (₫)"
+msgstr ""
+
+#: includes/meta-boxes.php:101
+msgid "Bộ sinh lịch giữ giá Phổ thông từng ngày trong dải này (0 = không giới hạn)."
+msgstr ""
+
+#: includes/meta-boxes.php:105
+msgid "Khi bấm Đăng/Cập nhật, lịch bay 60 ngày tới của mẫu này được sinh ngay (chỉ thêm ngày còn thiếu). Sửa mẫu chỉ ảnh hưởng các ngày bay sinh sau; ngày đã sinh giữ nguyên giá và ghế (sửa ở trang Lịch bay)."
+msgstr ""
+
+#: includes/meta-boxes.php:118
+msgid "— Chọn sân bay —"
+msgstr ""
+
+#: includes/meta-boxes.php:126
+msgid " – đã tắt"
+msgstr ""
+
+#: includes/meta-boxes.php:188
+msgid "Giờ bay"
+msgstr ""
+
+#: includes/meta-boxes.php:189
+msgid "Ngày trong tuần"
+msgstr ""
+
+#: includes/meta-boxes.php:190
+msgid "Giá nền Phổ thông"
+msgstr ""
+
+#: includes/meta-boxes.php:218
+msgid "Hằng ngày"
+msgstr ""
+
+#: includes/meta-boxes.php:235
+#: includes/meta-boxes.php:255
+msgid "Mã hãng (2–3 ký tự)"
+msgstr ""
+
+#: includes/meta-boxes.php:239
+#: includes/meta-boxes.php:259
+msgid "Màu nhận diện"
+msgstr ""
+
+#: includes/passenger-form.php:30
+#: includes/shortcodes.php:263
+msgid "Từ 12 tuổi"
+msgstr ""
+
+#: includes/passenger-form.php:31
+msgid "Từ 2 đến dưới 12 tuổi"
+msgstr ""
+
+#: includes/passenger-form.php:32
+msgid "Dưới 2 tuổi"
+msgstr ""
+
+#. translators: %d: số tuổi.
+#: includes/passenger-form.php:131
+#: includes/ui.php:331
+msgid "dưới 1 tuổi"
+msgstr ""
+
+#. translators: %d: số tuổi.
+#: includes/passenger-form.php:131
+#: includes/ui.php:333
+#, php-format
+msgid "%d tuổi"
+msgstr ""
+
+#: includes/passenger-form.php:132
+#: includes/ui.php:330
+msgid "ngày bay về"
+msgstr ""
+
+#: includes/passenger-form.php:132
+#: includes/ui.php:329
+msgid "ngày bay"
+msgstr ""
+
+#. translators: 1: "ngày bay"/"ngày bay về", 2: ngày dd/mm/yyyy, 3: tuổi.
+#: includes/passenger-form.php:136
+#: includes/ui.php:335
+#, php-format
+msgid "Người lớn phải từ 12 tuổi trở lên tại %1$s (%2$s). Ngày sinh này là %3$s."
+msgstr ""
+
+#. translators: 1: "ngày bay"/"ngày bay về", 2: ngày dd/mm/yyyy, 3: tuổi.
+#: includes/passenger-form.php:139
+#: includes/ui.php:337
+#, php-format
+msgid "Trẻ em phải từ 2 đến dưới 12 tuổi tại %1$s (%2$s). Ngày sinh này là %3$s."
+msgstr ""
+
+#. translators: 1: "ngày bay"/"ngày bay về", 2: ngày dd/mm/yyyy, 3: tuổi.
+#: includes/passenger-form.php:142
+#: includes/ui.php:339
+#, php-format
+msgid "Em bé phải dưới 2 tuổi tại %1$s (%2$s). Ngày sinh này là %3$s."
+msgstr ""
+
+#: includes/passenger-form.php:171
+#: includes/passenger-form.php:203
+#: includes/ui.php:316
+msgid "Vui lòng nhập họ và tên"
+msgstr ""
+
+#: includes/passenger-form.php:173
+#: includes/ui.php:317
+#: includes/woo-config.php:201
+msgid "Họ và tên chỉ gồm chữ cái và khoảng trắng (2–80 ký tự)."
+msgstr ""
+
+#: includes/passenger-form.php:180
+#: includes/ui.php:319
+msgid "Số điện thoại cần 10 số, bắt đầu bằng 0"
+msgstr ""
+
+#: includes/passenger-form.php:205
+#: includes/ui.php:318
+msgid "Nhập đủ họ và tên (ít nhất 2 từ), chỉ gồm chữ cái."
+msgstr ""
+
+#: includes/passenger-form.php:209
+#: includes/ui.php:321
+msgid "Vui lòng nhập ngày sinh"
+msgstr ""
+
+#: includes/passenger-form.php:211
+#: includes/ui.php:322
+msgid "Ngày sinh theo dạng dd/mm/yyyy"
+msgstr ""
+
+#: includes/passenger-form.php:215
+#: includes/ui.php:323
+msgid "Ngày sinh không hợp lệ."
+msgstr ""
+
+#: includes/passenger-form.php:221
+#: includes/ui.php:324
+msgid "Vui lòng chọn giới tính"
+msgstr ""
+
+#: includes/passenger-form.php:231
+#: includes/ui.php:325
+msgid "Vui lòng đồng ý với Điều kiện vé & hoàn huỷ và Chính sách bảo mật"
+msgstr ""
+
+#: includes/passenger-form.php:253
+msgid "Phiên làm việc đã hết hạn. Vui lòng kiểm tra lại thông tin và gửi lại."
+msgstr ""
+
+#: includes/passenger-form.php:254
+msgid "Không gửi được biểu mẫu. Vui lòng thử lại."
+msgstr ""
+
+#: includes/passenger-form.php:255
+msgid "Bạn gửi hơi nhanh. Vui lòng kiểm tra lại thông tin rồi bấm gửi lần nữa."
+msgstr ""
+
+#: includes/passenger-form.php:256
+msgid "Bạn đã gửi quá nhiều lần. Vui lòng thử lại sau ít phút."
+msgstr ""
+
+#: includes/passenger-form.php:257
+msgid "Bạn đang có đặt chỗ chưa thanh toán. Hãy hoàn tất thanh toán hoặc chờ hết thời gian giữ chỗ rồi đặt tiếp."
+msgstr ""
+
+#: includes/passenger-form.php:258
+msgid "Email này đang có đặt chỗ chưa thanh toán. Hãy hoàn tất thanh toán hoặc chờ hết thời gian giữ chỗ rồi đặt tiếp."
+msgstr ""
+
+#: includes/passenger-form.php:280
+#: includes/woo-config.php:493
+msgid "Tóm tắt đặt chỗ"
+msgstr ""
+
+#. translators: %d: số người lớn.
+#: includes/passenger-form.php:291
+#, php-format
+msgid "Người lớn × %d"
+msgstr ""
+
+#. translators: 1: số trẻ em, 2: phần trăm giá, vd 75%.
+#: includes/passenger-form.php:294
+#, php-format
+msgid "Trẻ em × %1$d (%2$s)"
+msgstr ""
+
+#. translators: 1: số em bé, 2: phần trăm giá, vd 10%.
+#: includes/passenger-form.php:298
+#, php-format
+msgid "Em bé × %1$d (%2$s)"
+msgstr ""
+
+#. translators: 1: số khách, 2: thuế phí mỗi khách.
+#: includes/passenger-form.php:301
+#, php-format
+msgid "Thuế phí %1$d × %2$s"
+msgstr ""
+
+#: includes/passenger-form.php:302
+msgid "Tạm tính chiều đi"
+msgstr ""
+
+#: includes/passenger-form.php:302
+msgid "Tạm tính chiều về"
+msgstr ""
+
+#. translators: %d: số khách.
+#: includes/passenger-form.php:309
+#, php-format
+msgid "Đã gồm thuế phí · %d khách"
+msgstr ""
+
+#: includes/passenger-form.php:372
+msgid "Thông tin hành khách"
+msgstr ""
+
+#. translators: %d: số khách.
+#: includes/passenger-form.php:390
+#, php-format
+msgid "Tóm tắt chuyến đi · %d khách"
+msgstr ""
+
+#: includes/passenger-form.php:396
+msgid "Chọn chuyến khác"
+msgstr ""
+
+#: includes/passenger-form.php:403
+#: includes/passenger-form.php:464
+msgid "Họ và tên người liên hệ"
+msgstr ""
+
+#: includes/passenger-form.php:406
+msgid "Đồng ý điều kiện vé và chính sách bảo mật"
+msgstr ""
+
+#. translators: 1: số thứ tự hành khách, 2: loại khách.
+#: includes/passenger-form.php:411
+#, php-format
+msgid "Họ tên hành khách %1$d (%2$s)"
+msgstr ""
+
+#. translators: 1: số thứ tự hành khách, 2: loại khách.
+#: includes/passenger-form.php:413
+#, php-format
+msgid "Ngày sinh của hành khách %1$d (%2$s)"
+msgstr ""
+
+#. translators: 1: số thứ tự hành khách, 2: loại khách.
+#: includes/passenger-form.php:415
+#, php-format
+msgid "Giới tính của hành khách %1$d (%2$s)"
+msgstr ""
+
+#: includes/passenger-form.php:428
+#: includes/ui.php:328
+msgid "Đổi số khách"
+msgstr ""
+
+#. translators: %d: số mục lỗi.
+#: includes/passenger-form.php:440
+#: includes/ui.php:327
+#, php-format
+msgid "Có %d mục cần sửa"
+msgstr ""
+
+#. translators: %s: thời gian giữ chỗ, vd 15 phút.
+#: includes/passenger-form.php:448
+#, php-format
+msgid "Chỗ chỉ được giữ %s sau khi bạn bấm \"Tiếp tục thanh toán\". Hãy kiểm tra kỹ họ tên và ngày sinh, vì sẽ khó sửa sau khi xuất vé."
+msgstr ""
+
+#: includes/passenger-form.php:460
+#: includes/passenger-form.php:461
+#: includes/site-settings.php:651
+msgid "Thông tin liên hệ"
+msgstr ""
+
+#: includes/passenger-form.php:461
+msgid "Chúng tôi gửi mã đặt chỗ và vé điện tử tới đây."
+msgstr ""
+
+#: includes/passenger-form.php:473
+msgid "Số điện thoại Việt Nam, 10 số."
+msgstr ""
+
+#. translators: 1: số thứ tự, 2: loại khách.
+#: includes/passenger-form.php:495
+#, php-format
+msgid "Hành khách %1$d: %2$s"
+msgstr ""
+
+#. translators: 1: số thứ tự, 2: loại khách.
+#: includes/passenger-form.php:496
+#, php-format
+msgid "Hành khách %1$d · %2$s"
+msgstr ""
+
+#: includes/passenger-form.php:500
+msgid "Ví dụ: NGUYỄN VĂN AN"
+msgstr ""
+
+#: includes/passenger-form.php:501
+msgid "Nhập đúng như trên CCCD, hộ chiếu hoặc giấy khai sinh; có dấu hoặc không dấu đều được."
+msgstr ""
+
+#: includes/passenger-form.php:509
+msgid "Ví dụ: 05/09/2015"
+msgstr ""
+
+#. translators: 1: link Điều kiện vé, 2: link Chính sách bảo mật.
+#: includes/passenger-form.php:533
+#, php-format
+msgid "Tôi đã đọc và đồng ý với %1$s và %2$s."
+msgstr ""
+
+#: includes/passenger-form.php:534
+msgid "Điều kiện vé & hoàn huỷ"
+msgstr ""
+
+#. translators: %d: số khách.
+#: includes/passenger-form.php:542
+#: includes/passenger-form.php:547
+#: includes/passenger-form.php:606
+#: includes/passenger-form.php:608
+msgid "Tiếp tục thanh toán"
+msgstr ""
+
+#. translators: %d: số khách.
+#: includes/passenger-form.php:547
+#: includes/woo-config.php:545
+#, php-format
+msgid "Tổng %d khách"
+msgstr ""
+
+#: includes/passenger-form.php:565
+msgid "Liên kết không hợp lệ hoặc đã hết hạn."
+msgstr ""
+
+#: includes/passenger-form.php:591
+msgid "Đã giữ chỗ cho bạn"
+msgstr ""
+
+#: includes/passenger-form.php:591
+msgid "Hết thời gian giữ chỗ"
+msgstr ""
+
+#: includes/passenger-form.php:595
+#: includes/woo-config.php:516
+msgid "Chỗ của bạn được giữ trong"
+msgstr ""
+
+#: includes/passenger-form.php:596
+#: includes/passenger-form.php:611
+#: includes/woo-config.php:518
+msgid "Tìm chuyến lại"
+msgstr ""
+
+#: includes/passenger-form.php:597
+msgid "Thông tin hành khách đã được lưu và ghế đã được giữ. Bước tiếp theo: thanh toán."
+msgstr ""
+
+#: includes/passenger-form.php:608
+msgid "Cổng thanh toán đang được kết nối. Chỗ của bạn vẫn được giữ tới hết thời gian trên."
+msgstr ""
+
+#: includes/patterns.php:325
+#: assets/js/blocks.js:584
+msgid "Giá tốt hôm nay"
+msgstr ""
+
+#. translators: 1: thành phố đi, 2: thành phố đến, 3: giá thấp nhất.
+#: includes/patterns.php:327
+#, php-format
+msgid "%1$s → %2$s từ %3$s"
+msgstr ""
+
+#: includes/popular-routes.php:184
+#: includes/results-page.php:234
+msgid "từ"
+msgstr ""
+
+#: includes/popular-routes.php:185
+msgid "1 người lớn, đã gồm thuế phí"
+msgstr ""
+
+#: includes/popular-routes.php:187
+msgid "Chưa có lịch bay trong 60 ngày tới"
+msgstr ""
+
+#: includes/popular-routes.php:187
+msgid "Xem chuyến bay khác"
+msgstr ""
+
+#: includes/post-types.php:113
+msgid "Tất cả chuyến bay mẫu"
+msgstr ""
+
+#: includes/post-types.php:114
+msgid "Thêm chuyến"
+msgstr ""
+
+#: includes/post-types.php:115
+msgid "Thêm chuyến bay mẫu"
+msgstr ""
+
+#: includes/post-types.php:116
+msgid "Sửa chuyến bay mẫu"
+msgstr ""
+
+#: includes/post-types.php:117
+msgid "Chuyến bay mẫu mới"
+msgstr ""
+
+#: includes/post-types.php:118
+msgid "Tìm chuyến bay mẫu"
+msgstr ""
+
+#: includes/post-types.php:119
+msgid "Chưa có chuyến bay mẫu."
+msgstr ""
+
+#: includes/post-types.php:120
+msgid "Thùng rác không có chuyến bay mẫu."
+msgstr ""
+
+#: includes/post-types.php:122
+msgid "Lịch tuần của một số hiệu chuyến bay (dữ liệu giả lập). Bộ sinh lịch tạo từng ngày bay từ mẫu này."
+msgstr ""
+
+#. translators: %d: số bộ lọc đang bật.
+#: includes/post-types.php:148
+#: includes/post-types.php:149
+#: includes/post-types.php:150
+#: includes/rest.php:264
+#: includes/results-page.php:228
+msgid "Hãng bay"
+msgstr ""
+
+#: includes/post-types.php:151
+msgid "Tất cả hãng bay"
+msgstr ""
+
+#: includes/post-types.php:152
+msgid "Sửa hãng bay"
+msgstr ""
+
+#: includes/post-types.php:153
+msgid "Thêm hãng bay"
+msgstr ""
+
+#: includes/post-types.php:154
+msgid "Tìm hãng bay"
+msgstr ""
+
+#: includes/post-types.php:155
+msgid "Chưa có hãng bay."
+msgstr ""
+
+#. translators: %s: mã giảm giá.
+#: includes/promos.php:117
+#: includes/woo-config.php:485
+#, php-format
+msgid "Mã %s"
+msgstr ""
+
+#. translators: %s: mã giảm giá.
+#: includes/promos.php:117
+#: includes/woo-config.php:256
+#: includes/woo-config.php:431
+#: includes/woo-config.php:434
+msgid "Mã giảm giá"
+msgstr ""
+
+#: includes/rest.php:55
+msgid "Mã sân bay phải là một chuỗi 3 chữ cái (vd HAN)."
+msgstr ""
+
+#. translators: %s: danh sách mã sân bay.
+#: includes/rest.php:59
+#, php-format
+msgid "Mã sân bay không hợp lệ. Chọn một trong: %s."
+msgstr ""
+
+#: includes/rest.php:84
+msgid "Ngày phải có dạng YYYY-MM-DD và là ngày có thật."
+msgstr ""
+
+#: includes/rest.php:87
+msgid "Không thể chọn ngày bay trong quá khứ."
+msgstr ""
+
+#: includes/rest.php:90
+#: includes/shortcodes.php:78
+#: includes/shortcodes.php:88
+#: includes/ui.php:390
+msgid "Chỉ tìm được chuyến bay trong vòng 365 ngày tới."
+msgstr ""
+
+#. translators: 1: tên trường, 2: nhỏ nhất, 3: lớn nhất.
+#: includes/rest.php:119
+#, php-format
+msgid "%1$s phải là số nguyên từ %2$s đến %3$s."
+msgstr ""
+
+#. translators: 1: tên trường, 2: danh sách giá trị.
+#: includes/rest.php:148
+#: includes/rest.php:183
+#, php-format
+msgid "%1$s không hợp lệ. Giá trị cho phép: %2$s."
+msgstr ""
+
+#. translators: %s: tên trường.
+#: includes/rest.php:178
+#, php-format
+msgid "%s phải là chuỗi, nhiều giá trị cách nhau bằng dấu phẩy."
+msgstr ""
+
+#: includes/rest.php:212
+msgid "Mã sân bay đi (IATA, vd HAN)."
+msgstr ""
+
+#: includes/rest.php:218
+msgid "Mã sân bay đến."
+msgstr ""
+
+#: includes/rest.php:224
+msgid "Ngày đi YYYY-MM-DD."
+msgstr ""
+
+#: includes/rest.php:230
+msgid "Ngày về YYYY-MM-DD (khứ hồi, tùy chọn)."
+msgstr ""
+
+#: includes/rest.php:235
+msgid "Số người lớn (từ 12 tuổi)."
+msgstr ""
+
+#: includes/rest.php:237
+msgid "Số người lớn"
+msgstr ""
+
+#: includes/rest.php:241
+msgid "Số trẻ em (2 đến dưới 12 tuổi)."
+msgstr ""
+
+#: includes/rest.php:243
+msgid "Số trẻ em"
+msgstr ""
+
+#: includes/rest.php:247
+msgid "Số em bé (dưới 2 tuổi)."
+msgstr ""
+
+#: includes/rest.php:249
+msgid "Số em bé"
+msgstr ""
+
+#: includes/rest.php:253
+msgid "Hạng ghế: eco, prem, biz."
+msgstr ""
+
+#: includes/rest.php:255
+#: includes/shortcodes.php:284
+msgid "Hạng ghế"
+msgstr ""
+
+#: includes/rest.php:259
+msgid "Lọc hãng: mã hãng, nhiều mã cách nhau bằng dấu phẩy (vd SM,LS)."
+msgstr ""
+
+#: includes/rest.php:269
+msgid "Lọc khung giờ: early, morning, afternoon, evening (cách nhau bằng dấu phẩy)."
+msgstr ""
+
+#: includes/rest.php:274
+msgid "Khung giờ"
+msgstr ""
+
+#: includes/rest.php:279
+msgid "Giá tối đa cho 1 người lớn (đã gồm thuế phí), đồng."
+msgstr ""
+
+#: includes/rest.php:280
+msgid "Giá tối đa"
+msgstr ""
+
+#: includes/rest.php:284
+msgid "Sắp xếp: price_asc (giá thấp nhất), time_asc (giờ bay sớm nhất)."
+msgstr ""
+
+#: includes/rest.php:286
+msgid "Kiểu sắp xếp"
+msgstr ""
+
+#: includes/rest.php:321
+msgid "Ngày nhỏ nhất được chọn (vd ngày đi khi xem dải ngày chiều về), YYYY-MM-DD."
+msgstr ""
+
+#: includes/rest.php:369
+#: includes/rest.php:395
+#: includes/shortcodes.php:69
+#: includes/ui.php:386
+msgid "Điểm đến phải khác điểm đi."
+msgstr ""
+
+#: includes/rest.php:372
+#: includes/shortcodes.php:86
+#: includes/ui.php:392
+msgid "Ngày về không được trước ngày đi."
+msgstr ""
+
+#: includes/results-page.php:63
+msgid "Bản xem tĩnh: tìm chuyến, giữ chỗ và thanh toán chỉ hoạt động ở bản WordPress đầy đủ của Mây Xanh Travel (xem README và video demo)."
+msgstr ""
+
+#: includes/results-page.php:70
+msgid "đến"
+msgstr ""
+
+#: includes/results-page.php:81
+msgid "Sửa tìm kiếm"
+msgstr ""
+
+#: includes/results-page.php:95
+msgid "Chọn điểm đi, điểm đến, ngày bay và số hành khách rồi bấm \"Tìm chuyến bay\". Giá hiển thị đã gồm thuế phí."
+msgstr ""
+
+#: includes/results-page.php:100
+msgid "Thông tin tìm kiếm chưa hợp lệ:"
+msgstr ""
+
+#: includes/results-page.php:106
+msgid "Sửa lại trong form \"Sửa tìm kiếm\" phía trên."
+msgstr ""
+
+#: includes/results-page.php:110
+msgid "Chiều bay"
+msgstr ""
+
+#. translators: %s: ngày dd/mm.
+#: includes/results-page.php:111
+#: includes/results-page.php:250
+#, php-format
+msgid "1. Chọn chiều đi · %s"
+msgstr ""
+
+#. translators: %s: ngày dd/mm.
+#: includes/results-page.php:112
+#, php-format
+msgid "2. Chọn chiều về · %s"
+msgstr ""
+
+#: includes/results-page.php:116
+msgid "Chọn ngày bay khác"
+msgstr ""
+
+#: includes/results-page.php:118
+#: includes/results-page.php:225
+msgid "Bộ lọc"
+msgstr ""
+
+#: includes/results-page.php:120
+msgid "Lọc & sắp xếp"
+msgstr ""
+
+#: includes/results-page.php:120
+#: includes/results-page.php:226
+msgid "Chưa lọc"
+msgstr ""
+
+#: includes/results-page.php:122
+msgid "Đang tải bộ lọc…"
+msgstr ""
+
+#: includes/results-page.php:127
+msgid "Danh sách chuyến bay"
+msgstr ""
+
+#. translators: 1: số chuyến đang hiển thị, 2: tổng số chuyến.
+#: includes/results-page.php:129
+#: includes/results-page.php:217
+msgid "Đang tìm chuyến bay…"
+msgstr ""
+
+#: includes/results-page.php:130
+msgid "Sắp xếp theo"
+msgstr ""
+
+#: includes/results-page.php:131
+msgid "Giá thấp nhất"
+msgstr ""
+
+#: includes/results-page.php:132
+msgid "Giờ bay sớm nhất"
+msgstr ""
+
+#. translators: 1: thuế phí, 2: % trẻ em, 3: % em bé.
+#: includes/results-page.php:135
+#, php-format
+msgid "Giá mỗi người lớn đã gồm thuế phí %1$s/chiều. Trẻ em %2$s, em bé %3$s giá vé."
+msgstr ""
+
+#. translators: 1: thuế phí, 2: % trẻ em, 3: % em bé.
+#: includes/results-page.php:135
+msgid "Điều kiện hạng vé"
+msgstr ""
+
+#: includes/results-page.php:147
+msgid "Chọn chuyến về"
+msgstr ""
+
+#. translators: %d: số chuyến bay.
+#: includes/results-page.php:215
+#, php-format
+msgid "Tìm thấy %d chuyến bay"
+msgstr ""
+
+#. translators: 1: số chuyến đang hiển thị, 2: tổng số chuyến.
+#: includes/results-page.php:216
+#, php-format
+msgid "Hiển thị %1$d trên %2$d chuyến bay"
+msgstr ""
+
+#: includes/results-page.php:219
+msgid "Không còn chuyến bay phù hợp trong ngày này. Thử chọn ngày khác ở dải ngày phía trên hoặc đổi điểm đến."
+msgstr ""
+
+#: includes/results-page.php:220
+msgid "Không có chuyến nào khớp bộ lọc hiện tại."
+msgstr ""
+
+#: includes/results-page.php:221
+msgid "Xoá bộ lọc"
+msgstr ""
+
+#: includes/results-page.php:222
+msgid "Không tải được kết quả"
+msgstr ""
+
+#: includes/results-page.php:223
+msgid "Kết nối bị gián đoạn. Vui lòng kiểm tra mạng rồi thử lại."
+msgstr ""
+
+#: includes/results-page.php:224
+msgid "Thử lại"
+msgstr ""
+
+#. translators: %d: số bộ lọc đang bật.
+#: includes/results-page.php:227
+#, php-format
+msgid "%d bộ lọc"
+msgstr ""
+
+#: includes/results-page.php:229
+msgid "Khung giờ cất cánh"
+msgstr ""
+
+#: includes/results-page.php:230
+msgid "Giá tối đa (1 người lớn)"
+msgstr ""
+
+#. translators: %d: số chuyến.
+#: includes/results-page.php:231
+#, php-format
+msgid "Xem %d chuyến"
+msgstr ""
+
+#. translators: %s: số tiền đã định dạng.
+#: includes/results-page.php:232
+#, php-format
+msgid "%s đồng"
+msgstr ""
+
+#. translators: %s: số tiền đã định dạng.
+#: includes/results-page.php:233
+msgid "/người lớn"
+msgstr ""
+
+#. translators: 1: số khách, 2: tổng tiền.
+#: includes/results-page.php:235
+#, php-format
+msgid "Tổng %1$d khách: %2$s"
+msgstr ""
+
+#: includes/results-page.php:237
+msgid "Giá tốt nhất"
+msgstr ""
+
+#: includes/results-page.php:238
+msgid "Chọn"
+msgstr ""
+
+#: includes/results-page.php:239
+msgid "Chọn hạng vé"
+msgstr ""
+
+#: includes/results-page.php:241
+msgid "Quá sát giờ hạ cánh chiều đi"
+msgstr ""
+
+#: includes/results-page.php:242
+msgid "Quá sát giờ"
+msgstr ""
+
+#. translators: %s: số hiệu chuyến bay.
+#: includes/results-page.php:243
+#, php-format
+msgid "Chuyến %s"
+msgstr ""
+
+#. translators: %s: tên hãng bay.
+#: includes/results-page.php:244
+#, php-format
+msgid "Logo %s"
+msgstr ""
+
+#. translators: %s: tên hãng bay.
+#: includes/results-page.php:245
+msgid "Chiều đi:"
+msgstr ""
+
+#: includes/results-page.php:246
+msgid "Đổi chuyến đi"
+msgstr ""
+
+#. translators: %d: số khách.
+#. translators: %d: tổng số khách.
+#: includes/results-page.php:247
+#: includes/shortcodes.php:155
+#: includes/ui.php:383
+#, php-format
+msgid "%d khách"
+msgstr ""
+
+#. translators: %d: số khách.
+#: includes/results-page.php:248
+#, php-format
+msgid "Tạm tính chiều đi · %d khách"
+msgstr ""
+
+#. translators: %d: số khách.
+#: includes/results-page.php:249
+msgid "1. Chiều đi · đã chọn"
+msgstr ""
+
+#. translators: %s: ngày đầy đủ (giá hiển thị ngay sau).
+#: includes/results-page.php:252
+#, php-format
+msgid "%s, giá thấp nhất"
+msgstr ""
+
+#. translators: %s: ngày.
+#: includes/results-page.php:253
+#, php-format
+msgid "%s, không còn chuyến"
+msgstr ""
+
+#. translators: %s: ngày.
+#: includes/results-page.php:254
+msgid "Đang chuyển sang bước hành khách…"
+msgstr ""
+
+#: includes/results-page.php:290
+msgid "Chọn chiều về"
+msgstr ""
+
+#: includes/results-page.php:290
+msgid "Chọn chiều đi"
+msgstr ""
+
+#. translators: %d: phần trăm.
+#: includes/rules.php:111
+#, php-format
+msgid "%d%%"
+msgstr ""
+
+#. translators: %s: số hiệu chuyến.
+#: includes/schedule-generator.php:304
+#, php-format
+msgid "Chưa sinh lịch cho %s: chuyến mẫu thiếu hãng bay, sân bay (hoặc sân bay đã tắt), giờ cất cánh, thời gian bay, giá Phổ thông hoặc ngày bay trong tuần."
+msgstr ""
+
+#. translators: 1: số ngày bay mới, 2: số ngày đã có, 3: số chuyến mẫu, 4: từ ngày, 5: đến ngày.
+#: includes/schedule-generator.php:310
+#, php-format
+msgid "Lịch bay: thêm %1$d chuyến-ngày mới, %2$d chuyến-ngày đã có giữ nguyên (%3$d chuyến mẫu, %4$s – %5$s)."
+msgstr ""
+
+#: includes/seo-fields.php:95
+#: includes/site-settings.php:140
+msgid "SEO"
+msgstr ""
+
+#: includes/seo-fields.php:108
+msgid "Tiêu đề SEO"
+msgstr ""
+
+#: includes/seo-fields.php:108
+msgid "Hiện trên tab trình duyệt và kết quả tìm kiếm. Trống = tiêu đề trang + tên website."
+msgstr ""
+
+#: includes/seo-fields.php:109
+msgid "Mô tả SEO (meta description)"
+msgstr ""
+
+#: includes/seo-fields.php:109
+msgid "Trống = đoạn tóm tắt (excerpt) hoặc đầu nội dung. Gõ được [mxt_hold], [mxt_tax]."
+msgstr ""
+
+#. translators: 1: tên chuyên mục/thẻ, 2: tên site.
+#: includes/seo.php:128
+#, php-format
+msgid "Bài Cẩm nang bay về %1$s trên %2$s: kinh nghiệm hành lý, giấy tờ, check-in và săn vé rẻ."
+msgstr ""
+
+#. translators: 1: tên tác giả, 2: tên site.
+#: includes/seo.php:135
+#, php-format
+msgid "Bài viết của %1$s trên %2$s."
+msgstr ""
+
+#. translators: 1: từ khóa, 2: tên site.
+#: includes/seo.php:139
+#, php-format
+msgid "Kết quả tìm kiếm \"%1$s\" trên %2$s."
+msgstr ""
+
+#: includes/seo.php:141
+msgid "Không tìm thấy trang. Tìm chuyến bay mới hoặc quay về trang chủ Mây Xanh Travel."
+msgstr ""
+
+#: includes/seo.php:251
+msgid "Cánh máy bay trên biển mây lúc hoàng hôn"
+msgstr ""
+
+#: includes/seo.php:370
+msgid "Trang chủ"
+msgstr ""
+
+#. translators: %d: số khách.
+#: includes/shortcodes.php:64
+#: includes/ui.php:384
+msgid "Vui lòng chọn điểm đi."
+msgstr ""
+
+#: includes/shortcodes.php:67
+#: includes/ui.php:385
+msgid "Vui lòng chọn điểm đến."
+msgstr ""
+
+#: includes/shortcodes.php:72
+#: includes/ui.php:387
+msgid "Vui lòng chọn ngày đi."
+msgstr ""
+
+#: includes/shortcodes.php:74
+#: includes/shortcodes.php:84
+#: includes/ui.php:388
+msgid "Ngày theo dạng dd/mm/yyyy, ví dụ 15/12/2026."
+msgstr ""
+
+#: includes/shortcodes.php:76
+#: includes/ui.php:389
+msgid "Không thể chọn ngày trong quá khứ."
+msgstr ""
+
+#: includes/shortcodes.php:82
+#: includes/ui.php:391
+msgid "Vui lòng chọn ngày về hoặc chuyển sang Một chiều."
+msgstr ""
+
+#: includes/shortcodes.php:170
+msgid "Giá hiển thị đã gồm thuế phí"
+msgstr ""
+
+#: includes/shortcodes.php:210
+msgid "Loại hành trình"
+msgstr ""
+
+#: includes/shortcodes.php:211
+#: assets/js/blocks.js:481
+msgid "Một chiều"
+msgstr ""
+
+#: includes/shortcodes.php:212
+#: assets/js/blocks.js:482
+msgid "Khứ hồi"
+msgstr ""
+
+#: includes/shortcodes.php:220
+#: assets/js/blocks.js:492
+msgid "Chọn điểm đi"
+msgstr ""
+
+#: includes/shortcodes.php:221
+#: assets/js/blocks.js:493
+msgid "Chọn thành phố"
+msgstr ""
+
+#: includes/shortcodes.php:237
+msgid "Đổi chiều điểm đi và điểm đến"
+msgstr ""
+
+#: includes/shortcodes.php:253
+msgid "Thêm ngày về"
+msgstr ""
+
+#: includes/shortcodes.php:263
+msgid "người lớn"
+msgstr ""
+
+#. translators: %s: phần trăm giá, vd 75%.
+#: includes/shortcodes.php:265
+#, php-format
+msgid "Từ 2 đến dưới 12 tuổi (giá %s)"
+msgstr ""
+
+#. translators: %s: phần trăm giá, vd 75%.
+#: includes/shortcodes.php:265
+msgid "trẻ em"
+msgstr ""
+
+#. translators: %s: phần trăm giá, vd 10%.
+#: includes/shortcodes.php:267
+#, php-format
+msgid "Dưới 2 tuổi (giá %s, ngồi cùng người lớn)"
+msgstr ""
+
+#. translators: %s: phần trăm giá, vd 10%.
+#: includes/shortcodes.php:267
+msgid "em bé"
+msgstr ""
+
+#. translators: %s: loại khách (người lớn/trẻ em/em bé).
+#: includes/shortcodes.php:276
+#, php-format
+msgid "Giảm số %s"
+msgstr ""
+
+#. translators: %s: loại khách.
+#: includes/shortcodes.php:279
+#, php-format
+msgid "Tăng số %s"
+msgstr ""
+
+#. translators: %d: số khách tối đa.
+#: includes/shortcodes.php:291
+#, php-format
+msgid "Tối đa %d khách; em bé không nhiều hơn người lớn."
+msgstr ""
+
+#. translators: %d: số khách tối đa.
+#: includes/shortcodes.php:292
+#: includes/ui.php:378
+msgid "Xong"
+msgstr ""
+
+#: includes/site-settings.php:48
+msgid "Mây Xanh Travel"
+msgstr ""
+
+#: includes/site-settings.php:49
+msgid "1900 12 34 (giả lập)"
+msgstr ""
+
+#: includes/site-settings.php:52
+msgid "08:00 – 21:00 hằng ngày"
+msgstr ""
+
+#: includes/site-settings.php:53
+msgid "12 Đường Mây Trắng, Quận 1, TP. Hồ Chí Minh"
+msgstr ""
+
+#: includes/site-settings.php:54
+msgid "Phản hồi trong vòng một ngày làm việc"
+msgstr ""
+
+#: includes/site-settings.php:55
+msgid "Đại lý vé máy bay nội địa: tìm chuyến, giữ chỗ [mxt_hold], nhận vé điện tử qua email. Giá hiển thị đã gồm thuế phí ngay từ bước chọn chuyến."
+msgstr ""
+
+#: includes/site-settings.php:67
+msgid "Cảm ơn bạn! Tin nhắn đã được gửi, Mây Xanh sẽ trả lời trong vòng một ngày làm việc."
+msgstr ""
+
+#: includes/site-settings.php:68
+msgid "Cảm ơn bạn đã đăng ký! Ưu đãi mới sẽ có trong hộp thư mỗi thứ Năm."
+msgstr ""
+
+#: includes/site-settings.php:70
+msgid "Nhận ưu đãi vé rẻ mỗi tuần"
+msgstr ""
+
+#: includes/site-settings.php:71
+msgid "Mỗi thứ Năm một email ngắn: đường bay đang giảm giá và mã khuyến mãi mới. Huỷ đăng ký bất cứ lúc nào."
+msgstr ""
+
+#: includes/site-settings.php:74
+msgid "Đại lý vé máy bay nội địa (bản demo): tìm chuyến, giữ chỗ [mxt_hold], vé điện tử qua email."
+msgstr ""
+
+#: includes/site-settings.php:136
+msgid "Thông tin liên hệ và giới thiệu"
+msgstr ""
+
+#: includes/site-settings.php:136
+msgid "Một nguồn duy nhất: footer, trang Liên hệ, dữ liệu có cấu trúc (JSON-LD), email và vé PDF cùng đọc các giá trị này."
+msgstr ""
+
+#: includes/site-settings.php:137
+msgid "Giá & chính sách"
+msgstr ""
+
+#: includes/site-settings.php:137
+msgid "Áp dụng ngay cho tìm chuyến, giữ chỗ, giỏ hàng và thanh toán. Đơn đã đặt giữ nguyên giá cũ. Trong nội dung trang dùng [mxt_hold], [mxt_tax], [mxt_child_pct], [mxt_infant_pct], [mxt_max_pax] để chữ tự đổi theo các ô này."
+msgstr ""
+
+#: includes/site-settings.php:138
+msgid "Form liên hệ và bản tin"
+msgstr ""
+
+#: includes/site-settings.php:138
+msgid "Danh sách chủ đề của form Liên hệ và câu cảm ơn hiện sau khi gửi."
+msgstr ""
+
+#: includes/site-settings.php:139
+msgid "Dải \"Đăng ký nhận tin\" (dùng chung)"
+msgstr ""
+
+#: includes/site-settings.php:139
+msgid "Khối \"Dải đăng ký nhận tin\" ở trang chủ, trang Khuyến mãi và mọi trang có chèn khối này cùng đọc các ô dưới đây."
+msgstr ""
+
+#: includes/site-settings.php:140
+msgid "Tiêu đề và mô tả của từng trang/bài sửa ở hộp \"SEO\" trong màn sửa trang/bài."
+msgstr ""
+
+#: includes/site-settings.php:156
+msgid "Tên doanh nghiệp"
+msgstr ""
+
+#: includes/site-settings.php:158
+msgid "Hiện ở dòng bản quyền cuối trang. Tên trên logo lấy từ Cài đặt → Tổng quan → Tiêu đề trang."
+msgstr ""
+
+#: includes/site-settings.php:162
+msgid "Hotline (chữ hiển thị)"
+msgstr ""
+
+#: includes/site-settings.php:164
+msgid "Footer, trang Liên hệ, trang thanh toán, email."
+msgstr ""
+
+#: includes/site-settings.php:168
+msgid "Số gọi (liên kết tel:)"
+msgstr ""
+
+#: includes/site-settings.php:170
+msgid "Chỉ chữ số, có thể bắt đầu bằng +, ví dụ +84190012345. Dùng cho liên kết bấm gọi và JSON-LD."
+msgstr ""
+
+#: includes/site-settings.php:174
+msgid "Email hỗ trợ"
+msgstr ""
+
+#: includes/site-settings.php:176
+msgid "Footer, trang Liên hệ, vé PDF, JSON-LD."
+msgstr ""
+
+#: includes/site-settings.php:180
+msgid "Giờ làm việc"
+msgstr ""
+
+#: includes/site-settings.php:182
+msgid "Ví dụ: 08:00 – 21:00 hằng ngày."
+msgstr ""
+
+#: includes/site-settings.php:186
+msgid "Địa chỉ văn phòng"
+msgstr ""
+
+#: includes/site-settings.php:188
+msgid "Trang Liên hệ."
+msgstr ""
+
+#: includes/site-settings.php:192
+msgid "Thời gian phản hồi email"
+msgstr ""
+
+#: includes/site-settings.php:194
+msgid "Dòng dưới email ở trang Liên hệ."
+msgstr ""
+
+#: includes/site-settings.php:198
+msgid "Đoạn giới thiệu ở footer"
+msgstr ""
+
+#: includes/site-settings.php:200
+msgid "Cho phép liên kết, chữ đậm, chữ nghiêng và [mxt_hold]. Tối đa 600 ký tự."
+msgstr ""
+
+#: includes/site-settings.php:204
+msgid "Thuế phí mỗi khách mỗi chiều (₫)"
+msgstr ""
+
+#: includes/site-settings.php:209
+msgid "Số nguyên đồng, 0 – 5.000.000. Tính cho cả trẻ em và em bé."
+msgstr ""
+
+#: includes/site-settings.php:213
+msgid "Giá trẻ em (% giá vé người lớn)"
+msgstr ""
+
+#: includes/site-settings.php:218
+msgid "Trẻ từ 2 đến dưới 12 tuổi. 0 – 100, làm tròn lên nghìn đồng."
+msgstr ""
+
+#: includes/site-settings.php:222
+msgid "Giá em bé (% giá vé người lớn)"
+msgstr ""
+
+#: includes/site-settings.php:227
+msgid "Em bé dưới 2 tuổi, ngồi cùng người lớn. 0 – 100."
+msgstr ""
+
+#: includes/site-settings.php:231
+msgid "Số khách tối đa mỗi đơn"
+msgstr ""
+
+#: includes/site-settings.php:236
+msgid "Tính cả em bé. 1 – 9."
+msgstr ""
+
+#: includes/site-settings.php:240
+msgid "Thời gian giữ chỗ (phút)"
+msgstr ""
+
+#: includes/site-settings.php:245
+msgid "Từ khi khách bấm \"Tiếp tục thanh toán\" tới khi ghế được trả lại. 5 – 60."
+msgstr ""
+
+#: includes/site-settings.php:249
+msgid "Đặt chỗ chưa thanh toán tối đa mỗi IP"
+msgstr ""
+
+#: includes/site-settings.php:254
+msgid "Chống giữ ghế hàng loạt. 1 – 10."
+msgstr ""
+
+#: includes/site-settings.php:258
+msgid "Đặt chỗ chưa thanh toán tối đa mỗi email"
+msgstr ""
+
+#: includes/site-settings.php:263
+msgid "1 – 10."
+msgstr ""
+
+#: includes/site-settings.php:267
+msgid "Lượt giữ chỗ tối đa mỗi giờ mỗi IP"
+msgstr ""
+
+#: includes/site-settings.php:272
+msgid "1 – 30."
+msgstr ""
+
+#: includes/site-settings.php:276
+msgid "Chủ đề form Liên hệ"
+msgstr ""
+
+#: includes/site-settings.php:278
+msgid "Mỗi dòng một chủ đề (1 – 12 dòng, mỗi dòng tối đa 60 ký tự). Thứ tự dòng là thứ tự trong ô chọn."
+msgstr ""
+
+#: includes/site-settings.php:282
+msgid "Câu cảm ơn sau khi gửi form Liên hệ"
+msgstr ""
+
+#: includes/site-settings.php:284
+msgid "Tối đa 300 ký tự. Số tham chiếu tự hiện ngay dưới câu này."
+msgstr ""
+
+#: includes/site-settings.php:288
+msgid "Câu cảm ơn sau khi đăng ký bản tin"
+msgstr ""
+
+#: includes/site-settings.php:290
+#: includes/site-settings.php:302
+msgid "Tối đa 300 ký tự."
+msgstr ""
+
+#: includes/site-settings.php:294
+msgid "Tiêu đề dải bản tin"
+msgstr ""
+
+#: includes/site-settings.php:300
+msgid "Mô tả dải bản tin"
+msgstr ""
+
+#: includes/site-settings.php:306
+msgid "Ảnh nền dải bản tin"
+msgstr ""
+
+#: includes/site-settings.php:308
+msgid "Ảnh trang trí (không cần mô tả thay thế). Bỏ ảnh → dùng ảnh hero mặc định."
+msgstr ""
+
+#: includes/site-settings.php:312
+msgid "Mô tả tổ chức (JSON-LD Organization)"
+msgstr ""
+
+#: includes/site-settings.php:314
+msgid "Tối đa 300 ký tự, dùng được [mxt_hold]."
+msgstr ""
+
+#. translators: %s: tên trường.
+#: includes/site-settings.php:407
+#, php-format
+msgid "\"%s\" trống hoặc không hợp lệ – giữ giá trị cũ."
+msgstr ""
+
+#: includes/site-settings.php:497
+#: assets/js/blocks.js:279
+msgid "Chọn ảnh"
+msgstr ""
+
+#: includes/site-settings.php:498
+#: assets/js/blocks.js:351
+msgid "Bỏ ảnh"
+msgstr ""
+
+#: includes/site-settings.php:521
+msgid "Mây Xanh – Cài đặt website"
+msgstr ""
+
+#: includes/site-settings.php:521
+#: includes/site-settings.php:557
+msgid "Cài đặt website"
+msgstr ""
+
+#: includes/site-settings.php:541
+msgid "Chọn ảnh nền dải bản tin"
+msgstr ""
+
+#: includes/site-settings.php:542
+msgid "Dùng ảnh này"
+msgstr ""
+
+#: includes/site-settings.php:564
+msgid "Dùng trong nội dung trang"
+msgstr ""
+
+#: includes/site-settings.php:565
+msgid "Các section trang chủ, Khuyến mãi, Liên hệ là khối nhóm \"Mây Xanh\" trong trình soạn thảo: bấm vào chữ để sửa ngay, bấm vào ảnh để thay. Trong đoạn văn có thể gõ các mã sau, chữ sẽ tự lấy từ trang này:"
+msgstr ""
+
+#: includes/site-settings.php:567
+msgid "hotline (liên kết bấm gọi; link=\"0\" để in chữ thường)"
+msgstr ""
+
+#: includes/site-settings.php:568
+msgid "email hỗ trợ (liên kết mailto)"
+msgstr ""
+
+#: includes/site-settings.php:569
+msgid "giờ làm việc"
+msgstr ""
+
+#: includes/site-settings.php:570
+msgid "địa chỉ"
+msgstr ""
+
+#: includes/site-settings.php:571
+msgid "thời gian giữ chỗ, vd \"15 phút\""
+msgstr ""
+
+#: includes/site-settings.php:572
+msgid "thuế phí mỗi khách, vd \"450.000 ₫\""
+msgstr ""
+
+#: includes/site-settings.php:573
+msgid "giá trẻ em, vd \"75%\""
+msgstr ""
+
+#: includes/site-settings.php:574
+msgid "giá em bé, vd \"10%\""
+msgstr ""
+
+#: includes/site-settings.php:575
+msgid "số khách tối đa, vd \"9\""
+msgstr ""
+
+#: includes/site-settings.php:576
+msgid "số tiền giảm của mã ưu đãi (trong thẻ khuyến mãi: mã chọn ở thanh bên; nơi khác: code=\"baydi50k\")"
+msgstr ""
+
+#: includes/site-settings.php:646
+msgid "Hotline"
+msgstr ""
+
+#: includes/site-settings.php:648
+msgid "Văn phòng (giả lập)"
+msgstr ""
+
+#: includes/site-settings.php:649
+msgid "Lưu ý"
+msgstr ""
+
+#: includes/site-settings.php:649
+msgid "Bản demo: tin nhắn được lưu trong trang quản trị và chỉ báo về hộp thư quản trị của website, không gửi email tới người dùng."
+msgstr ""
+
+#. translators: %d: số sao.
+#: includes/site-settings.php:689
+#, php-format
+msgid "%d trên 5 sao"
+msgstr ""
+
+#: includes/ui.php:155
+#: includes/ui.php:368
+msgid "Chủ Nhật"
+msgstr ""
+
+#: includes/ui.php:219
+msgid "Xách tay 7 kg"
+msgstr ""
+
+#: includes/ui.php:220
+msgid "Đổi vé: phí 300.000 ₫ · Không hoàn"
+msgstr ""
+
+#: includes/ui.php:223
+msgid "Xách tay 7 kg + ký gửi 20 kg"
+msgstr ""
+
+#: includes/ui.php:224
+msgid "Đổi vé: phí 150.000 ₫ · Hoàn có phí"
+msgstr ""
+
+#: includes/ui.php:227
+msgid "Ký gửi 40 kg, phòng chờ"
+msgstr ""
+
+#: includes/ui.php:228
+msgid "Đổi miễn phí · Hoàn có phí"
+msgstr ""
+
+#: includes/ui.php:241
+msgid "Chọn chuyến"
+msgstr ""
+
+#: includes/ui.php:244
+msgid "Xác nhận"
+msgstr ""
+
+#: includes/ui.php:246
+msgid "Các bước đặt vé"
+msgstr ""
+
+#: includes/ui.php:250
+msgid "Đã xong:"
+msgstr ""
+
+#. translators: %d: số phút còn lại.
+#: includes/ui.php:304
+#, php-format
+msgid "Còn %d phút giữ chỗ."
+msgstr ""
+
+#: includes/ui.php:367
+msgid "Tháng 1"
+msgstr ""
+
+#: includes/ui.php:367
+msgid "Tháng 2"
+msgstr ""
+
+#: includes/ui.php:367
+msgid "Tháng 3"
+msgstr ""
+
+#: includes/ui.php:367
+msgid "Tháng 4"
+msgstr ""
+
+#: includes/ui.php:367
+msgid "Tháng 5"
+msgstr ""
+
+#: includes/ui.php:367
+msgid "Tháng 6"
+msgstr ""
+
+#: includes/ui.php:367
+msgid "Tháng 7"
+msgstr ""
+
+#: includes/ui.php:367
+msgid "Tháng 8"
+msgstr ""
+
+#: includes/ui.php:367
+msgid "Tháng 9"
+msgstr ""
+
+#: includes/ui.php:367
+msgid "Tháng 10"
+msgstr ""
+
+#: includes/ui.php:367
+msgid "Tháng 11"
+msgstr ""
+
+#: includes/ui.php:367
+msgid "Tháng 12"
+msgstr ""
+
+#: includes/ui.php:370
+msgid "Chọn ngày"
+msgstr ""
+
+#: includes/ui.php:371
+msgid "Chọn ngày đi"
+msgstr ""
+
+#: includes/ui.php:372
+msgid "Chọn ngày về"
+msgstr ""
+
+#: includes/ui.php:373
+msgid "Gõ ngày dạng dd/mm/yyyy hoặc nhấn phím mũi tên xuống để mở lịch."
+msgstr ""
+
+#: includes/ui.php:374
+msgid "Tháng trước"
+msgstr ""
+
+#: includes/ui.php:375
+msgid "Tháng sau"
+msgstr ""
+
+#: includes/ui.php:376
+msgid "Xem thêm tháng"
+msgstr ""
+
+#: includes/ui.php:377
+msgid "Đóng"
+msgstr ""
+
+#: includes/ui.php:379
+msgid "Không có sân bay phù hợp"
+msgstr ""
+
+#: includes/woo-account.php:54
+msgid "Xin chào,"
+msgstr ""
+
+#: includes/woo-config.php:107
+msgid "Email nhận vé"
+msgstr ""
+
+#: includes/woo-config.php:204
+msgid "Số điện thoại chưa đúng: cần 10 số bắt đầu bằng 0 (ví dụ 0912 345 678) hoặc dạng +84."
+msgstr ""
+
+#: includes/woo-config.php:219
+#: includes/woo-config.php:221
+#: includes/woo-config.php:231
+#: includes/woo-config.php:547
+msgid "Đặt vé"
+msgstr ""
+
+#: includes/woo-config.php:252
+msgid "Đặt chỗ của bạn"
+msgstr ""
+
+#: includes/woo-config.php:253
+msgid "Bạn có mã giảm giá?"
+msgstr ""
+
+#: includes/woo-config.php:254
+msgid "Nhập mã giảm giá"
+msgstr ""
+
+#: includes/woo-config.php:255
+msgid "Nhập mã giảm giá (ví dụ BAYDI50K) rồi bấm Áp dụng."
+msgstr ""
+
+#: includes/woo-config.php:257
+#: includes/woo-config.php:436
+msgid "Áp dụng"
+msgstr ""
+
+#: includes/woo-config.php:258
+msgid "Đã áp dụng mã giảm giá."
+msgstr ""
+
+#: includes/woo-config.php:259
+msgid "Đã bỏ mã giảm giá."
+msgstr ""
+
+#: includes/woo-config.php:260
+msgid "Chưa có đặt chỗ nào đang chờ thanh toán."
+msgstr ""
+
+#. translators: 1: mã giảm giá, 2: số tiền giảm.
+#: includes/woo-config.php:412
+#, php-format
+msgid "Đã áp dụng mã %1$s: giảm %2$s."
+msgstr ""
+
+#: includes/woo-config.php:416
+msgid "Bỏ mã"
+msgstr ""
+
+#: includes/woo-config.php:432
+msgid "Nhập mã (ví dụ BAYDI50K) rồi bấm Áp dụng. Mỗi đặt chỗ dùng một mã."
+msgstr ""
+
+#. translators: %d: số khách.
+#: includes/woo-config.php:494
+#, php-format
+msgid "Tóm tắt đặt chỗ · %d khách"
+msgstr ""
+
+#: includes/woo-config.php:510
+msgid "Bản demo — vé không có giá trị sử dụng. Không thu tiền thật."
+msgstr ""
+
+#: includes/woo-config.php:571
+msgid "Phương thức thanh toán"
+msgstr ""
+
+#: includes/woo-config.php:584
+msgid "Thẻ quốc tế (Stripe, chế độ test)"
+msgstr ""
+
+#: includes/woo-config.php:584
+msgid "Chưa cấu hình khóa test nên tạm tắt."
+msgstr ""
+
+#: includes/woo-config.php:587
+msgid "Thanh toán thử nghiệm, không trừ tiền thật"
+msgstr ""
+
+#. translators: 1: hotline, 2: giờ làm việc (Mây Xanh → Cài đặt website).
+#: includes/woo-config.php:589
+#, php-format
+msgid "Hỗ trợ %1$s, %2$s"
+msgstr ""
+
+#: includes/woo-config.php:590
+msgid "Vé PDF gửi ngay qua email khi xác nhận"
+msgstr ""
+
+#: includes/woo-config.php:602
+msgid "Giỏ đặt chỗ"
+msgstr ""
+
+#: includes/woo-config.php:626
+msgid "Quên mật khẩu"
+msgstr ""
+
+#: includes/woo-config.php:637
+msgid "Đặt mật khẩu mới"
+msgstr ""
+
+#: includes/woo-config.php:647
+msgid "Thanh toán đơn đặt chỗ"
+msgstr ""
+
+#: includes/woo-config.php:659
+msgid "Đơn đặt chỗ"
+msgstr ""
+
+#: templates/ticket.php:42
+msgid "VÉ ĐIỆN TỬ"
+msgstr ""
+
+#: templates/ticket.php:42
+msgid "Ngày xuất:"
+msgstr ""
+
+#: templates/ticket.php:45
+msgid "BẢN DEMO — VÉ KHÔNG CÓ GIÁ TRỊ SỬ DỤNG"
+msgstr ""
+
+#: templates/ticket.php:55
+msgid "Mã vạch mẫu"
+msgstr ""
+
+#. translators: %s: mã giảm giá.
+#: templates/ticket.php:79
+#, php-format
+msgid "Tổng thanh toán (đã gồm thuế phí, mã %s)"
+msgstr ""
+
+#. translators: %s: mã giảm giá.
+#: templates/ticket.php:79
+msgid "Tổng thanh toán (đã gồm thuế phí, đã trừ mã giảm giá)"
+msgstr ""
+
+#. translators: %s: mã giảm giá.
+#: templates/ticket.php:79
+msgid "Người liên hệ:"
+msgstr ""
+
+#. translators: %s: email hỗ trợ.
+#: templates/ticket.php:83
+#, php-format
+msgid "Có mặt tại sân bay trước giờ khởi hành 90 phút, mang theo CCCD/hộ chiếu (trẻ em: giấy khai sinh). Website demo — vé không có giá trị sử dụng. Hỗ trợ: %s (giả lập)."
+msgstr ""
+
+#: assets/js/blocks.js:155
+msgid "Mã số liệu trong chữ"
+msgstr ""
+
+#: assets/js/blocks.js:156
+msgid "Gõ các mã dưới đây vào chữ; trang công khai thay bằng giá trị ở Mây Xanh → Cài đặt website."
+msgstr ""
+
+#: assets/js/blocks.js:169
+msgid "Mở Cài đặt website"
+msgstr ""
+
+#: assets/js/blocks.js:279
+msgid "Thay ảnh"
+msgstr ""
+
+#: assets/js/blocks.js:289
+#: assets/js/blocks.js:599
+#: assets/js/blocks.js:807
+msgid "Ảnh"
+msgstr ""
+
+#: assets/js/blocks.js:289
+msgid "Chọn ảnh trong Thư viện hoặc tải ảnh mới."
+msgstr ""
+
+#: assets/js/blocks.js:315
+msgid "Bấm để thay ảnh"
+msgstr ""
+
+#: assets/js/blocks.js:335
+msgid "Mô tả ảnh (alt)"
+msgstr ""
+
+#: assets/js/blocks.js:336
+msgid "Trống nếu ảnh chỉ để trang trí."
+msgstr ""
+
+#: assets/js/blocks.js:372
+#: assets/js/blocks.js:835
+#: assets/js/blocks.js:870
+#: assets/js/blocks.js:919
+msgid "Tiêu đề section"
+msgstr ""
+
+#: assets/js/blocks.js:373
+msgid "Mô tả ngắn (tuỳ chọn)"
+msgstr ""
+
+#: assets/js/blocks.js:380
+msgid "Chữ liên kết"
+msgstr ""
+
+#: assets/js/blocks.js:484
+msgid "Ghi chú cạnh nút chọn hành trình"
+msgstr ""
+
+#: assets/js/blocks.js:504
+msgid "1 người lớn"
+msgstr ""
+
+#: assets/js/blocks.js:504
+msgid "1 khách"
+msgstr ""
+
+#: assets/js/blocks.js:510
+msgid "Chữ trên nút"
+msgstr ""
+
+#: assets/js/blocks.js:513
+msgid "Ghi chú dưới form (di động)"
+msgstr ""
+
+#: assets/js/blocks.js:527
+#: assets/js/blocks.js:684
+#: assets/js/blocks.js:742
+#: assets/js/blocks.js:962
+#: assets/js/blocks.js:983
+msgid "Hiển thị"
+msgstr ""
+
+#: assets/js/blocks.js:529
+msgid "Dạng thu gọn"
+msgstr ""
+
+#. translators: 1: thành phố đi, 2: thành phố đến.
+#: assets/js/blocks.js:586
+#, js-format
+msgid "%1$s → %2$s từ … (giá tự tính)"
+msgstr ""
+
+#: assets/js/blocks.js:602
+msgid "Ưu tiên tải ảnh (ảnh đầu trang)"
+msgstr ""
+
+#: assets/js/blocks.js:603
+msgid "Bật cho hero ở đầu trang: ảnh tải trước (fetchpriority=\"high\"). Tắt khi hero nằm giữa trang."
+msgstr ""
+
+#: assets/js/blocks.js:611
+msgid "Huy hiệu giá tốt"
+msgstr ""
+
+#: assets/js/blocks.js:612
+msgid "Hiện huy hiệu trên ảnh"
+msgstr ""
+
+#: assets/js/blocks.js:618
+msgid "Form tìm chuyến"
+msgstr ""
+
+#: assets/js/blocks.js:619
+msgid "Hiện form tìm chuyến"
+msgstr ""
+
+#: assets/js/blocks.js:632
+msgid "Dòng nhỏ trên tiêu đề"
+msgstr ""
+
+#: assets/js/blocks.js:633
+msgid "Tiêu đề trang (H1)"
+msgstr ""
+
+#: assets/js/blocks.js:634
+msgid "Mô tả ngắn"
+msgstr ""
+
+#: assets/js/blocks.js:664
+#: assets/js/blocks.js:850
+msgid "Biểu tượng"
+msgstr ""
+
+#: assets/js/blocks.js:667
+msgid "Chữ chip"
+msgstr ""
+
+#: assets/js/blocks.js:686
+#: assets/js/blocks.js:744
+msgid "Kiểu"
+msgstr ""
+
+#: assets/js/blocks.js:689
+msgid "Section đầy đủ (tiêu đề + lưới)"
+msgstr ""
+
+#: assets/js/blocks.js:690
+msgid "Chỉ lưới thẻ tuyến"
+msgstr ""
+
+#: assets/js/blocks.js:695
+msgid "Số thẻ"
+msgstr ""
+
+#: assets/js/blocks.js:696
+msgid "Chỉ tuyến đi từ"
+msgstr ""
+
+#: assets/js/blocks.js:696
+msgid "Mọi điểm đi"
+msgstr ""
+
+#: assets/js/blocks.js:700
+msgid "Liên kết \"Xem tất cả chuyến\""
+msgstr ""
+
+#: assets/js/blocks.js:714
+msgid "Đường bay phổ biến"
+msgstr ""
+
+#: assets/js/blocks.js:715
+msgid "Tiêu đề, mô tả, liên kết và lưới thẻ tuyến."
+msgstr ""
+
+#: assets/js/blocks.js:723
+msgid "Lưới thẻ tuyến"
+msgstr ""
+
+#: assets/js/blocks.js:724
+msgid "Chỉ các thẻ tuyến (không tiêu đề)."
+msgstr ""
+
+#: assets/js/blocks.js:747
+msgid "Section có tiêu đề (trang chủ)"
+msgstr ""
+
+#: assets/js/blocks.js:748
+msgid "Chỉ lưới thẻ (trang Khuyến mãi)"
+msgstr ""
+
+#: assets/js/blocks.js:754
+msgid "Cấp tiêu đề thẻ"
+msgstr ""
+
+#: assets/js/blocks.js:769
+msgid "Liên kết \"Xem khuyến mãi\""
+msgstr ""
+
+#: assets/js/blocks.js:791
+msgid "Liên kết của thẻ"
+msgstr ""
+
+#: assets/js/blocks.js:797
+msgid "Thẻ khuyến mãi"
+msgstr ""
+
+#: assets/js/blocks.js:799
+msgid "Mã ưu đãi cho [mxt_promo_amount]"
+msgstr ""
+
+#: assets/js/blocks.js:800
+msgid "Gõ [mxt_promo_amount] vào chữ để hiện số tiền giảm của mã (lấy từ WooCommerce → Mã ưu đãi)."
+msgstr ""
+
+#: assets/js/blocks.js:802
+msgid "Không dùng"
+msgstr ""
+
+#: assets/js/blocks.js:814
+msgid "Nhãn"
+msgstr ""
+
+#: assets/js/blocks.js:819
+msgid "Tiêu đề thẻ"
+msgstr ""
+
+#: assets/js/blocks.js:821
+msgid "Mã (tuỳ chọn)"
+msgstr ""
+
+#: assets/js/blocks.js:822
+msgid "Xem chuyến"
+msgstr ""
+
+#: assets/js/blocks.js:856
+msgid "Tiêu đề lý do"
+msgstr ""
+
+#: assets/js/blocks.js:871
+msgid "Tóm tắt điểm đánh giá"
+msgstr ""
+
+#: assets/js/blocks.js:895
+msgid "Nhận xét"
+msgstr ""
+
+#: assets/js/blocks.js:895
+msgid "Số sao"
+msgstr ""
+
+#: assets/js/blocks.js:898
+msgid "Lời nhận xét"
+msgstr ""
+
+#: assets/js/blocks.js:906
+msgid "Tên khách"
+msgstr ""
+
+#: assets/js/blocks.js:940
+#: assets/js/blocks.js:942
+msgid "Câu hỏi"
+msgstr ""
+
+#: assets/js/blocks.js:940
+msgid "Mở sẵn khi tải trang"
+msgstr ""
+
+#: assets/js/blocks.js:943
+msgid "Câu trả lời"
+msgstr ""
+
+#: assets/js/blocks.js:963
+msgid "Ảnh nền"
+msgstr ""
+
+#: assets/js/blocks.js:964
+msgid "Dòng mô tả"
+msgstr ""
+
+#: assets/js/blocks.js:967
+msgid "Dải bản tin dùng chung cho mọi trang: tiêu đề, mô tả và ảnh sửa ở Mây Xanh → Cài đặt website (mục Dải bản tin)."
+msgstr ""
+
+#: assets/js/blocks.js:983
+msgid "4 thẻ thông tin liên hệ"
+msgstr ""
+
+#: assets/js/blocks.js:985
+msgid "Hotline, email, giờ làm việc, địa chỉ và danh sách chủ đề của form đọc từ Mây Xanh → Cài đặt website."
+msgstr ""
+
+#: assets/js/blocks.js:993
+msgid "Tiêu đề khung form"
+msgstr ""
+
+#: assets/js/blocks.js:994
+msgid "Lời dẫn"
+msgstr ""
+
+#: assets/js/blocks.js:1004
+msgid "Hotline, email, giờ làm việc, địa chỉ đọc từ Mây Xanh → Cài đặt website."
+msgstr ""
+
+#: assets/js/blocks.js:1005
+msgid "Chủ đề và thông báo gửi thành công sửa ở Mây Xanh → Cài đặt website; tin nhắn lưu ở Mây Xanh → Liên hệ."
+msgstr ""
+
+#: assets/js/blocks.js:1006
+msgid "Email đăng ký lưu ở Mây Xanh → Bản tin; thông báo thành công sửa ở Cài đặt website."
+msgstr ""
+
+#: blocks/contact-form/block.json
+msgctxt "block title"
+msgid "Form liên hệ"
+msgstr ""
+
+#: blocks/contact-form/block.json
+msgctxt "block description"
+msgid "Form liên hệ lưu vào Mây Xanh → Liên hệ; chủ đề lấy từ Cài đặt website."
+msgstr ""
+
+#: blocks/contact-info/block.json
+msgctxt "block title"
+msgid "Thông tin liên hệ"
+msgstr ""
+
+#: blocks/contact-info/block.json
+msgctxt "block description"
+msgid "Hotline, email, giờ làm việc, địa chỉ – đọc từ Mây Xanh → Cài đặt website."
+msgstr ""
+
+#: blocks/contact/block.json
+msgctxt "block title"
+msgid "Khối liên hệ"
+msgstr ""
+
+#: blocks/contact/block.json
+msgctxt "block description"
+msgid "4 thẻ liên hệ (đọc từ Cài đặt website) và form liên hệ với tiêu đề, lời dẫn sửa trực tiếp."
+msgstr ""
+
+#: blocks/contact/block.json
+msgctxt "block keyword"
+msgid "liên hệ"
+msgstr ""
+
+#: blocks/contact/block.json
+msgctxt "block keyword"
+msgid "hotline"
+msgstr ""
+
+#: blocks/contact/block.json
+msgctxt "block keyword"
+msgid "contact"
+msgstr ""
+
+#: blocks/faq-item/block.json
+msgctxt "block title"
+msgid "Câu hỏi"
+msgstr ""
+
+#: blocks/faq-item/block.json
+msgctxt "block description"
+msgid "Câu hỏi và câu trả lời."
+msgstr ""
+
+#: blocks/faq/block.json
+msgctxt "block title"
+msgid "Câu hỏi thường gặp"
+msgstr ""
+
+#: blocks/faq/block.json
+msgctxt "block description"
+msgid "Danh sách câu hỏi mở/đóng (khối con \"Câu hỏi\"); trang chủ tự sinh JSON-LD FAQPage."
+msgstr ""
+
+#: blocks/faq/block.json
+msgctxt "block keyword"
+msgid "faq"
+msgstr ""
+
+#: blocks/faq/block.json
+msgctxt "block keyword"
+msgid "hỏi đáp"
+msgstr ""
+
+#: blocks/hero-chip/block.json
+msgctxt "block title"
+msgid "Chip hero"
+msgstr ""
+
+#: blocks/hero-chip/block.json
+msgctxt "block description"
+msgid "Một dòng ngắn có biểu tượng dưới tiêu đề hero."
+msgstr ""
+
+#: blocks/hero/block.json
+msgctxt "block title"
+msgid "Hero tìm chuyến"
+msgstr ""
+
+#: blocks/hero/block.json
+msgctxt "block description"
+msgid "Ảnh lớn, tiêu đề H1, mô tả, chip, huy hiệu giá tốt và form tìm chuyến. Gõ chữ trực tiếp; bấm ảnh để thay."
+msgstr ""
+
+#: blocks/hero/block.json
+msgctxt "block keyword"
+msgid "hero"
+msgstr ""
+
+#: blocks/hero/block.json
+#: blocks/search-form/block.json
+msgctxt "block keyword"
+msgid "tìm chuyến"
+msgstr ""
+
+#: blocks/hero/block.json
+msgctxt "block keyword"
+msgid "banner"
+msgstr ""
+
+#: blocks/lookup-form/block.json
+msgctxt "block title"
+msgid "Form tra cứu đặt chỗ"
+msgstr ""
+
+#: blocks/lookup-form/block.json
+msgctxt "block description"
+msgid "Nhập mã đặt chỗ 6 ký tự và email để xem đặt chỗ."
+msgstr ""
+
+#: blocks/newsletter-form/block.json
+msgctxt "block title"
+msgid "Form đăng ký nhận tin"
+msgstr ""
+
+#: blocks/newsletter-form/block.json
+msgctxt "block description"
+msgid "Ô email + nút đăng ký (một hàng)."
+msgstr ""
+
+#: blocks/newsletter/block.json
+msgctxt "block title"
+msgid "Dải đăng ký nhận tin"
+msgstr ""
+
+#: blocks/newsletter/block.json
+msgctxt "block description"
+msgid "Dải bản tin dùng chung: ảnh, tiêu đề, mô tả lấy từ Mây Xanh → Cài đặt website (sửa một chỗ, mọi trang đổi theo)."
+msgstr ""
+
+#: blocks/newsletter/block.json
+msgctxt "block keyword"
+msgid "bản tin"
+msgstr ""
+
+#: blocks/newsletter/block.json
+msgctxt "block keyword"
+msgid "newsletter"
+msgstr ""
+
+#: blocks/newsletter/block.json
+msgctxt "block keyword"
+msgid "đăng ký"
+msgstr ""
+
+#: blocks/popular-routes/block.json
+msgctxt "block title"
+msgid "Đường bay phổ biến"
+msgstr ""
+
+#: blocks/popular-routes/block.json
+msgctxt "block description"
+msgid "Tiêu đề, mô tả, liên kết và thẻ tuyến kèm giá thấp nhất 60 ngày (tự tính từ lịch bay)."
+msgstr ""
+
+#: blocks/popular-routes/block.json
+msgctxt "block keyword"
+msgid "tuyến"
+msgstr ""
+
+#: blocks/popular-routes/block.json
+msgctxt "block keyword"
+msgid "giá"
+msgstr ""
+
+#: blocks/popular-routes/block.json
+msgctxt "block keyword"
+msgid "routes"
+msgstr ""
+
+#: blocks/promo-card/block.json
+msgctxt "block title"
+msgid "Thẻ khuyến mãi"
+msgstr ""
+
+#: blocks/promo-card/block.json
+msgctxt "block description"
+msgid "Ảnh, nhãn, tiêu đề có liên kết, mô tả, mã và dòng \"Xem …\"."
+msgstr ""
+
+#: blocks/promos/block.json
+msgctxt "block title"
+msgid "Khuyến mãi"
+msgstr ""
+
+#: blocks/promos/block.json
+msgctxt "block description"
+msgid "Lưới thẻ khuyến mãi (khối con \"Thẻ khuyến mãi\"); số tiền giảm lấy từ mã ưu đãi WooCommerce."
+msgstr ""
+
+#: blocks/promos/block.json
+msgctxt "block keyword"
+msgid "khuyến mãi"
+msgstr ""
+
+#: blocks/promos/block.json
+msgctxt "block keyword"
+msgid "mã giảm giá"
+msgstr ""
+
+#: blocks/promos/block.json
+msgctxt "block keyword"
+msgid "promo"
+msgstr ""
+
+#: blocks/review/block.json
+msgctxt "block title"
+msgid "Nhận xét"
+msgstr ""
+
+#: blocks/review/block.json
+msgctxt "block description"
+msgid "Số sao, lời nhận xét, tên và thành phố."
+msgstr ""
+
+#: blocks/reviews/block.json
+msgctxt "block title"
+msgid "Khách hàng nói gì"
+msgstr ""
+
+#: blocks/reviews/block.json
+msgctxt "block description"
+msgid "Điểm đánh giá và các thẻ nhận xét (khối con \"Nhận xét\")."
+msgstr ""
+
+#: blocks/reviews/block.json
+msgctxt "block keyword"
+msgid "đánh giá"
+msgstr ""
+
+#: blocks/reviews/block.json
+msgctxt "block keyword"
+msgid "testimonial"
+msgstr ""
+
+#: blocks/route-badge/block.json
+msgctxt "block title"
+msgid "Huy hiệu giá tốt (tuyến)"
+msgstr ""
+
+#: blocks/route-badge/block.json
+msgctxt "block description"
+msgid "Giá thấp nhất 60 ngày (đã gồm thuế phí) của một tuyến, đặt trên ảnh hero."
+msgstr ""
+
+#: blocks/search-form/block.json
+msgctxt "block title"
+msgid "Form tìm chuyến"
+msgstr ""
+
+#: blocks/search-form/block.json
+msgctxt "block description"
+msgid "Form tìm chuyến bay (một chiều/khứ hồi, điểm đi/đến, ngày, số khách). Ghi chú và chữ nút sửa trực tiếp."
+msgstr ""
+
+#: blocks/search-form/block.json
+msgctxt "block keyword"
+msgid "search"
+msgstr ""
+
+#: blocks/why-item/block.json
+msgctxt "block title"
+msgid "Lý do"
+msgstr ""
+
+#: blocks/why-item/block.json
+msgctxt "block description"
+msgid "Biểu tượng, tiêu đề và mô tả ngắn."
+msgstr ""
+
+#: blocks/why/block.json
+msgctxt "block title"
+msgid "Vì sao chọn Mây Xanh"
+msgstr ""
+
+#: blocks/why/block.json
+msgctxt "block description"
+msgid "Tiêu đề và các lý do kèm biểu tượng (khối con \"Lý do\")."
+msgstr ""
+
+#: blocks/why/block.json
+msgctxt "block keyword"
+msgid "lý do"
+msgstr ""
+
+#: blocks/why/block.json
+msgctxt "block keyword"
+msgid "lợi ích"
+msgstr ""

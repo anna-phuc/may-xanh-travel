@@ -1,0 +1,103 @@
+{
+  "xe-dich-journal": {
+    "url": "http://localhost:8883",
+    "lang": "en-US",
+    "footerDemo": "Portfolio demo website",
+    "lighthouse": [
+      {
+        "path": "/three-days-in-hanoi/",
+        "gate": {
+          "performance": 90,
+          "accessibility": 90,
+          "seo": 90,
+          "best-practices": 90
+        },
+        "source": "S3 tiêu chí riêng: bài viết ≥ 90 (S3-AC1, T13)"
+      },
+      {
+        "path": "/",
+        "gate": {
+          "performance": 90,
+          "accessibility": 100
+        },
+        "source": "CR-01.3: trang chủ Perf ≥ 90, A11y = 100"
+      },
+      {
+        "path": "/destinations/hanoi/",
+        "warn": {
+          "performance": 90,
+          "accessibility": 90,
+          "seo": 90,
+          "best-practices": 90
+        },
+        "source": "CR-01.3/01.6: điểm đến (tham khảo)"
+      }
+    ]
+  },
+  "an-khang-dental": {
+    "url": "http://localhost:8882",
+    "lang": "en-US",
+    "footerDemo": "Portfolio demo website",
+    "lighthouse": [
+      {
+        "path": "/",
+        "gate": {
+          "performance": 75,
+          "accessibility": 90,
+          "seo": 90,
+          "best-practices": 90
+        },
+        "source": "S2: trang chủ ≥ 75"
+      }
+    ]
+  },
+  "moc-roastery": {
+    "url": "http://localhost:8881",
+    "lang": "en-US",
+    "footerDemo": "Portfolio demo website",
+    "lighthouse": [
+      {
+        "path": "/shop/",
+        "gate": {
+          "performance": 80,
+          "accessibility": 90,
+          "seo": 90,
+          "best-practices": 90
+        },
+        "source": "Tiêu chí chung"
+      }
+    ]
+  },
+  "may-xanh-travel": {
+    "url": "http://localhost:8885",
+    "lang": "vi",
+    "footerDemo": "Website demo",
+    "lighthouse": [
+      {
+        "path": "/",
+        "gate": {
+          "performance": 80,
+          "accessibility": 90,
+          "seo": 90,
+          "best-practices": 90
+        },
+        "source": "Tiêu chí chung"
+      }
+    ]
+  },
+  "lans-kitchen": {
+    "url": "http://localhost:8884",
+    "lang": "en-US",
+    "footerDemo": "Portfolio demo website",
+    "lighthouse": [
+      {
+        "path": "/",
+        "gate": {
+          "performance": 85,
+          "accessibility": 90
+        },
+        "source": "S4: sau ≥ 85 và +30 so với trước"
+      }
+    ]
+  }
+}

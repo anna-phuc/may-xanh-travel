@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mxt/route-badge",
+	"title": "Huy hiệu giá tốt (tuyến)",
+	"category": "mxt",
+	"icon": "tag",
+	"description": "Giá thấp nhất 60 ngày (đã gồm thuế phí) của một tuyến, đặt trên ảnh hero.",
+	"textdomain": "mxt",
+	"attributes": {
+		"from": {
+			"type": "string",
+			"default": "HAN"
+		},
+		"to": {
+			"type": "string",
+			"default": "DAD"
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": true,
+		"inserter": false
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "mxt-blocks",
+	"editorStyle": "mxt-blocks-editor"
+}

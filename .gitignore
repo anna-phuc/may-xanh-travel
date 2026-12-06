@@ -1,0 +1,19 @@
+.DS_Store
+node_modules/
+.env
+*.sql
+qa/artifacts/
+static/**/EXPORT-INFO.txt
+sites/*/design/shots/
+sites/*/wp-content/uploads/
+runtime/
+
+# Backup tải về (chứa database + hash mật khẩu)
+backups/
+
+# Ảnh/JSON của QC – rất nặng (~1,5 GB), không cần trên repo. Ảnh cho README nằm ở sites/*/docs/screenshots/.
+sites/*/qa/
+
+# File riêng của máy
+.claude/settings.local.json
+.claude/scheduled_tasks.lock

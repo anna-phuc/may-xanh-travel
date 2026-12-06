@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mxt/newsletter-form",
+	"title": "Form đăng ký nhận tin",
+	"category": "mxt",
+	"icon": "email",
+	"description": "Ô email + nút đăng ký (một hàng).",
+	"textdomain": "mxt",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": true
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "mxt-blocks",
+	"editorStyle": "mxt-blocks-editor"
+}

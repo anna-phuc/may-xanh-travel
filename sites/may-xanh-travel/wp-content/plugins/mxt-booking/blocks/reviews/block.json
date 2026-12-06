@@ -1,0 +1,53 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mxt/reviews",
+	"title": "Khách hàng nói gì",
+	"category": "mxt",
+	"icon": "format-quote",
+	"description": "Điểm đánh giá và các thẻ nhận xét (khối con \"Nhận xét\").",
+	"keywords": [
+		"đánh giá",
+		"testimonial"
+	],
+	"textdomain": "mxt",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "Khách hàng nói gì"
+		},
+		"summary": {
+			"type": "string",
+			"default": "<strong>4,8</strong> trên 5 sao, từ 2.310 lượt đánh giá (số liệu demo)"
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": true
+	},
+	"example": {
+		"attributes": {},
+		"innerBlocks": [
+			{
+				"name": "mxt/review",
+				"attributes": {
+					"quote": "“Đặt vé cho cả nhà chưa tới năm phút.”",
+					"name": "Nguyễn Thu Trang",
+					"city": "Hà Nội"
+				}
+			},
+			{
+				"name": "mxt/review",
+				"attributes": {
+					"quote": "“Vé PDF về email ngay sau khi thanh toán.”",
+					"name": "Trần Quốc Bảo",
+					"city": "TP. Hồ Chí Minh"
+				}
+			}
+		]
+	},
+	"editorScript": "mxt-blocks",
+	"editorStyle": "mxt-blocks-editor"
+}

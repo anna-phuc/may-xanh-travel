@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mxt/newsletter",
+	"title": "Dải đăng ký nhận tin",
+	"category": "mxt",
+	"icon": "email-alt",
+	"description": "Dải bản tin dùng chung: ảnh, tiêu đề, mô tả lấy từ Mây Xanh → Cài đặt website (sửa một chỗ, mọi trang đổi theo).",
+	"keywords": [
+		"bản tin",
+		"newsletter",
+		"đăng ký"
+	],
+	"textdomain": "mxt",
+	"attributes": {
+		"showImage": {
+			"type": "boolean",
+			"default": true
+		},
+		"showText": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": true
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "mxt-blocks",
+	"editorStyle": "mxt-blocks-editor"
+}

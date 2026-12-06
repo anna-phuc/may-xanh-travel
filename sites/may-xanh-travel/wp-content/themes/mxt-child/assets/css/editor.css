@@ -1,0 +1,19 @@
+/**
+ * CSS riêng cho trình soạn thảo khối (QC-BACKEND BE-MXT-08 / A5), nạp sau main.css qua add_editor_style().
+ * main.css viết cho body.mxt-site; trong trình soạn thảo, nền/chữ đặt cho .editor-styles-wrapper và các khối
+ * "Mây Xanh" tự mang class mxt-site, nên khung soạn thảo trông như trang công khai.
+ */
+.editor-styles-wrapper {
+	background: var(--mxt-bg);
+	color: var(--mxt-text);
+	font-family: var(--mxt-font);
+	font-size: 17px;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Chuyển động xuất hiện (reveal) không chạy trong trình soạn thảo: luôn hiện. */
+.editor-styles-wrapper .mxt-reveal { opacity: 1; transform: none; }
+
+/* Khối Mây Xanh rộng hết khung (section tự canh giữa bằng .mxt-container như trang thật). */
+.editor-styles-wrapper .mxt-ed { max-width: none; margin-left: 0; margin-right: 0; }

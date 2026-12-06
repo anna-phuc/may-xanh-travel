@@ -1,0 +1,101 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mxt/hero",
+	"title": "Hero tìm chuyến",
+	"category": "mxt",
+	"icon": "cover-image",
+	"description": "Ảnh lớn, tiêu đề H1, mô tả, chip, huy hiệu giá tốt và form tìm chuyến. Gõ chữ trực tiếp; bấm ảnh để thay.",
+	"keywords": [
+		"hero",
+		"tìm chuyến",
+		"banner"
+	],
+	"textdomain": "mxt",
+	"attributes": {
+		"imageId": {
+			"type": "integer",
+			"default": 0
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"imageAlt": {
+			"type": "string",
+			"default": "Cánh máy bay trên biển mây lúc hoàng hôn"
+		},
+		"priority": {
+			"type": "boolean",
+			"default": true
+		},
+		"eyebrow": {
+			"type": "string",
+			"default": "Vé máy bay nội địa"
+		},
+		"heading": {
+			"type": "string",
+			"default": "Bay khắp Việt Nam, giá rõ ràng từng đồng"
+		},
+		"lead": {
+			"type": "string",
+			"default": "Tìm chuyến của 3 hãng bay, giữ chỗ <span class=\"mxt-token\" data-mxt-token=\"hold\">15 phút</span> và nhận vé điện tử qua email. Giá đã gồm thuế phí, không phí ẩn khi thanh toán."
+		},
+		"showBadge": {
+			"type": "boolean",
+			"default": true
+		},
+		"badgeFrom": {
+			"type": "string",
+			"default": "HAN"
+		},
+		"badgeTo": {
+			"type": "string",
+			"default": "DAD"
+		},
+		"badgeLabel": {
+			"type": "string",
+			"default": "Giá tốt hôm nay"
+		},
+		"showSearch": {
+			"type": "boolean",
+			"default": true
+		},
+		"searchNote": {
+			"type": "string",
+			"default": "Giá hiển thị đã gồm thuế phí"
+		},
+		"searchButton": {
+			"type": "string",
+			"default": "Tìm chuyến bay"
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": true,
+		"multiple": true
+	},
+	"example": {
+		"attributes": {},
+		"innerBlocks": [
+			{
+				"name": "mxt/hero-chip",
+				"attributes": {
+					"icon": "headset",
+					"text": "Hỗ trợ tiếng Việt"
+				}
+			},
+			{
+				"name": "mxt/hero-chip",
+				"attributes": {
+					"icon": "ticket",
+					"text": "Vé điện tử PDF"
+				}
+			}
+		]
+	},
+	"editorScript": "mxt-blocks",
+	"editorStyle": "mxt-blocks-editor"
+}

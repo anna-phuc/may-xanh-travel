@@ -1,0 +1,49 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mxt/why",
+	"title": "Vì sao chọn Mây Xanh",
+	"category": "mxt",
+	"icon": "awards",
+	"description": "Tiêu đề và các lý do kèm biểu tượng (khối con \"Lý do\").",
+	"keywords": [
+		"lý do",
+		"lợi ích"
+	],
+	"textdomain": "mxt",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "Vì sao chọn Mây Xanh"
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": true
+	},
+	"example": {
+		"attributes": {},
+		"innerBlocks": [
+			{
+				"name": "mxt/why-item",
+				"attributes": {
+					"icon": "tag",
+					"title": "Giá minh bạch, đã gồm thuế phí",
+					"text": "Không phí ẩn khi thanh toán."
+				}
+			},
+			{
+				"name": "mxt/why-item",
+				"attributes": {
+					"icon": "headset",
+					"title": "Hỗ trợ tiếng Việt",
+					"text": "Mỗi ngày 08:00–21:00."
+				}
+			}
+		]
+	},
+	"editorScript": "mxt-blocks",
+	"editorStyle": "mxt-blocks-editor"
+}

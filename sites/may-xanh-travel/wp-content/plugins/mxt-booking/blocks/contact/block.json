@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mxt/contact",
+	"title": "Khối liên hệ",
+	"category": "mxt",
+	"icon": "phone",
+	"description": "4 thẻ liên hệ (đọc từ Cài đặt website) và form liên hệ với tiêu đề, lời dẫn sửa trực tiếp.",
+	"keywords": [
+		"liên hệ",
+		"hotline",
+		"contact"
+	],
+	"textdomain": "mxt",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "Gửi tin nhắn"
+		},
+		"intro": {
+			"type": "string",
+			"default": "Bạn cần hỗ trợ đặt vé, muốn đổi chuyến hay có góp ý cho website? Hãy để lại lời nhắn kèm mã đặt chỗ (nếu có), chúng tôi sẽ liên hệ lại sớm nhất."
+		},
+		"showInfo": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": true
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "mxt-blocks",
+	"editorStyle": "mxt-blocks-editor"
+}

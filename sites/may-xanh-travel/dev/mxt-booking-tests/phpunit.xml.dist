@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test đơn vị thuần PHP cho plugin mxt-booking (không nạp WordPress). Chạy trong thư mục này: php vendor/bin/phpunit -c phpunit.xml.dist -->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="false"
+         failOnWarning="true"
+         failOnNotice="true"
+         failOnDeprecation="true"
+         failOnRisky="true"
+         beStrictAboutOutputDuringTests="true"
+         cacheDirectory=".phpunit.cache">
+    <testsuites>
+        <testsuite name="mxt-unit">
+            <directory suffix="Test.php">tests</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <file>../../wp-content/plugins/mxt-booking/includes/class-mxt-pricing.php</file>
+            <file>../../wp-content/plugins/mxt-booking/includes/class-mxt-seat-service.php</file>
+            <file>../../wp-content/plugins/mxt-booking/includes/class-mxt-booking-ref.php</file>
+            <file>../../wp-content/plugins/mxt-booking/includes/class-mxt-hold-limits.php</file>
+            <file>../../wp-content/plugins/mxt-booking/includes/promos.php</file>
+        </include>
+    </source>
+</phpunit>

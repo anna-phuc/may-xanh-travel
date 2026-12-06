@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mxt/faq-item",
+	"title": "Câu hỏi",
+	"category": "mxt",
+	"icon": "editor-help",
+	"description": "Câu hỏi và câu trả lời.",
+	"parent": [
+		"mxt/faq"
+	],
+	"textdomain": "mxt",
+	"attributes": {
+		"question": {
+			"type": "string",
+			"default": ""
+		},
+		"answer": {
+			"type": "string",
+			"default": ""
+		},
+		"open": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": false
+	},
+	"example": {
+		"attributes": {
+			"question": "Vé điện tử gửi khi nào?",
+			"answer": "Ngay sau khi thanh toán, qua email.",
+			"open": true
+		}
+	},
+	"editorScript": "mxt-blocks",
+	"editorStyle": "mxt-blocks-editor"
+}

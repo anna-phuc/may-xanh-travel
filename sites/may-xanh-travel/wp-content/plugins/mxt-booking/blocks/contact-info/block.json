@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mxt/contact-info",
+	"title": "Thông tin liên hệ",
+	"category": "mxt",
+	"icon": "id",
+	"description": "Hotline, email, giờ làm việc, địa chỉ – đọc từ Mây Xanh → Cài đặt website.",
+	"textdomain": "mxt",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": true
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "mxt-blocks",
+	"editorStyle": "mxt-blocks-editor"
+}

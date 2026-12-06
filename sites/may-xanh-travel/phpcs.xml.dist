@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<ruleset name="May Xanh Travel">
+	<description>WordPress Coding Standards for the mxt-child theme and the mxt-booking plugin.</description>
+
+	<file>wp-content/themes/mxt-child</file>
+	<file>wp-content/plugins/mxt-booking</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<!-- PHPUnit tests (camelCase, PSR-4) đã chuyển ra dev/mxt-booking-tests/ (SEC-MXT-03), không nằm trong <file> ở trên;
+	     giữ mẫu loại trừ phòng khi có người đặt lại tests/ trong plugin. -->
+	<exclude-pattern>*/mxt-booking/tests/*</exclude-pattern>
+	<exclude-pattern>*/dev/*</exclude-pattern>
+	<exclude-pattern>*.min.css</exclude-pattern>
+	<exclude-pattern>*.min.js</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<!-- PHP 8.2 (LocalWP binary), WordPress 6.6+ (plugin/theme header "Requires at least"). -->
+	<config name="testVersion" value="8.2-"/>
+	<config name="minimum_wp_version" value="6.6"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<!-- Tên tệp giữ theo vai trò (cli.php chỉ nạp khi chạy WP-CLI; schedule-generator.php gồm lớp + hàm cron của nó). -->
+	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
+		<exclude-pattern>*/mxt-booking/includes/cli.php</exclude-pattern>
+		<exclude-pattern>*/mxt-booking/includes/schedule-generator.php</exclude-pattern>
+	</rule>
+	<!-- Lớp dịch vụ + một hàm truy cập/cron dùng chung đặt cùng tệp cho dễ tìm. -->
+	<rule ref="Universal.Files.SeparateFunctionsFromOO.Mixed">
+		<exclude-pattern>*/mxt-booking/includes/schedule-generator.php</exclude-pattern>
+		<exclude-pattern>*/mxt-booking/includes/class-mxt-booking-service.php</exclude-pattern>
+	</rule>
+
+	<!-- Capability của WooCommerce (đăng ký bởi Woo, không phải bởi code của site). -->
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="manage_woocommerce"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="mxt"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="mxt_"/>
+				<element value="Mxt_"/>
+				<element value="MXT_"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

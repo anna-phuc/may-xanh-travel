@@ -1,0 +1,782 @@
+{
+  "_comment": "Dữ liệu giả lập Mây Xanh Travel (T07). Hãng hư cấu. Mỗi phần tử là MỘT chiều bay; flights = chuyến bay mẫu (lịch tuần). Giá nền Phổ thông người lớn chưa thuế; Phổ thông đặc biệt = 1,4x, Thương gia = 2,6x (làm tròn lên nghìn) khi không ghi. Ghế mặc định 120/24/12; seats_eco = 6 ở 2 chuyến để kiểm Hết chỗ. price_min/price_max: dải giá Phổ thông theo ngày (bộ sinh lịch kẹp trong dải).",
+  "defaults": {
+    "seats_eco": 120,
+    "seats_prem": 24,
+    "seats_biz": 12,
+    "prem_ratio": 1.4,
+    "biz_ratio": 2.6
+  },
+  "airlines": [
+    {
+      "code": "SM",
+      "name": "Sao Mai Air"
+    },
+    {
+      "code": "LS",
+      "name": "Lam Sơn Airlines"
+    },
+    {
+      "code": "BX",
+      "name": "Biển Xanh Jet"
+    }
+  ],
+  "directions": [
+    {
+      "origin": "HAN",
+      "destination": "SGN",
+      "duration_min": 125,
+      "price_min": 1200000,
+      "price_max": 2800000,
+      "flights": [
+        {
+          "no": "SM101",
+          "airline": "SM",
+          "dep": "06:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1450000
+        },
+        {
+          "no": "LS201",
+          "airline": "LS",
+          "dep": "09:30",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1690000
+        },
+        {
+          "no": "BX301",
+          "airline": "BX",
+          "dep": "12:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1890000
+        },
+        {
+          "no": "SM102",
+          "airline": "SM",
+          "dep": "16:00",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1590000
+        },
+        {
+          "no": "LS202",
+          "airline": "LS",
+          "dep": "19:30",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 2090000,
+          "seats_eco": 6
+        }
+      ]
+    },
+    {
+      "origin": "SGN",
+      "destination": "HAN",
+      "duration_min": 125,
+      "price_min": 1200000,
+      "price_max": 2800000,
+      "flights": [
+        {
+          "no": "LS203",
+          "airline": "LS",
+          "dep": "06:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1450000
+        },
+        {
+          "no": "BX302",
+          "airline": "BX",
+          "dep": "10:00",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1690000
+        },
+        {
+          "no": "SM103",
+          "airline": "SM",
+          "dep": "13:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1890000
+        },
+        {
+          "no": "LS204",
+          "airline": "LS",
+          "dep": "16:30",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1590000
+        },
+        {
+          "no": "BX303",
+          "airline": "BX",
+          "dep": "20:00",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 2090000
+        }
+      ]
+    },
+    {
+      "origin": "HAN",
+      "destination": "DAD",
+      "duration_min": 85,
+      "price_min": 900000,
+      "price_max": 2800000,
+      "flights": [
+        {
+          "no": "BX304",
+          "airline": "BX",
+          "dep": "06:30",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1250000
+        },
+        {
+          "no": "SM104",
+          "airline": "SM",
+          "dep": "11:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1490000
+        },
+        {
+          "no": "LS205",
+          "airline": "LS",
+          "dep": "18:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1690000
+        },
+        {
+          "no": "BX305",
+          "airline": "BX",
+          "dep": "21:00",
+          "weekdays": "5,6,7",
+          "base_eco": 1890000
+        }
+      ]
+    },
+    {
+      "origin": "DAD",
+      "destination": "HAN",
+      "duration_min": 85,
+      "price_min": 900000,
+      "price_max": 2800000,
+      "flights": [
+        {
+          "no": "SM105",
+          "airline": "SM",
+          "dep": "07:00",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1250000
+        },
+        {
+          "no": "LS206",
+          "airline": "LS",
+          "dep": "11:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1490000
+        },
+        {
+          "no": "BX306",
+          "airline": "BX",
+          "dep": "19:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1690000
+        },
+        {
+          "no": "SM106",
+          "airline": "SM",
+          "dep": "21:30",
+          "weekdays": "5,6,7",
+          "base_eco": 1890000
+        }
+      ]
+    },
+    {
+      "origin": "SGN",
+      "destination": "DAD",
+      "duration_min": 85,
+      "price_min": 600000,
+      "price_max": 1500000,
+      "flights": [
+        {
+          "no": "LS207",
+          "airline": "LS",
+          "dep": "06:30",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 790000
+        },
+        {
+          "no": "BX307",
+          "airline": "BX",
+          "dep": "11:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 890000
+        },
+        {
+          "no": "SM107",
+          "airline": "SM",
+          "dep": "18:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 990000
+        },
+        {
+          "no": "LS208",
+          "airline": "LS",
+          "dep": "21:00",
+          "weekdays": "5,6,7",
+          "base_eco": 1090000
+        }
+      ]
+    },
+    {
+      "origin": "DAD",
+      "destination": "SGN",
+      "duration_min": 85,
+      "price_min": 600000,
+      "price_max": 1500000,
+      "flights": [
+        {
+          "no": "BX308",
+          "airline": "BX",
+          "dep": "07:00",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 790000
+        },
+        {
+          "no": "SM108",
+          "airline": "SM",
+          "dep": "11:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 890000
+        },
+        {
+          "no": "LS209",
+          "airline": "LS",
+          "dep": "19:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 990000
+        },
+        {
+          "no": "BX309",
+          "airline": "BX",
+          "dep": "21:30",
+          "weekdays": "5,6,7",
+          "base_eco": 1090000
+        }
+      ]
+    },
+    {
+      "origin": "HAN",
+      "destination": "CXR",
+      "duration_min": 110,
+      "price_min": 900000,
+      "price_max": 2800000,
+      "flights": [
+        {
+          "no": "SM109",
+          "airline": "SM",
+          "dep": "06:30",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1250000
+        },
+        {
+          "no": "LS210",
+          "airline": "LS",
+          "dep": "11:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1490000
+        },
+        {
+          "no": "BX310",
+          "airline": "BX",
+          "dep": "18:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1690000
+        },
+        {
+          "no": "SM110",
+          "airline": "SM",
+          "dep": "21:00",
+          "weekdays": "5,6,7",
+          "base_eco": 1890000
+        }
+      ]
+    },
+    {
+      "origin": "CXR",
+      "destination": "HAN",
+      "duration_min": 110,
+      "price_min": 900000,
+      "price_max": 2800000,
+      "flights": [
+        {
+          "no": "LS211",
+          "airline": "LS",
+          "dep": "07:00",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1250000
+        },
+        {
+          "no": "BX311",
+          "airline": "BX",
+          "dep": "11:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1490000
+        },
+        {
+          "no": "SM111",
+          "airline": "SM",
+          "dep": "19:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1690000
+        },
+        {
+          "no": "LS212",
+          "airline": "LS",
+          "dep": "21:30",
+          "weekdays": "5,6,7",
+          "base_eco": 1890000
+        }
+      ]
+    },
+    {
+      "origin": "SGN",
+      "destination": "CXR",
+      "duration_min": 65,
+      "price_min": 600000,
+      "price_max": 1500000,
+      "flights": [
+        {
+          "no": "BX312",
+          "airline": "BX",
+          "dep": "06:30",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 790000
+        },
+        {
+          "no": "SM112",
+          "airline": "SM",
+          "dep": "11:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 890000
+        },
+        {
+          "no": "LS213",
+          "airline": "LS",
+          "dep": "18:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 990000
+        },
+        {
+          "no": "BX313",
+          "airline": "BX",
+          "dep": "21:00",
+          "weekdays": "5,6,7",
+          "base_eco": 1090000
+        }
+      ]
+    },
+    {
+      "origin": "CXR",
+      "destination": "SGN",
+      "duration_min": 65,
+      "price_min": 600000,
+      "price_max": 1500000,
+      "flights": [
+        {
+          "no": "SM113",
+          "airline": "SM",
+          "dep": "07:00",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 790000
+        },
+        {
+          "no": "LS214",
+          "airline": "LS",
+          "dep": "11:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 890000
+        },
+        {
+          "no": "BX314",
+          "airline": "BX",
+          "dep": "19:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 990000
+        },
+        {
+          "no": "SM114",
+          "airline": "SM",
+          "dep": "21:30",
+          "weekdays": "5,6,7",
+          "base_eco": 1090000
+        }
+      ]
+    },
+    {
+      "origin": "HAN",
+      "destination": "PQC",
+      "duration_min": 125,
+      "price_min": 900000,
+      "price_max": 2800000,
+      "flights": [
+        {
+          "no": "LS215",
+          "airline": "LS",
+          "dep": "06:30",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1250000
+        },
+        {
+          "no": "BX315",
+          "airline": "BX",
+          "dep": "11:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1490000
+        },
+        {
+          "no": "SM115",
+          "airline": "SM",
+          "dep": "18:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1690000
+        },
+        {
+          "no": "LS216",
+          "airline": "LS",
+          "dep": "21:00",
+          "weekdays": "5,6,7",
+          "base_eco": 1890000
+        }
+      ]
+    },
+    {
+      "origin": "PQC",
+      "destination": "HAN",
+      "duration_min": 125,
+      "price_min": 900000,
+      "price_max": 2800000,
+      "flights": [
+        {
+          "no": "BX316",
+          "airline": "BX",
+          "dep": "07:00",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1250000
+        },
+        {
+          "no": "SM116",
+          "airline": "SM",
+          "dep": "11:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1490000
+        },
+        {
+          "no": "LS217",
+          "airline": "LS",
+          "dep": "19:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1690000
+        },
+        {
+          "no": "BX317",
+          "airline": "BX",
+          "dep": "21:30",
+          "weekdays": "5,6,7",
+          "base_eco": 1890000
+        }
+      ]
+    },
+    {
+      "origin": "SGN",
+      "destination": "PQC",
+      "duration_min": 60,
+      "price_min": 600000,
+      "price_max": 1500000,
+      "flights": [
+        {
+          "no": "SM117",
+          "airline": "SM",
+          "dep": "06:30",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 790000
+        },
+        {
+          "no": "LS218",
+          "airline": "LS",
+          "dep": "11:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 890000
+        },
+        {
+          "no": "BX318",
+          "airline": "BX",
+          "dep": "18:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 990000
+        },
+        {
+          "no": "SM118",
+          "airline": "SM",
+          "dep": "21:00",
+          "weekdays": "5,6,7",
+          "base_eco": 1090000
+        }
+      ]
+    },
+    {
+      "origin": "PQC",
+      "destination": "SGN",
+      "duration_min": 60,
+      "price_min": 600000,
+      "price_max": 1500000,
+      "flights": [
+        {
+          "no": "LS219",
+          "airline": "LS",
+          "dep": "07:00",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 790000
+        },
+        {
+          "no": "BX319",
+          "airline": "BX",
+          "dep": "11:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 890000
+        },
+        {
+          "no": "SM119",
+          "airline": "SM",
+          "dep": "19:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 990000
+        },
+        {
+          "no": "LS220",
+          "airline": "LS",
+          "dep": "21:30",
+          "weekdays": "5,6,7",
+          "base_eco": 1090000
+        }
+      ]
+    },
+    {
+      "origin": "SGN",
+      "destination": "DLI",
+      "duration_min": 55,
+      "price_min": 600000,
+      "price_max": 1500000,
+      "flights": [
+        {
+          "no": "BX320",
+          "airline": "BX",
+          "dep": "06:30",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 790000
+        },
+        {
+          "no": "SM120",
+          "airline": "SM",
+          "dep": "11:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 890000
+        },
+        {
+          "no": "LS221",
+          "airline": "LS",
+          "dep": "18:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 990000,
+          "seats_eco": 6
+        },
+        {
+          "no": "BX321",
+          "airline": "BX",
+          "dep": "21:00",
+          "weekdays": "5,6,7",
+          "base_eco": 1090000
+        }
+      ]
+    },
+    {
+      "origin": "DLI",
+      "destination": "SGN",
+      "duration_min": 55,
+      "price_min": 600000,
+      "price_max": 1500000,
+      "flights": [
+        {
+          "no": "SM121",
+          "airline": "SM",
+          "dep": "07:00",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 790000
+        },
+        {
+          "no": "LS222",
+          "airline": "LS",
+          "dep": "11:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 890000
+        },
+        {
+          "no": "BX322",
+          "airline": "BX",
+          "dep": "19:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 990000
+        },
+        {
+          "no": "SM122",
+          "airline": "SM",
+          "dep": "21:30",
+          "weekdays": "5,6,7",
+          "base_eco": 1090000
+        }
+      ]
+    },
+    {
+      "origin": "HPH",
+      "destination": "SGN",
+      "duration_min": 125,
+      "price_min": 900000,
+      "price_max": 2800000,
+      "flights": [
+        {
+          "no": "LS223",
+          "airline": "LS",
+          "dep": "06:30",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1250000
+        },
+        {
+          "no": "BX323",
+          "airline": "BX",
+          "dep": "11:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1490000
+        },
+        {
+          "no": "SM123",
+          "airline": "SM",
+          "dep": "18:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1690000
+        },
+        {
+          "no": "LS224",
+          "airline": "LS",
+          "dep": "21:00",
+          "weekdays": "5,6,7",
+          "base_eco": 1890000
+        }
+      ]
+    },
+    {
+      "origin": "SGN",
+      "destination": "HPH",
+      "duration_min": 125,
+      "price_min": 900000,
+      "price_max": 2800000,
+      "flights": [
+        {
+          "no": "BX324",
+          "airline": "BX",
+          "dep": "07:00",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1250000
+        },
+        {
+          "no": "SM124",
+          "airline": "SM",
+          "dep": "11:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1490000
+        },
+        {
+          "no": "LS225",
+          "airline": "LS",
+          "dep": "19:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1690000
+        },
+        {
+          "no": "BX325",
+          "airline": "BX",
+          "dep": "21:30",
+          "weekdays": "5,6,7",
+          "base_eco": 1890000
+        }
+      ]
+    },
+    {
+      "origin": "VCA",
+      "destination": "HAN",
+      "duration_min": 120,
+      "price_min": 900000,
+      "price_max": 2800000,
+      "flights": [
+        {
+          "no": "SM125",
+          "airline": "SM",
+          "dep": "06:30",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1250000
+        },
+        {
+          "no": "LS226",
+          "airline": "LS",
+          "dep": "11:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1490000
+        },
+        {
+          "no": "BX326",
+          "airline": "BX",
+          "dep": "18:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1690000
+        },
+        {
+          "no": "SM126",
+          "airline": "SM",
+          "dep": "21:00",
+          "weekdays": "5,6,7",
+          "base_eco": 1890000
+        }
+      ]
+    },
+    {
+      "origin": "HAN",
+      "destination": "VCA",
+      "duration_min": 120,
+      "price_min": 900000,
+      "price_max": 2800000,
+      "flights": [
+        {
+          "no": "LS227",
+          "airline": "LS",
+          "dep": "07:00",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1250000
+        },
+        {
+          "no": "BX327",
+          "airline": "BX",
+          "dep": "11:45",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1490000
+        },
+        {
+          "no": "SM127",
+          "airline": "SM",
+          "dep": "19:15",
+          "weekdays": "1,2,3,4,5,6,7",
+          "base_eco": 1690000
+        },
+        {
+          "no": "LS228",
+          "airline": "LS",
+          "dep": "21:30",
+          "weekdays": "5,6,7",
+          "base_eco": 1890000
+        }
+      ]
+    }
+  ]
+}

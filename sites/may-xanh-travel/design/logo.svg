@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="56" viewBox="0 0 248 56" role="img" aria-label="Mây Xanh Travel">
+  <title>Mây Xanh Travel</title>
+  <!-- Dấu hiệu: đám mây xanh + máy bay giấy cam. Wordmark dùng Be Vietnam Pro (khi dựng nên render bằng HTML text; SVG này có font dự phòng). -->
+  <g transform="translate(4 4)">
+    <path d="M12 40a10 10 0 0 1-1.6-19.9A14 14 0 0 1 37.4 17.6 11.5 11.5 0 0 1 38 40Z" fill="#1E88E5"/>
+    <path d="M47 6 27 31l-4.5-10.5L12 16Z" fill="#FF8A00"/>
+    <path d="M47 6 22.5 20.5 27 31Z" fill="#E87A00"/>
+  </g>
+  <text x="64" y="30" font-family="'Be Vietnam Pro', system-ui, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" fill="#0B2545" letter-spacing="-0.3">Mây Xanh</text>
+  <text x="64" y="48" font-family="'Be Vietnam Pro', system-ui, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" fill="#0B66C3" letter-spacing="3.2">TRAVEL</text>
+</svg>

@@ -1,0 +1,27 @@
+/* Trang quản trị Mây Xanh (T18). */
+.mxt-adm-demo { margin: 8px 0 12px; padding: 8px 12px; background: #fff3e0; border-left: 4px solid #ff8a00; color: #7a4100; }
+.mxt-adm-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 600; font-size: 13px; line-height: 1.6; background: #dcebfa; color: #084e97; vertical-align: middle; }
+.mxt-adm-badge.is-confirmed { background: #e6f4ea; color: #176b36; }
+.mxt-adm-badge.is-pending { background: #fff3e0; color: #7a4100; }
+.mxt-adm-badge.is-cancelled { background: #fdecea; color: #b3261e; }
+.mxt-adm .column-ref { width: 120px; }
+.mxt-adm .column-status { width: 150px; }
+.mxt-adm .column-total, .mxt-adm-num, .mxt-adm-days .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mxt-adm-ref { letter-spacing: .08em; }
+.mxt-adm .row-actions .cancel a, .mxt-adm-danger { color: #b3261e; }
+.mxt-adm .button.mxt-adm-danger { border-color: #b3261e; color: #b3261e; }
+.mxt-adm-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+.mxt-adm-inline { display: inline; margin: 0; }
+.mxt-adm-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1100px) { .mxt-adm-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+.mxt-adm .postbox .hndle { padding: 10px 12px; margin: 0; font-size: 14px; }
+.mxt-adm-kv { width: 100%; border-collapse: collapse; }
+.mxt-adm-kv th, .mxt-adm-kv td { padding: 6px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #f0f0f1; }
+.mxt-adm-kv th { width: 42%; font-weight: 600; padding-right: 12px; }
+.mxt-adm-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0; }
+.mxt-adm-out { color: #b3261e; font-weight: 600; }
+.mxt-adm-dayform .form-table th, .mxt-adm-dayform .form-table td { padding: 8px 10px 8px 0; }
+/* Mây Xanh → Sân bay (BE-MXT-05), Lịch bay → Sinh lịch ngay (BE-MXT-06). */
+.mxt-adm-ap-actions { white-space: nowrap; }
+.mxt-adm-ap-actions .mxt-adm-inline { margin-left: 4px; }
+.mxt-adm-generate p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

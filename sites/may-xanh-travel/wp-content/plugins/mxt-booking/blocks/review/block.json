@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mxt/review",
+	"title": "Nhận xét",
+	"category": "mxt",
+	"icon": "testimonial",
+	"description": "Số sao, lời nhận xét, tên và thành phố.",
+	"parent": [
+		"mxt/reviews"
+	],
+	"textdomain": "mxt",
+	"attributes": {
+		"stars": {
+			"type": "integer",
+			"default": 5
+		},
+		"quote": {
+			"type": "string",
+			"default": ""
+		},
+		"name": {
+			"type": "string",
+			"default": ""
+		},
+		"city": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": false
+	},
+	"example": {
+		"attributes": {
+			"quote": "“Đặt vé cho cả nhà chưa tới năm phút.”",
+			"name": "Nguyễn Thu Trang",
+			"city": "Hà Nội"
+		}
+	},
+	"editorScript": "mxt-blocks",
+	"editorStyle": "mxt-blocks-editor"
+}
