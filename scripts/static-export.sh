@@ -68,13 +68,13 @@ find "$OUT" -type f \( -name '*.html' -o -name '*.xml' -o -name '*.txt' -o -name
 # 4) Dải thông báo trên mọi trang: form ở bản xem là demo (không gửi/lưu), tính năng động chỉ có ở bản đầy đủ.
 LANG_CODE=$(node -e "try{console.log(require('$ROOT/qa/sites.json')['$SLUG'].lang)}catch{console.log('en')}")
 if [ "$LANG_CODE" = "vi" ]; then
-  NOTE='Bản xem tĩnh – form ở đây chỉ là demo, không gửi và không lưu dữ liệu. Tìm chuyến, đặt vé và thanh toán chỉ chạy ở bản WordPress đầy đủ (xem video demo trong README).'
+  NOTE="Bản xem tĩnh – form ở đây chỉ là demo, không gửi và không lưu dữ liệu. Tìm chuyến, đặt vé và thanh toán chỉ chạy ở bản WordPress đầy đủ. <a href=\"https://github.com/anna-phuc/$SLUG\" style=\"color:#fff;text-decoration:underline\">Mã nguồn và cách chạy trên GitHub</a>"
   NOTE_LABEL='Thông báo bản xem tĩnh'
 elif [ -d "$OUT/wp-content/plugins/woocommerce" ]; then
-  NOTE='Static preview – forms here are a demo: nothing is sent or stored. Cart, checkout and search run only in the full WordPress build (see the demo video in the README).'
+  NOTE="Static preview – forms here are a demo: nothing is sent or stored. Cart, checkout and search run only in the full WordPress build. <a href=\"https://github.com/anna-phuc/$SLUG\" style=\"color:#fff;text-decoration:underline\">Source code and setup on GitHub</a>"
   NOTE_LABEL='Static preview notice'
 else
-  NOTE='Static preview – forms here are a demo: nothing is sent or stored. Search runs only in the full WordPress build (see the demo video in the README).'
+  NOTE="Static preview – forms here are a demo: nothing is sent or stored. Search runs only in the full WordPress build. <a href=\"https://github.com/anna-phuc/$SLUG\" style=\"color:#fff;text-decoration:underline\">Source code and setup on GitHub</a>"
   NOTE_LABEL='Static preview notice'
 fi
 # Landmark "region" có tên bọc dải note → nội dung nằm trong landmark (axe best-practice `region`).
