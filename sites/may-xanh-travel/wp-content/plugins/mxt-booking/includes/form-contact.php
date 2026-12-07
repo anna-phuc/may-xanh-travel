@@ -76,16 +76,20 @@ function mxt_contact_validate( array $src ) {
 		'message' => trim( mxt_input_textarea( $src, 'message', MXT_CONTACT_MSG_MAX + 200 ) ),
 		'consent' => '1' === mxt_input_string( $src, 'consent', 1 ) ? '1' : '',
 	);
-	$errors = array();
-	$len    = mb_strlen( $values['name'] );
+	// Ký tự xuống dòng (thật hoặc %0D/%0A) trong tên/email → lỗi cạnh trường, không làm sạch rồi nhận (BOT-03).
+	$line_breaks = mxt_form_header_fields( 'contact', $src, array( 'name', 'email' ) );
+	$errors      = array();
+	$len         = mb_strlen( $values['name'] );
 	if ( 0 === $len ) {
 		$errors['name'] = __( 'Vui lòng nhập họ và tên.', 'mxt' );
+	} elseif ( in_array( 'name', $line_breaks, true ) ) {
+		$errors['name'] = __( 'Họ và tên cần nằm trên một dòng.', 'mxt' );
 	} elseif ( $len < MXT_CONTACT_NAME_MIN || $len > MXT_CONTACT_NAME_MAX ) {
 		$errors['name'] = __( 'Họ và tên dài từ 2 đến 80 ký tự.', 'mxt' );
 	}
 	if ( '' === $values['email'] ) {
 		$errors['email'] = __( 'Vui lòng nhập email.', 'mxt' );
-	} elseif ( mb_strlen( $values['email'] ) > 100 || ! is_email( $values['email'] ) ) {
+	} elseif ( mb_strlen( $values['email'] ) > 100 || ! is_email( $values['email'] ) || ! mxt_form_email_ok( mxt_input_raw( $src, 'email' ) ) ) {
 		$errors['email'] = __( 'Email chưa đúng, ví dụ ten@example.com', 'mxt' );
 	}
 	if ( '' !== $values['phone'] && '' === mxt_contact_normalize_phone( $values['phone'] ) ) {
@@ -123,6 +127,7 @@ function mxt_contact_validate( array $src ) {
  */
 function mxt_core_handle_contact() {
 	$no_js = mxt_form_guard( 'contact' );
+	mxt_form_check_content( 'contact', array( 'name' ), array( 'message' ), $no_js );
 	mxt_form_rate_gate( 'contact' );
 
 	$checked = mxt_contact_validate( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce đã kiểm trong mxt_form_guard().
@@ -154,6 +159,7 @@ function mxt_core_handle_contact() {
 	if ( ! $id ) {
 		mxt_form_fail( 'contact', $v, array( '_form' => __( 'Không lưu được tin nhắn, vui lòng thử lại.', 'mxt' ) ) );
 	}
+	mxt_form_rate_count_sent( 'contact' );
 	mxt_form_send_admin_mail(
 		'contact',
 		/* translators: %s: họ tên người gửi. */
@@ -189,24 +195,20 @@ add_action( 'admin_post_mxt_contact', 'mxt_core_handle_contact' );
 function mxt_core_contact_shortcode() {
 	mxt_form_enqueue();
 	mxt_core_form_controls_enqueue(); // Ô "Chủ đề": dropdown theo giao diện.
-	$form   = 'contact';
-	$state  = mxt_form_state( $form );
-	$static = mxt_is_static_export();
-	$val    = static function ( $key ) use ( $state ) {
+	$form  = 'contact';
+	$state = mxt_form_state( $form );
+	$val   = static function ( $key ) use ( $state ) {
 		return isset( $state['values'][ $key ] ) && is_scalar( $state['values'][ $key ] ) ? (string) $state['values'][ $key ] : '';
 	};
-	$cls    = static function ( $key ) use ( $state ) {
+	$cls   = static function ( $key ) use ( $state ) {
 		return isset( $state['errors'][ $key ] ) ? ' has-error' : '';
 	};
-	$req    = ' <span class="mxt-req" aria-hidden="true">*</span>';
+	$req   = ' <span class="mxt-req" aria-hidden="true">*</span>';
 
 	$html  = '<div class="mxt-ui mxt-contact" id="mxt-contact">';
 	$html .= mxt_form_status_html( $form, $state );
-	if ( $static ) {
-		$html .= mxt_form_static_note();
-	}
 	$html .= mxt_form_open( $form, 'mxt-contact-f' );
-	$html .= $static ? '<fieldset disabled class="mxt-fieldset">' : '<fieldset class="mxt-fieldset">';
+	$html .= '<fieldset class="mxt-fieldset">';
 	$html .= '<legend class="mxt-sr-only">' . esc_html__( 'Gửi tin nhắn cho Mây Xanh Travel', 'mxt' ) . '</legend>';
 	$html .= mxt_form_hidden_fields( $form );
 
@@ -242,7 +244,9 @@ function mxt_core_contact_shortcode() {
 	) . '</label></div>' . mxt_form_field_error( $form, 'consent', $state ) . '</div>';
 
 	$html .= '<button class="mxt-btn mxt-btn-cta mxt-btn-block-m" type="submit">' . mxt_icon( 'mail' ) . '<span>' . esc_html__( 'Gửi tin nhắn', 'mxt' ) . '</span></button>';
-	$html .= '<p class="mxt-hint">' . esc_html__( 'Bản demo: tin nhắn được lưu trong trang quản trị và báo về email quản trị của website; không có email nào gửi tới bạn.', 'mxt' ) . '</p>';
+	$html .= '<p class="mxt-hint">' . ( mxt_is_static_export()
+		? esc_html__( 'Bản demo: trên bản xem này tin nhắn không được gửi hay lưu lại.', 'mxt' )
+		: esc_html__( 'Bản demo: tin nhắn được lưu trong trang quản trị và báo về email quản trị của website; không có email nào gửi tới bạn.', 'mxt' ) ) . '</p>';
 	$html .= '</fieldset></form></div>';
 	return $html;
 }

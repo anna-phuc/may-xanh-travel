@@ -113,7 +113,8 @@ function mxt_time_token( $form ) {
  *
  * @param string $form  Tên form.
  * @param string $token Giá trị gửi lên (đã kiểm kiểu chuỗi).
- * @return string '' nếu hợp lệ; `fast` (quá nhanh) hoặc `invalid`.
+ * @return string '' nếu hợp lệ; `fast` (quá nhanh), `expired` (quá 2 giờ, chữ ký đúng) hoặc `invalid` (sai định
+ *                dạng / chữ ký – coi là bot).
  */
 function mxt_time_token_check( $form, $token ) {
 	if ( ! is_string( $token ) || 1 !== preg_match( '/^(\d{9,11})\.([a-f0-9]{20})$/', $token, $m ) ) {
@@ -127,7 +128,7 @@ function mxt_time_token_check( $form, $token ) {
 	if ( $age < MXT_FORM_MIN_SECONDS ) {
 		return 'fast';
 	}
-	return $age > MXT_FORM_MAX_AGE ? 'invalid' : '';
+	return $age > MXT_FORM_MAX_AGE ? 'expired' : '';
 }
 
 /**

@@ -1092,4 +1092,114 @@ Không có `input[type=date]` nào ở front end.
   lịch ngày sinh); bàn phím/Tab/Esc như trên; không JS native. Console 0. `node --check` 2 tệp OK, `php -l` ui.php OK,
   PHPCS exit 0, `check-php-log.sh` C-07 PASS, `mxt-qc-axe.mjs` 44 lượt 0 vi phạm, 44 link 0 lỗi. Không tạo dữ liệu mới.
 
+## Static demo forms (2026-12-07)
+
+Yêu cầu orchestrator: trên bản tĩnh (Vercel) form liên hệ / bản tin / tra cứu chạy như demo (kiểm dữ liệu, lỗi + thành công giống bản
+thật, KHÔNG gửi request, không localStorage), bỏ ghi chú `mxt_form_static_note()` + fieldset bị khóa; tìm chuyến/đặt vé không bao giờ
+Forbidden. Bản WordPress local không đổi. Cách làm chung + checklist: `docs/static-demo-forms.md`.
+
+### Kiểm kê form
+
+| Trang | Form | Loại | Bản tĩnh |
+| --- | --- | --- | --- |
+| /lien-he/ | `form[data-mxt-form="contact"]` | (a) | demo: hộp tóm tắt lỗi có danh sách link (focus hộp), thành công + "Số tham chiếu: LH-xxxxxx" (cùng bảng chữ mã thật) + dòng Demo |
+| Home, /khuyen-mai/ | `form[data-mxt-form="newsletter"]` | (a) | demo, lỗi dưới `.mxt-row-form` |
+| /tra-cuu-dat-cho/ | `form.mxt-lookup-form` | (a) | kiểm mã 6 ký tự + email bằng đúng thông báo của `mxt_lookup_message()`; hợp lệ → hộp info "Bản xem tĩnh không có dữ liệu đặt chỗ nên không tra cứu được…" (không giả kết quả) |
+| Home, /tim-chuyen/ | `form[data-mxt-search]` | (b) | GIỮ NGUYÊN: search-form.js tự kiểm rồi điều hướng GET tới trang tĩnh /tim-chuyen/ – trang này đã có ghi chú "tìm chuyến, giữ chỗ và thanh toán chỉ hoạt động ở bản WordPress đầy đủ"; link tuyến phổ biến cũng về đó |
+| /hanh-khach/, /gio-hang/, /thanh-toan/, /xac-nhan/, /tai-khoan/ | link | (b) | toast thông báo (mẫu `.mxt-alert-info` + icon) thay vì 404 |
+
+### File tạo / sửa
+
+- Mới `wp-content/plugins/mxt-booking/includes/static-demo.php` (chỉ hook khi xuất tĩnh; in ở `wp_footer` 4, trước sprite icon):
+  template thành công / tóm tắt (nguyên mẫu `<li>`) / dòng lỗi từ markup thật, quy tắc + thông báo giống handler (regex SĐT VN như
+  server), cấu hình site (chuỗi tiếng Việt, dòng "(Demo – bản xem này không gửi và không lưu dữ liệu.)", cho phép `form[data-mxt-search]`).
+- `includes/forms.php`: bỏ `mxt_form_static_note()`; `mxt_form_hidden_fields()` gọi `mxt_static_demo_mark()` khi xuất tĩnh.
+- `includes/form-contact.php`, `includes/form-newsletter.php`: bỏ `$static`, ghi chú và fieldset `disabled`.
+- `includes/lookup.php`: nhánh tĩnh đánh dấu 'lookup', bỏ ghi chú/disabled (lookup.js vẫn không nạp ở bản tĩnh).
+- `mxt-booking.php`: require static-demo.php. `languages/mxt.pot` tạo lại (chuỗi ghi chú cũ đã mất).
+- Dùng chung: `shared/static-demo/*`, `shared/mu-plugins/static-export-helper.php`, `scripts/static-export.sh` (dải thông báo:
+  "Bản xem tĩnh – form ở đây chỉ là demo, không gửi và không lưu dữ liệu. Tìm chuyến, đặt vé và thanh toán chỉ chạy ở bản WordPress đầy đủ…").
+- Không đổi: ghi chú ở trang kết quả (`results-page.php`, thông báo (b) cho tìm chuyến); câu "Bản demo: tin nhắn được lưu trong trang
+  quản trị…" trong nội dung trang /lien-he/ (đúng với bản thật) – orchestrator quyết nếu muốn đổi chữ cho bản tĩnh.
+
+### Tự kiểm
+
+- Xuất vào thư mục tạm (`STATIC_OUT=<tạm>/static/may-xanh-travel`, KHÔNG ghi `static/may-xanh-travel`), 30 trang, 0 link lỗi;
+  phục vụ `"$WPP_PHP" -S 127.0.0.1:8915` rồi tắt.
+- Playwright 1280 + 375: Liên hệ (5 lỗi trong tóm tắt, focus hộp; thành công + LH-xxxxxx + Demo, reset), Bản tin (Home + Khuyến mãi),
+  Tra cứu (2 lỗi; hợp lệ → hộp info) – 0 POST, 0 HTTP ≥ 400, console 0, axe 0 vi phạm mới. Link tuyến → /tim-chuyen/ có ghi chú;
+  form tìm chuyến rỗng → kiểm của site (3 ô lỗi), không điều hướng. Footer "Website demo — vé không có giá trị sử dụng" giữ nguyên.
+- Bản local vẫn gửi thật: 1 lần Liên hệ → bản ghi #220 LH-EUDBZY + `runtime/mail/may-xanh-travel/20261207-132051-23447.eml`, hộp
+  thành công khớp template demo. Chờ người dùng duyệt xóa (ghi STATUS.md).
+- PHPCS exit 0 cho 6 file PHP; `php -l` OK; `check-php-log.sh may-xanh-travel` C-07 PASS.
+
+### Còn lại / ghi chú
+
+- Bản tĩnh `static/may-xanh-travel/` cần xuất lại (orchestrator/Reviewer).
+
+### Bổ sung theo orchestrator: câu "Bản demo: … lưu trong trang quản trị" trên bản tĩnh
+
+- Nguồn: PHP (không phải nội dung trang) – thẻ "Lưu ý" của `[mxt_contact_info]` (`includes/site-settings.php`), dòng gợi ý dưới form
+  liên hệ (`includes/form-contact.php`), dòng ghi chú bản tin (`includes/form-newsletter.php`). Khi `mxt_is_static_export()` in câu
+  đúng cho bản xem: "Bản demo: trên bản xem này tin nhắn không được gửi hay lưu lại." / "Bản demo: trên bản xem này email không được
+  gửi hay lưu lại."; bản WordPress giữ nguyên câu cũ (đã curl kiểm /lien-he/ và Home local). `languages/mxt.pot` tạo lại.
+- Không đổi: trang Chính sách bảo mật (mô tả xử lý dữ liệu của bản đầy đủ, có câu "Bản demo không gửi email ra ngoài…").
+- Kiểm: `php -l` + PHPCS exit 0 (3 file); xuất tạm 30 trang, 0 trang tĩnh còn câu cũ (trừ chính sách); Playwright 1280 + 375
+  Liên hệ/Bản tin/Tra cứu vẫn đạt (0 POST, console 0, axe mới 0); `check-php-log.sh` C-07 PASS.
+
+## Anti-bot hardening (2026-12-07)
+
+Đầu vào: `qa/reports/anti-bot-audit-2026-12-07.md` (BOT-01…06, đều Minor), mẫu AKD `akd-core/includes/forms.php`. Áp cho Liên hệ,
+Bản tin, Hành khách (đặt chỗ), Tra cứu đặt chỗ (form không JS + REST `/mxt/v1/lookup`).
+
+### File
+
+- Mới `wp-content/plugins/mxt-booking/includes/form-bot-guard.php`: `mxt_input_raw`, lý do chặn, nhật ký chặn `mxt_form_log_block`
+  (option `mxt_form_blocked`), `mxt_form_block` (→ `sent`), `mxt_form_content_issue` / `mxt_form_check_content`, `mxt_form_header_fields`,
+  `mxt_form_email_ok`, trang admin "Lượt gửi bị chặn".
+- `mxt-booking.php`: require file mới sau `form-security.php`.
+- `includes/form-security.php`: `mxt_time_token_check()` trả `expired` (thay `invalid`) khi token quá `MXT_FORM_MAX_AGE`.
+- `includes/forms.php`: viết lại guard; `MXT_FORM_MAX_FAILS = 20`; `mxt_form_rate_gate()` chỉ kiểm (không đếm), `mxt_form_rate_count_sent()`
+  đếm lượt được nhận, `mxt_form_fail()` đếm lượt lỗi; bỏ thông báo "Bạn gửi hơi nhanh".
+- `includes/form-contact.php`: guard → kiểm nội dung → rate → validate (xuống dòng, "Họ và tên cần nằm trên một dòng.", email nguyên
+  văn) → lưu → đếm.
+- `includes/form-newsletter.php`: xuống dòng + email nguyên văn; nhánh "đã đăng ký" và nhánh mới đều đếm lượt nhận.
+- `includes/passenger-form.php`: `MXT_PAX_MAX_INVALID = 20`; chặn im lặng; kiểm nội dung tên; kiểm xuống dòng/email nguyên văn trong
+  `mxt_pax_validate()`; bỏ thông báo `spam` / `fast`.
+- `includes/lookup.php`: tra cứu bị chặn trả "không tìm thấy"; REST phân biệt thiếu hẳn `mxt_tt` với ô rỗng; bỏ thông báo "thao tác hơi nhanh".
+- `languages/mxt.pot` sinh lại (`--exclude=patterns-archived,vendor`): +17 msgid, −4 (3 câu "hơi nhanh", câu `spam`).
+- Mới `qa/anti-bot/test-form-guards.php`.
+
+### Theo bug
+
+- BOT-03: email có CR/LF, `%0D%0A`, ký tự điều khiển hoặc bị `sanitize_email()` đổi → "Email chưa đúng…" (bản tin, liên hệ, email liên
+  hệ của hành khách); tên có xuống dòng → lỗi "một dòng"; log `header`. Ca audit `qc@example.com%0D%0ABcc: …` giờ trả lỗi, 0 bản ghi.
+- BOT-01: tên (liên hệ; tên liên hệ + mọi `name_N` hành khách) có URL/link, nội dung > 2 link (filter `mxt_form_max_links`), ký tự điều
+  khiển / private-use, ≥ 3 ký tự vô hình, chuỗi dấu kết hợp, chữ cái < 20 % → chặn im lặng. Dấu tiếng Việt (dựng sẵn và tổ hợp) qua được
+  (có trong test). 1–2 link vẫn nhận.
+- BOT-04: thiếu hẳn `mxt_tt` = bot → im lặng (`stamp-missing`); ô rỗng = JS tắt → nhận như AKD (0 link, cờ `no_js`). Hành khách vẫn
+  bắt buộc tem `mxt_ts`. Tra cứu: thiếu token → "không tìm thấy".
+- BOT-02: menu "Liên hệ" → "Lượt gửi bị chặn" (`manage_options`): thời gian, form (liên hệ / bản tin / hành khách / tra cứu), lý do;
+  không autoload, tối đa 100 dòng; không IP / nội dung / email.
+- BOT-05: liên hệ / bản tin quá nhanh → cảm ơn giả. Hành khách: honeypot, thiếu / sai tem, quá nhanh → `mxt_err=nonce` ("phiên đã hết
+  hạn, vui lòng thử lại") + log. Lý do: không thể trả "đặt chỗ thành công" giả (không có mã đặt chỗ, vé, email) – câu "hết phiên" là câu
+  chung mà nonce hỏng cũng nhận, nên bot không phân biệt được bị phát hiện hay chỉ hết phiên. Tra cứu bị chặn → "không tìm thấy".
+- BOT-06: liên hệ / bản tin: lượt được nhận 5/10 phút/IP (như cũ), lượt lỗi nhập liệu đếm riêng, khóa từ 20/10 phút (`MXT_FORM_MAX_FAILS`).
+  Hành khách: lỗi nhập liệu 20/10 phút (`MXT_PAX_MAX_INVALID`), xóa bộ đếm khi đặt chỗ thành công. Người gõ sai vài lần không bị khóa;
+  bảng tạm vẫn không bị lấp vì lỗi cũng có trần.
+
+### Tự kiểm
+
+- `bash scripts/wp.sh may-xanh-travel eval-file sites/may-xanh-travel/qa/anti-bot/test-form-guards.php` → "Đạt cả 244 kiểm tra" (liên hệ,
+  bản tin, hành khách trên chặng SGN→HAN thật, tra cứu REST + không JS; 0 inquiry / booking / hold mới, 0 email; ngưỡng 5/20).
+- PHPCS exit 0; `php -l` OK; `check-php-log.sh may-xanh-travel` C-07 PASS.
+- Playwright 1280: Bản tin với email đã có (#221 của audit) → "sent", không bản ghi mới; Liên hệ thiếu đồng ý → lỗi. 375: 1 lần Liên hệ
+  hợp lệ thật → mxt_inquiry #222 LH-TEPRG9 + `runtime/mail/may-xanh-travel/20261207-150037-52882.eml`. Console 0 lỗi.
+- Bản tĩnh vào thư mục tạm (`STATIC_OUT=<tạm>/static/may-xanh-travel`), 30 trang, 0 link lỗi; Liên hệ + Bản tin 1280/375: lỗi ô và hộp
+  thành công + dòng Demo đúng, console 0. Không sửa `static-demo.php` hay `shared/`.
+
+### Còn lại / ghi chú
+
+- Chờ người dùng duyệt xóa: #222 + email trên (và #221 của audit); dòng test trong nhật ký chặn. Ghi STATUS.md.
+
 GATE: PASS

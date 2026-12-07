@@ -5,8 +5,9 @@
  * Quy tắc bảo mật (PLAN mục 3, bài học RV-201/202, QC-LK-005):
  * - Kiểu input kiểm trước (`is_string`); mảng → 400, không TypeError/warning.
  * - REST cần header `X-WP-Nonce` (`wp_rest`); thiếu/sai → 403.
- * - Honeypot điền → lỗi chung, không ghi gì. Bẫy thời gian: token HMAC lấy từ endpoint không cache (JS), gửi < 3 s
- *   → từ chối, không ghi gì. Không có token (tắt JS / client khác) → vẫn nhận, chỉ dựa vào honeypot + rate limit.
+ * - Honeypot điền, thiếu hẳn ô token, token giả, gửi < 3 s (token HMAC lấy từ endpoint không cache) → trả "không tìm
+ *   thấy" như một lượt tra cứu thật, chỉ ghi nhật ký chặn (BOT-04/05). Token rỗng (tắt JS) → vẫn nhận, dựa vào
+ *   honeypot + rate limit.
  * - Rate limit 5 lần / 10 phút / IP băm, đếm MỌI lần tra cứu đã qua các bước trên (kể cả sai, kể cả sai định dạng),
  *   kiểm TRƯỚC khi tìm mã → không dò được mã.
  * - Sai mã và sai email trả CÙNG mã HTTP, cùng nội dung, cùng số truy vấn (so khớp HMAC email bằng `hash_equals`).
@@ -47,14 +48,13 @@ function mxt_mask_name( $name ) {
 /**
  * Câu thông báo của tra cứu.
  *
- * @param string $code not_found|rate|fast|nonce|ref|email|error.
+ * @param string $code not_found|rate|nonce|ref|email|error.
  * @return string
  */
 function mxt_lookup_message( $code ) {
 	$messages = array(
 		'not_found' => __( 'Không tìm thấy đặt chỗ phù hợp. Vui lòng kiểm tra lại mã đặt chỗ và email.', 'mxt' ),
 		'rate'      => __( 'Bạn đã tra cứu quá nhiều lần. Vui lòng thử lại sau 10 phút.', 'mxt' ),
-		'fast'      => __( 'Bạn thao tác hơi nhanh. Vui lòng đợi vài giây rồi bấm Tra cứu lại.', 'mxt' ),
 		'nonce'     => __( 'Phiên làm việc đã hết hạn. Vui lòng tải lại trang rồi tra cứu lại.', 'mxt' ),
 		'ref'       => __( 'Mã đặt chỗ gồm 6 ký tự chữ và số, ví dụ K7M3PX.', 'mxt' ),
 		'email'     => __( 'Email chưa đúng, ví dụ ten@example.com', 'mxt' ),
@@ -123,41 +123,48 @@ function mxt_lookup_email_hash( $email ) {
 /**
  * Lõi tra cứu dùng chung cho REST và bản không JS. Đầu vào là CHUỖI đã kiểm kiểu; nonce đã kiểm ở tầng gọi.
  *
- * @param string $ref_raw   Mã người dùng nhập.
- * @param string $email_raw Email người dùng nhập.
- * @param string $honeypot  Ô bẫy (phải rỗng).
- * @param string $token     Token thời gian (rỗng nếu không có JS).
+ * @param string      $ref_raw   Mã người dùng nhập.
+ * @param string      $email_raw Email người dùng nhập.
+ * @param string      $honeypot  Ô bẫy (phải rỗng).
+ * @param string|null $token     Token thời gian (rỗng nếu không có JS; null nếu yêu cầu thiếu hẳn ô `mxt_tt`).
  * @return array{http: int, code: string, message: string, fields?: array, booking?: array}
  */
 function mxt_lookup_run( $ref_raw, $email_raw, $honeypot, $token ) {
-	// 1) Honeypot: bot → lỗi chung, không ghi gì.
-	if ( '' !== trim( (string) $honeypot ) ) {
+	// Câu trả lời chung cho bot (BOT-04/05): giống hệt "không tìm thấy" của một lượt tra cứu thật, không lộ lý do.
+	$silent = static function ( $reason ) {
+		mxt_form_log_block( 'lookup', $reason );
 		return array(
 			'http'    => 404,
 			'code'    => 'mxt_lookup_not_found',
 			'message' => mxt_lookup_message( 'not_found' ),
 		);
+	};
+	// 1) Honeypot.
+	if ( '' !== trim( (string) $honeypot ) ) {
+		return $silent( 'honeypot' );
 	}
-	// 2) Bẫy thời gian (chỉ khi có token – bản tắt JS không có token vẫn được nhận).
+	// 2) Bẫy thời gian: ô token luôn có trong form (JS và không JS) → thiếu hẳn = yêu cầu tự dựng. Token rỗng (tắt JS)
+	// vẫn được nhận, chỉ dựa vào honeypot + rate limit (tra cứu chỉ đọc, không tạo dữ liệu).
+	if ( null === $token ) {
+		return $silent( 'stamp-missing' );
+	}
 	if ( '' !== (string) $token ) {
 		$tt = mxt_time_token_check( 'lookup', (string) $token );
-		if ( 'fast' === $tt ) {
-			return array(
-				'http'    => 429,
-				'code'    => 'mxt_too_fast',
-				'message' => mxt_lookup_message( 'fast' ),
-			);
-		}
-		if ( '' !== $tt ) {
+		if ( 'expired' === $tt ) {
+			mxt_form_log_block( 'lookup', 'expired' );
 			return array(
 				'http'    => 403,
 				'code'    => 'mxt_invalid_token',
 				'message' => mxt_lookup_message( 'nonce' ),
 			);
 		}
+		if ( '' !== $tt ) {
+			return $silent( 'fast' === $tt ? 'too-fast' : 'stamp' );
+		}
 	}
 	// 3) Rate limit TRƯỚC mọi kiểm định dạng / tìm mã; đếm cả lần sai.
 	if ( mxt_rate_count( 'lookup' ) >= MXT_LOOKUP_MAX ) {
+		mxt_form_log_block( 'lookup', 'rate' );
 		return array(
 			'http'    => 429,
 			'code'    => 'mxt_rate_limited',
@@ -249,11 +256,13 @@ function mxt_rest_lookup_permission( WP_REST_Request $request ) {
  * @return WP_REST_Response|WP_Error
  */
 function mxt_rest_lookup( WP_REST_Request $request ) {
-	$res = mxt_lookup_run(
+	// Ô `mxt_tt` có thật sự được gửi không (tham số mặc định '' của route không tính) – thiếu hẳn = bot (BOT-04).
+	$sent = (array) $request->get_json_params() + (array) $request->get_body_params() + (array) $request->get_query_params();
+	$res  = mxt_lookup_run(
 		(string) $request->get_param( 'ref' ),
 		(string) $request->get_param( 'email' ),
 		(string) $request->get_param( 'website' ),
-		(string) $request->get_param( 'mxt_tt' )
+		array_key_exists( 'mxt_tt', $sent ) ? (string) $request->get_param( 'mxt_tt' ) : null
 	);
 	// QC r1 BUG-014: "không tìm thấy" là kết quả tra cứu hợp lệ, không phải lỗi giao thức → 200 + found:false
 	// (mã 4xx khiến trình duyệt ghi "Failed to load resource" vào console). Cùng một câu trả lời cho mã sai,
@@ -442,7 +451,7 @@ function mxt_core_lookup_shortcode() {
 				'message' => mxt_lookup_message( 'nonce' ),
 			);
 		} else {
-			$result = mxt_lookup_run( $ref, $email, mxt_input_string( $_POST, 'website', 100 ), mxt_input_string( $_POST, 'mxt_tt', 40 ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			$result = mxt_lookup_run( $ref, $email, mxt_input_string( $_POST, 'website', 100 ), isset( $_POST['mxt_tt'] ) ? mxt_input_string( $_POST, 'mxt_tt', 40 ) : null ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		}
 	}
 
@@ -450,11 +459,12 @@ function mxt_core_lookup_shortcode() {
 	$html   = '<div class="mxt-ui mxt-wrap mxt-lookup">';
 	$html  .= '<header class="mxt-page-head"><h1>' . esc_html__( 'Tra cứu đặt chỗ', 'mxt' ) . '</h1><p>' . esc_html__( 'Nhập mã đặt chỗ 6 ký tự và email đã dùng khi đặt vé.', 'mxt' ) . '</p></header>';
 	$html  .= '<div class="mxt-narrow">';
-	// Bản tĩnh không có REST: không in URL endpoint (tránh lỗi 404 trên console), khóa form kèm ghi chú (không POST 405).
+	// Bản tĩnh không có REST: không in URL endpoint (tránh lỗi 404 trên console), không nạp lookup.js; form demo của
+	// bản tĩnh kiểm mã + email rồi báo bản xem không có dữ liệu đặt chỗ (includes/static-demo.php), không gửi request.
 	$static = mxt_is_static_export();
 	if ( $static ) {
-		$html .= mxt_form_static_note();
-		$html .= '<form class="mxt-panel mxt-lookup-form" method="post" action="' . esc_url( get_permalink() ) . '" novalidate><fieldset disabled class="mxt-fieldset">';
+		mxt_static_demo_mark( 'lookup' );
+		$html .= '<form class="mxt-panel mxt-lookup-form" method="post" action="' . esc_url( get_permalink() ) . '" novalidate><fieldset class="mxt-fieldset">';
 	} else {
 		$html .= '<form class="mxt-panel mxt-lookup-form" method="post" action="' . esc_url( get_permalink() ) . '" novalidate data-mxt-lookup data-endpoint="' . esc_url( rest_url( 'mxt/v1/lookup' ) ) . '" data-token-url="' . esc_url( mxt_form_token_url( 'lookup' ) ) . '" data-nonce="' . esc_attr( wp_create_nonce( 'wp_rest' ) ) . '"><fieldset class="mxt-fieldset">';
 	}

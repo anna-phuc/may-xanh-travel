@@ -8,16 +8,22 @@
  * Token thời gian (QC-LK-005): HTML chỉ in ô `mxt_tt` RỖNG (trang có thể nằm trong cache của WP Super Cache, giá trị in
  * sẵn sẽ bị "đóng băng"). assets/js/form-stamp.js lấy token ký HMAC từ `GET /wp-json/mxt/v1/form-token` (không cache,
  * `Cache-Control: no-store`, `DONOTCACHEPAGE`) rồi điền vào. Server kiểm chữ ký, tuổi ≥ 3 s và ≤ 2 giờ.
- * Không có token (tắt JS): vẫn nhận nếu honeypot rỗng và chưa vượt rate limit, bản ghi gắn cờ `no_js`.
- * Bản tĩnh (`wpp_is_static_export()`): không in URL endpoint, form bị khóa kèm ghi chú "chỉ hoạt động ở bản đầy đủ".
+ * Token rỗng (tắt JS): vẫn nhận nếu honeypot rỗng, không có link nào và chưa vượt rate limit, bản ghi gắn cờ `no_js`.
+ * Thiếu hẳn ô token, token giả, gửi < 3 s, honeypot, link/ký tự lạ → chặn im lặng (trả như gửi thành công), chỉ ghi
+ * vào nhật ký chặn (includes/form-bot-guard.php, audit chống bot 2026-12-07).
+ * Bản tĩnh (`wpp_is_static_export()`): không in URL endpoint, không nạp form-stamp.js; form là form DEMO – kiểm dữ liệu
+ * và hiện thông báo thành công như bản thật nhưng không gửi, không lưu gì (includes/static-demo.php).
  *
  * @package Mxt_Booking
  */
 
 defined( 'ABSPATH' ) || exit;
 
-/** Số lần gửi tối đa (kể cả lần lỗi đã qua nonce/honeypot/bẫy thời gian) mỗi form, mỗi IP băm, trong MXT_RATE_WINDOW. */
+/** Số lượt gửi được NHẬN tối đa mỗi form, mỗi IP băm, trong MXT_RATE_WINDOW. */
 const MXT_FORM_MAX_SUBMITS = 5;
+
+/** Số lượt lỗi nhập liệu tối đa mỗi form, mỗi IP băm, trong MXT_RATE_WINDOW (BOT-06: cao hơn để không khóa người gõ sai). */
+const MXT_FORM_MAX_FAILS = 20;
 
 /** Form công khai có token thời gian. */
 const MXT_PUBLIC_FORMS = array( 'contact', 'newsletter' );
@@ -42,15 +48,6 @@ function mxt_form_token_url( $form ) {
 		return '';
 	}
 	return add_query_arg( 'form', rawurlencode( $form ), rest_url( 'mxt/v1/form-token' ) );
-}
-
-/**
- * Ghi chú hiển thị trên bản tĩnh thay cho việc gửi form.
- *
- * @return string HTML.
- */
-function mxt_form_static_note() {
-	return '<p class="mxt-alert mxt-alert-info mxt-static-note" role="note">' . mxt_icon( 'info' ) . '<span>' . esc_html__( 'Bản xem tĩnh: form này chỉ hoạt động ở bản WordPress đầy đủ của Mây Xanh Travel (xem README và video demo).', 'mxt' ) . '</span></p>';
 }
 
 /**
@@ -82,6 +79,9 @@ function mxt_form_hidden_fields( $form ) {
 	// Cố ý để trống: form-stamp.js điền token lấy từ endpoint không cache (QC-LK-005).
 	$html .= '<input type="hidden" name="mxt_tt" value="" data-mxt-tt>';
 	$html .= '<div class="mxt-hp" aria-hidden="true"><label for="mxt-' . esc_attr( $form ) . '-website">' . esc_html__( 'Để trống ô này', 'mxt' ) . '</label><input type="text" id="mxt-' . esc_attr( $form ) . '-website" name="mxt_website" value="" tabindex="-1" autocomplete="off"></div>';
+	if ( mxt_is_static_export() ) {
+		mxt_static_demo_mark( $form ); // Template form demo in ở footer (includes/static-demo.php).
+	}
 	return $html;
 }
 
@@ -160,54 +160,85 @@ function mxt_form_redirect( $form, $status, array $extra = array() ) {
 }
 
 /**
- * Kiểm bảo vệ chung theo thứ tự nonce → honeypot → token thời gian. Không ghi gì (RV-202).
- * Thất bại thì chuyển hướng và dừng; qua thì trả cờ `no_js` (không có token).
+ * Kiểm bảo vệ chung theo thứ tự nonce → honeypot → token thời gian. Không ghi gì ngoài nhật ký chặn (RV-202).
+ * Thất bại thì chuyển hướng và dừng; qua thì trả cờ `no_js` (token rỗng).
+ *
+ * - nonce sai/hết hạn, token quá 2 giờ → "phiên đã hết hạn" (người thật để tab mở lâu);
+ * - điền honeypot → chặn im lặng (như gửi thành công);
+ * - THIẾU HẲN ô `mxt_tt` (BOT-04) → chặn im lặng: form luôn in ô này (rỗng), trình duyệt tắt JS vẫn gửi nó (rỗng),
+ *   nên chỉ yêu cầu tự dựng mới thiếu;
+ * - token giả/sai định dạng → chặn im lặng;
+ * - gửi < 3 giây sau khi cấp token → chặn im lặng (BOT-05: không báo "gửi hơi nhanh", không lộ ngưỡng);
+ * - token RỖNG (tắt JS hoặc lấy token lỗi) → vẫn nhận như bản tham chiếu AKD, gắn cờ `no_js`; honeypot, kiểm nội dung
+ *   chặt hơn (không được có link nào) và rate limit vẫn áp dụng.
  *
  * @param string $form Tên form.
- * @return bool true nếu gửi không có token thời gian (JS tắt/bị chặn).
+ * @return bool true nếu gửi với token rỗng (JS tắt/bị chặn).
  */
 function mxt_form_guard( $form ) {
 	// phpcs:disable WordPress.Security.NonceVerification.Missing -- đây chính là bước kiểm nonce.
 	if ( ! wp_verify_nonce( mxt_input_string( $_POST, '_mxt_nonce', 64 ), 'mxt_form_' . $form ) ) {
+		mxt_form_log_block( $form, 'nonce' );
 		mxt_form_redirect( $form, 'expired' );
 	}
 	// Honeypot: bot điền ô ẩn (mảng cũng coi là bot) → giả vờ thành công, không ghi gì.
 	if ( isset( $_POST['mxt_website'] ) && ( ! is_string( $_POST['mxt_website'] ) || '' !== trim( wp_unslash( $_POST['mxt_website'] ) ) ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- chỉ kiểm rỗng.
-		mxt_form_redirect( $form, 'sent' );
+		mxt_form_block( $form, 'honeypot' );
 	}
-	if ( ! isset( $_POST['mxt_tt'] ) || '' === $_POST['mxt_tt'] ) {
-		return true;
+	if ( ! isset( $_POST['mxt_tt'] ) ) {
+		mxt_form_block( $form, 'stamp-missing' );
 	}
 	if ( ! is_string( $_POST['mxt_tt'] ) ) {
-		mxt_form_redirect( $form, 'sent' );
+		mxt_form_block( $form, 'stamp' );
+	}
+	if ( '' === $_POST['mxt_tt'] ) {
+		return true;
 	}
 	$check = mxt_time_token_check( $form, mxt_input_string( $_POST, 'mxt_tt', 40 ) );
 	// phpcs:enable
+	if ( 'expired' === $check ) {
+		mxt_form_log_block( $form, 'expired' );
+		mxt_form_redirect( $form, 'expired' );
+	}
 	if ( 'fast' === $check ) {
-		mxt_form_redirect( $form, 'fast' );
+		mxt_form_block( $form, 'too-fast' );
 	}
 	if ( '' !== $check ) {
-		mxt_form_redirect( $form, 'expired' );
+		mxt_form_block( $form, 'stamp' );
 	}
 	return false;
 }
 
 /**
- * Rate limit: chặn khi đã đủ số lần trong cửa sổ, ngược lại đếm lần này (gọi SAU mxt_form_guard()).
- * Kiểm TRƯỚC mọi nhánh "đã có/trùng" để không dò được dữ liệu.
+ * Rate limit (BOT-06): hai bộ đếm riêng theo IP băm, mỗi form, cửa sổ MXT_RATE_WINDOW.
+ * - lượt gửi được nhận (tạo bản ghi, hoặc email bản tin đã có): tối đa MXT_FORM_MAX_SUBMITS – đếm bằng
+ *   mxt_form_rate_count_sent() SAU khi nhận;
+ * - lượt lỗi nhập liệu: tối đa MXT_FORM_MAX_FAILS (cao hơn, để người thật gõ sai vài lần không bị khóa 10 phút) –
+ *   đếm trong mxt_form_fail(); vẫn chặn được bot thử dồn dập và giới hạn số giá trị tạm phải lưu.
+ * Gọi SAU mxt_form_guard(), TRƯỚC validate và mọi nhánh "đã có/trùng" để không dò được dữ liệu.
  *
  * @param string $form Tên form.
  * @return void
  */
 function mxt_form_rate_gate( $form ) {
-	if ( mxt_rate_count( 'form_' . $form ) >= MXT_FORM_MAX_SUBMITS ) {
+	if ( mxt_rate_count( 'form_' . $form ) >= MXT_FORM_MAX_SUBMITS || mxt_rate_count( 'form_' . $form . '_fail' ) >= MXT_FORM_MAX_FAILS ) {
+		mxt_form_log_block( $form, 'rate' );
 		mxt_form_redirect( $form, 'rate' );
 	}
+}
+
+/**
+ * Đếm một lượt gửi được nhận vào rate limit (xem mxt_form_rate_gate()).
+ *
+ * @param string $form Tên form.
+ * @return void
+ */
+function mxt_form_rate_count_sent( $form ) {
 	mxt_rate_hit( 'form_' . $form );
 }
 
 /**
- * Lỗi validate: lưu tạm giá trị + lỗi (≤ 8 KB, 10 phút, đọc một lần) rồi chuyển hướng.
+ * Lỗi validate: đếm vào bộ đếm lỗi, lưu tạm giá trị + lỗi (≤ 8 KB, 10 phút, đọc một lần) rồi chuyển hướng.
  *
  * @param string $form   Tên form.
  * @param array  $values Giá trị đã cắt theo maxlength.
@@ -215,6 +246,7 @@ function mxt_form_rate_gate( $form ) {
  * @return void
  */
 function mxt_form_fail( $form, array $values, array $errors ) {
+	mxt_rate_hit( 'form_' . $form . '_fail' );
 	$token = mxt_flash_store(
 		$form,
 		array(
@@ -275,7 +307,6 @@ function mxt_form_messages( $form ) {
 	$common = array(
 		'error'   => array( 'err', __( 'Vui lòng kiểm tra lại các ô được đánh dấu bên dưới.', 'mxt' ) ),
 		'expired' => array( 'err', __( 'Phiên làm việc đã hết hạn. Vui lòng tải lại trang rồi gửi lại.', 'mxt' ) ),
-		'fast'    => array( 'warn', __( 'Bạn gửi hơi nhanh. Vui lòng đợi vài giây rồi bấm gửi lại.', 'mxt' ) ),
 		'rate'    => array( 'err', __( 'Bạn đã gửi quá nhiều lần. Vui lòng thử lại sau 10 phút.', 'mxt' ) ),
 	);
 	if ( 'newsletter' === $form ) {

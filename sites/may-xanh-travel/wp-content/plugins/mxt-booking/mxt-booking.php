@@ -46,6 +46,7 @@ require_once MXT_BOOKING_DIR . 'includes/rest.php';
 // Giao diện luồng đặt vé (T09–T11): bảo mật form dùng chung, tiện ích UI, form tìm chuyến, trang kết quả,
 // form hành khách + dịch vụ tạo đặt chỗ.
 require_once MXT_BOOKING_DIR . 'includes/form-security.php';
+require_once MXT_BOOKING_DIR . 'includes/form-bot-guard.php'; // Chống bot + nhật ký chặn (audit 2026-12-07).
 require_once MXT_BOOKING_DIR . 'includes/ui.php';
 require_once MXT_BOOKING_DIR . 'includes/shortcodes.php';
 require_once MXT_BOOKING_DIR . 'includes/results-page.php';
@@ -72,6 +73,7 @@ require_once MXT_BOOKING_DIR . 'includes/popular-routes.php';
 require_once MXT_BOOKING_DIR . 'includes/forms.php';
 require_once MXT_BOOKING_DIR . 'includes/form-contact.php';
 require_once MXT_BOOKING_DIR . 'includes/form-newsletter.php';
+require_once MXT_BOOKING_DIR . 'includes/static-demo.php';
 require_once MXT_BOOKING_DIR . 'includes/seo.php';
 require_once MXT_BOOKING_DIR . 'includes/seo-fields.php';
 require_once MXT_BOOKING_DIR . 'includes/assets.php';

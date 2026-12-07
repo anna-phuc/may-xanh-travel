@@ -3,8 +3,11 @@
 # Dùng (từ gốc dự án): bash scripts/static-export.sh <slug>   (site phải đang Start trong LocalWP)
 # Tùy chọn: STATIC_BASE_URL=https://<project>.vercel.app  → link tuyệt đối (canonical, sitemap, og:url) trỏ về domain Vercel.
 #           Không đặt → thay bằng đường dẫn tương đối "/".
-# Bản tĩnh KHÔNG có: giỏ hàng, checkout, form, bình luận, tìm kiếm, lọc AJAX, REST API, đăng nhập.
-# Các tính năng đó chỉ chạy ở bản WordPress đầy đủ (local) – xem README của site.
+#           STATIC_OUT=<thư mục>/static/<slug>  → xuất vào thư mục khác (vd thư mục tạm để kiểm), mặc định static/<slug>.
+#           Thư mục phải kết thúc bằng static/<slug> (trình mirror Node chỉ ghi vào thư mục có dạng đó).
+# Bản tĩnh KHÔNG có: giỏ hàng, checkout, bình luận, tìm kiếm, lọc AJAX, REST API, đăng nhập.
+# Form liên hệ/bản tin/báo giá… là form DEMO: kiểm dữ liệu và hiện thông báo thành công như bản thật nhưng không gửi,
+# không lưu gì (shared/static-demo/, docs/static-demo-forms.md). Tính năng động chỉ chạy ở bản WordPress đầy đủ (local).
 # Có wget thì dùng wget; không có thì dùng trình mirror Node 22 (scripts/lib/static-mirror.mjs, không cần cài gì).
 # Chạy được từ bất kỳ thư mục nào (đường dẫn tính theo vị trí script).
 # Script chỉ tạo/ghi đè file trong static/<slug>/, không xóa file nào.
@@ -14,7 +17,12 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SITE_DIR="$ROOT/sites/$SLUG"
 ORIGIN=$(node -e "console.log(require('$ROOT/qa/sites.json')['$SLUG'].url.replace(/\/$/, ''))")   # ví dụ http://xe-dich-journal.local
 HOSTNAME_LOCAL="${ORIGIN#http://}"
-OUT="$ROOT/static/$SLUG"
+OUT="${STATIC_OUT:-$ROOT/static/$SLUG}"
+OUT="${OUT%/}"
+case "$OUT" in
+  */static/"$SLUG") ;;
+  *) echo "STATIC_OUT phải kết thúc bằng /static/$SLUG (nhận: $OUT)"; exit 1 ;;
+esac
 BASE="${STATIC_BASE_URL:-}"
 BASE="${BASE%/}"
 HDR="X-Static-Export: 1"   # mu-plugin static-export-helper.php bỏ ?ver= khỏi CSS/JS khi thấy header này
@@ -57,16 +65,32 @@ HOST_ENC=$(node -e "console.log(encodeURIComponent(process.argv[1]||''))" "$REPL
 find "$OUT" -type f \( -name '*.html' -o -name '*.xml' -o -name '*.txt' -o -name '*.css' -o -name '*.js' -o -name '*.json' \) -print0 |
   xargs -0 perl -pi -e "s#\Q$ORIGIN\E/#${REPL}/#g; s#\Q$ORIGIN\E#${REPL:-/}#g; s#http%3A%2F%2F\Q$HOSTNAME_LOCAL\E#${HOST_ENC}#g"
 
-# 4) Dải thông báo trên mọi trang: bản tĩnh, tính năng động chỉ có ở bản đầy đủ.
+# 4) Dải thông báo trên mọi trang: form ở bản xem là demo (không gửi/lưu), tính năng động chỉ có ở bản đầy đủ.
 LANG_CODE=$(node -e "try{console.log(require('$ROOT/qa/sites.json')['$SLUG'].lang)}catch{console.log('en')}")
 if [ "$LANG_CODE" = "vi" ]; then
-  NOTE="Bản xem tĩnh – tìm chuyến, đặt vé và thanh toán chỉ chạy ở bản WordPress đầy đủ. <a href=\"https://github.com/anna-phuc/$SLUG\" style=\"color:#fff;text-decoration:underline\">Mã nguồn và cách chạy trên GitHub</a>"
+  NOTE='Bản xem tĩnh – form ở đây chỉ là demo, không gửi và không lưu dữ liệu. Tìm chuyến, đặt vé và thanh toán chỉ chạy ở bản WordPress đầy đủ (xem video demo trong README).'
+  NOTE_LABEL='Thông báo bản xem tĩnh'
+elif [ -d "$OUT/wp-content/plugins/woocommerce" ]; then
+  NOTE='Static preview – forms here are a demo: nothing is sent or stored. Cart, checkout and search run only in the full WordPress build (see the demo video in the README).'
+  NOTE_LABEL='Static preview notice'
 else
-  NOTE="Static preview – cart, checkout, forms, comments and search run only in the full WordPress build. <a href=\"https://github.com/anna-phuc/$SLUG\" style=\"color:#fff;text-decoration:underline\">Source code and setup on GitHub</a>"
+  NOTE='Static preview – forms here are a demo: nothing is sent or stored. Search runs only in the full WordPress build (see the demo video in the README).'
+  NOTE_LABEL='Static preview notice'
 fi
-BANNER="<div role=\"note\" style=\"background:#111;color:#fff;font:14px/1.5 system-ui,sans-serif;padding:8px 16px;text-align:center\">$NOTE</div>"
-# Dấu phân cách {} (không dùng #): BANNER chứa mã màu #111/#fff.
-find "$OUT" -type f -name '*.html' -print0 | xargs -0 perl -0pi -e "s{(<body[^>]*>)(?!<div role=\"note\")}{\$1$BANNER}"
+# Landmark "region" có tên bọc dải note → nội dung nằm trong landmark (axe best-practice `region`).
+BANNER="<div role=\"region\" aria-label=\"$NOTE_LABEL\" data-wpp-static-note><div role=\"note\" style=\"background:#111;color:#fff;font:14px/1.5 system-ui,sans-serif;padding:8px 16px;text-align:center\">$NOTE</div></div>"
+# Dấu phân cách {} (không dùng #): BANNER chứa mã màu #111/#fff. Không chèn lần hai (bản cũ chỉ có div role="note").
+find "$OUT" -type f -name '*.html' -print0 | xargs -0 perl -0pi -e "s{(<body[^>]*>)(?!<div (?:role=\"note\"|role=\"region\" aria-label=\"[^\"]*\" data-wpp-static-note))}{\$1$BANNER}"
+
+# 4b) Form demo (chỉ bản tĩnh): chép JS/CSS dùng chung và gắn script vào mọi trang. Form liên hệ/bản tin… kiểm dữ liệu
+#     và hiện thông báo thành công của site mà không gửi request nào; tìm kiếm, giỏ hàng, lọc AJAX… hiện thông báo
+#     "chỉ có ở bản đầy đủ" thay vì lỗi 403/405 của Vercel. Template/chuỗi do site in khi xuất (wpp_is_static_export()).
+DEMO_SRC="$ROOT/shared/static-demo"
+DEMO_DST="$OUT/wpp-static-demo"
+mkdir -p "$DEMO_DST"
+cp "$DEMO_SRC/static-demo-forms.js" "$DEMO_SRC/static-demo-forms.css" "$DEMO_DST/"
+DEMO_TAG='<script src="/wpp-static-demo/static-demo-forms.js" defer></script>'
+find "$OUT" -type f -name '*.html' -print0 | xargs -0 perl -0pi -e "s{</head>}{$DEMO_TAG</head>} unless m{wpp-static-demo/static-demo-forms\.js}"
 
 # 5) Kiểm nhanh.
 LEFT=$(grep -rIl -e "$HOSTNAME_LOCAL" -e "localhost:" "$OUT" || true)
@@ -77,4 +101,4 @@ Bản tĩnh để xem giao diện/nội dung. Tính năng động chỉ chạy �
 Deploy: Vercel → New Project → chọn repo → Root Directory = static/$SLUG → Framework Preset = Other → Deploy.
 INFO
 if [ -n "$LEFT" ]; then echo "✗ Còn link $HOSTNAME_LOCAL/localhost trong:"; echo "$LEFT" | head -20; exit 1; fi
-echo "✓ Đã xuất $PAGES trang vào static/$SLUG (base: ${BASE:-tương đối})"
+echo "✓ Đã xuất $PAGES trang vào ${OUT#"$ROOT"/} (base: ${BASE:-tương đối})"

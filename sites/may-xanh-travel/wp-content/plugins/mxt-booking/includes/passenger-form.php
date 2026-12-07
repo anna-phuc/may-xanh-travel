@@ -14,8 +14,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** Số lần gửi lỗi tối đa / 10 phút / IP. */
+/** Số lần lỗi KHÔNG phải nhập liệu (chuyến hết chỗ/không hợp lệ, đang có đặt chỗ chưa thanh toán) tối đa / 10 phút / IP. */
 const MXT_PAX_MAX_FAILS = 5;
+
+/** Số lần lỗi nhập liệu (họ tên, ngày sinh…) tối đa / 10 phút / IP – cao hơn để người gõ sai vài lần không bị khóa (BOT-06). */
+const MXT_PAX_MAX_INVALID = 20;
 
 /** Cửa sổ đếm lượt giữ chỗ thành công (giây) – tối đa mxt_hold_limit( 'holds_hour' ) lượt / giờ / IP (SEC-MXT-02). */
 const MXT_PAX_HOLD_WINDOW = HOUR_IN_SECONDS;
@@ -202,9 +205,19 @@ function mxt_pax_validate( array $src, array $resolved ) {
 		);
 	};
 
+	// Ký tự xuống dòng (thật hoặc %0D/%0A) trong ô một dòng → lỗi cạnh trường, không làm sạch rồi nhận (BOT-03).
+	$header_fields = array( 'contact_name', 'contact_email' );
+	foreach ( array_keys( mxt_pax_types( $resolved['pax'] ) ) as $i ) {
+		$header_fields[] = 'name_' . $i;
+	}
+	$line_breaks = mxt_form_header_fields( 'pax', $src, $header_fields );
+	$one_line    = __( 'Họ và tên cần nằm trên một dòng.', 'mxt' );
+
 	$name = trim( (string) preg_replace( '/\s+/u', ' ', $values['contact_name'] ) );
 	if ( '' === $name ) {
 		$err( 'contact_name', __( 'Vui lòng nhập họ và tên', 'mxt' ) );
+	} elseif ( in_array( 'contact_name', $line_breaks, true ) ) {
+		$err( 'contact_name', $one_line );
 	} elseif ( mb_strlen( $name ) < 2 || 1 !== preg_match( "/^\\p{L}[\\p{L}\\s'.-]*$/u", $name ) ) {
 		$err( 'contact_name', __( 'Họ và tên chỉ gồm chữ cái và khoảng trắng (2–80 ký tự).', 'mxt' ) );
 	}
@@ -216,7 +229,7 @@ function mxt_pax_validate( array $src, array $resolved ) {
 		$err( 'contact_phone', __( 'Số điện thoại cần 10 số, bắt đầu bằng 0', 'mxt' ) );
 	}
 	$email = sanitize_email( $values['contact_email'] );
-	if ( '' === $email || ! is_email( $email ) || $email !== $values['contact_email'] ) {
+	if ( '' === $email || ! is_email( $email ) || $email !== $values['contact_email'] || ! mxt_form_email_ok( mxt_input_raw( $src, 'contact_email' ) ) ) {
 		$err( 'contact_email', __( 'Email chưa đúng, ví dụ ten@example.com', 'mxt' ) );
 	}
 
@@ -237,6 +250,8 @@ function mxt_pax_validate( array $src, array $resolved ) {
 		$upper = mb_strtoupper( trim( (string) preg_replace( '/\s+/u', ' ', $pname ) ) );
 		if ( '' === $upper ) {
 			$err( 'name_' . $i, __( 'Vui lòng nhập họ và tên', 'mxt' ) );
+		} elseif ( in_array( 'name_' . $i, $line_breaks, true ) ) {
+			$err( 'name_' . $i, $one_line );
 		} elseif ( 1 !== preg_match( '/^\p{L}+( \p{L}+)+$/u', $upper ) ) {
 			$err( 'name_' . $i, __( 'Nhập đủ họ và tên (ít nhất 2 từ), chỉ gồm chữ cái.', 'mxt' ) );
 		}
@@ -288,8 +303,6 @@ function mxt_pax_validate( array $src, array $resolved ) {
 function mxt_pax_notice( $code ) {
 	$map = array(
 		'nonce'         => __( 'Phiên làm việc đã hết hạn. Vui lòng kiểm tra lại thông tin và gửi lại.', 'mxt' ),
-		'spam'          => __( 'Không gửi được biểu mẫu. Vui lòng thử lại.', 'mxt' ),
-		'fast'          => __( 'Bạn gửi hơi nhanh. Vui lòng kiểm tra lại thông tin rồi bấm gửi lần nữa.', 'mxt' ),
 		'rate'          => __( 'Bạn đã gửi quá nhiều lần. Vui lòng thử lại sau ít phút.', 'mxt' ),
 		'pending_ip'    => __( 'Bạn đang có đặt chỗ chưa thanh toán. Hãy hoàn tất thanh toán hoặc chờ hết thời gian giữ chỗ rồi đặt tiếp.', 'mxt' ),
 		'pending_email' => __( 'Email này đang có đặt chỗ chưa thanh toán. Hãy hoàn tất thanh toán hoặc chờ hết thời gian giữ chỗ rồi đặt tiếp.', 'mxt' ),
@@ -669,21 +682,48 @@ function mxt_core_handle_passengers() {
 		exit;
 	};
 
+	// Chặn bot (BOT-05): không thể giả "đã giữ chỗ" vì bước thanh toán cần một đặt chỗ thật, nên bot nhận đúng câu
+	// "phiên làm việc đã hết hạn" mà người thật cũng gặp khi nonce hết hạn – không lộ là đã bị phát hiện, không tạo
+	// đặt chỗ, không giữ ghế, không ghi transient; chỉ ghi nhật ký chặn (includes/form-bot-guard.php).
+	$block = static function ( $reason ) use ( $back ) {
+		mxt_form_log_block( 'pax', $reason );
+		$back( array( 'mxt_err' => 'nonce' ) );
+	};
+
 	// 1) Nonce.
 	if ( ! wp_verify_nonce( mxt_input_string( $src, 'mxt_pax_nonce', 64 ), 'mxt_passengers' ) ) {
-		$back( array( 'mxt_err' => 'nonce' ) );
+		$block( 'nonce' );
 	}
 	// 2) Honeypot (bot điền ô ẩn; giá trị mảng cũng coi là bot).
 	if ( isset( $src['mxt_company'] ) && ( ! is_string( $src['mxt_company'] ) || '' !== trim( $src['mxt_company'] ) ) ) {
-		$back( array( 'mxt_err' => 'spam' ) );
+		$block( 'honeypot' );
 	}
-	// 3) Bẫy thời gian.
-	$tt = mxt_time_token_check( 'pax', isset( $src['mxt_ts'] ) ? $src['mxt_ts'] : null );
+	// 3) Bẫy thời gian: token bắt buộc (in sẵn trong HTML trang không cache + form-stamp.js làm mới), thiếu/giả/quá nhanh = bot.
+	if ( ! isset( $src['mxt_ts'] ) ) {
+		$block( 'stamp-missing' );
+	}
+	$tt = mxt_time_token_check( 'pax', $src['mxt_ts'] );
 	if ( '' !== $tt ) {
-		$back( array( 'mxt_err' => 'fast' === $tt ? 'fast' : 'nonce' ) );
+		$reasons = array(
+			'fast'    => 'too-fast',
+			'expired' => 'expired',
+		);
+		$block( isset( $reasons[ $tt ] ) ? $reasons[ $tt ] : 'stamp' );
 	}
-	// 4) Rate limit theo IP băm (trước mọi nhánh khác).
-	if ( mxt_rate_count( 'pax_fail' ) >= MXT_PAX_MAX_FAILS || mxt_rate_count( 'pax_ok' ) >= (int) mxt_hold_limit( 'holds_hour' ) ) {
+	// 3b) Nội dung (BOT-01): link hoặc ký tự lạ trong họ tên người liên hệ / hành khách.
+	$name_fields = array( 'contact_name' );
+	foreach ( array_keys( $src ) as $key ) {
+		if ( is_string( $key ) && 1 === preg_match( '/^name_\d{1,2}$/', $key ) ) {
+			$name_fields[] = $key;
+		}
+	}
+	$issue = mxt_form_content_issue( $src, $name_fields );
+	if ( '' !== $issue ) {
+		$block( $issue );
+	}
+	// 4) Rate limit theo IP băm (trước mọi nhánh khác). Lỗi nhập liệu đếm riêng ở ngưỡng cao hơn (BOT-06).
+	if ( mxt_rate_count( 'pax_fail' ) >= MXT_PAX_MAX_FAILS || mxt_rate_count( 'pax_invalid' ) >= MXT_PAX_MAX_INVALID || mxt_rate_count( 'pax_ok' ) >= (int) mxt_hold_limit( 'holds_hour' ) ) {
+		mxt_form_log_block( 'pax', 'rate' );
 		$back( array( 'mxt_err' => 'rate' ) );
 	}
 	// 5) Lựa chọn chuyến + giá từ DB.
@@ -696,7 +736,7 @@ function mxt_core_handle_passengers() {
 	// 6) Dữ liệu hành khách.
 	$checked = mxt_pax_validate( $src, $resolved );
 	if ( $checked['errors'] ) {
-		mxt_rate_hit( 'pax_fail' );
+		mxt_rate_hit( 'pax_invalid' );
 		$token = mxt_flash_store(
 			'pax',
 			array(
@@ -719,6 +759,7 @@ function mxt_core_handle_passengers() {
 	}
 	mxt_rate_hit( 'pax_ok', MXT_PAX_HOLD_WINDOW );
 	delete_transient( mxt_rate_key( 'pax_fail' ) );
+	delete_transient( mxt_rate_key( 'pax_invalid' ) );
 	$url = add_query_arg(
 		array(
 			'mxt_b' => $created['booking_id'],

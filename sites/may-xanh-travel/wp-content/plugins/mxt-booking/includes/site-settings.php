@@ -646,7 +646,14 @@ function mxt_core_contact_info_shortcode() {
 		array( 'phone', __( 'Hotline', 'mxt' ), mxt_core_phone_shortcode( array() ) . '<br>' . esc_html( mxt_site_setting( 'hours' ) ) ),
 		array( 'mail', __( 'Email', 'mxt' ), mxt_core_email_shortcode( array() ) . '<br>' . esc_html( mxt_site_setting( 'response_time' ) ) ),
 		array( 'map-pin', __( 'Văn phòng (giả lập)', 'mxt' ), esc_html( mxt_site_setting( 'address' ) ) ),
-		array( 'info', __( 'Lưu ý', 'mxt' ), esc_html__( 'Bản demo: tin nhắn được lưu trong trang quản trị và chỉ báo về hộp thư quản trị của website, không gửi email tới người dùng.', 'mxt' ) ),
+		array(
+			'info',
+			__( 'Lưu ý', 'mxt' ),
+			// Bản tĩnh (Vercel): form chỉ là demo, không gửi và không lưu → câu khác.
+			mxt_is_static_export()
+				? esc_html__( 'Bản demo: trên bản xem này tin nhắn không được gửi hay lưu lại.', 'mxt' )
+				: esc_html__( 'Bản demo: tin nhắn được lưu trong trang quản trị và chỉ báo về hộp thư quản trị của website, không gửi email tới người dùng.', 'mxt' ),
+		),
 	);
 	$html  = '<aside class="mxt-panel mxt-contact-info" aria-label="' . esc_attr__( 'Thông tin liên hệ', 'mxt' ) . '">';
 	foreach ( $cards as $card ) {

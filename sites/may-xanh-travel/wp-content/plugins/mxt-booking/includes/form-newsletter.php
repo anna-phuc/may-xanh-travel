@@ -52,16 +52,26 @@ function mxt_core_handle_newsletter() {
 	// Rate limit TRƯỚC nhánh "đã có" → không dò được email nào đã đăng ký.
 	mxt_form_rate_gate( 'newsletter' );
 
-	$raw   = trim( mxt_input_string( $_POST, 'email', 120 ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce đã kiểm trong mxt_form_guard().
+	// phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce đã kiểm trong mxt_form_guard().
+	$raw     = trim( mxt_input_string( $_POST, 'email', 120 ) );
+	$as_sent = mxt_input_raw( $_POST, 'email' );
+	// phpcs:enable
 	$email = strtolower( sanitize_email( $raw ) );
 	if ( '' === $raw ) {
 		mxt_form_fail( 'newsletter', array( 'email' => '' ), array( 'email' => __( 'Vui lòng nhập email để nhận ưu đãi.', 'mxt' ) ) );
 	}
-	if ( mb_strlen( $raw ) > 100 || '' === $email || ! is_email( $email ) ) {
+	// BOT-03: email phải hợp lệ ĐÚNG như đã gõ – có xuống dòng (CR/LF, %0D%0A) hoặc bị sanitize_email() làm đổi thì báo
+	// lỗi như email sai, không làm sạch rồi nhận.
+	if ( mxt_has_line_break( $as_sent ) ) {
+		mxt_form_log_block( 'newsletter', 'header' );
+	}
+	if ( mb_strlen( $raw ) > 100 || '' === $email || ! is_email( $email ) || ! mxt_form_email_ok( $as_sent ) ) {
 		mxt_form_fail( 'newsletter', array( 'email' => mb_substr( $raw, 0, 100 ) ), array( 'email' => __( 'Email chưa đúng, ví dụ ten@example.com', 'mxt' ) ) );
 	}
-	// Email đã có: cùng thông điệp như email mới (không tạo bản ghi thứ hai, không gửi mail) – không dò được ai đã đăng ký (SEC-MXT-04).
+	// Email đã có: cùng thông điệp như email mới (không tạo bản ghi thứ hai, không gửi mail) – không dò được ai đã đăng ký
+	// (SEC-MXT-04). Vẫn đếm như một lượt được nhận để giới hạn việc dò.
 	if ( mxt_newsletter_find( $email ) ) {
+		mxt_form_rate_count_sent( 'newsletter' );
 		mxt_form_redirect( 'newsletter', 'sent' );
 	}
 	$source = wp_parse_url( mxt_form_return_url(), PHP_URL_PATH );
@@ -79,6 +89,7 @@ function mxt_core_handle_newsletter() {
 	if ( ! $id ) {
 		mxt_form_fail( 'newsletter', array( 'email' => $email ), array( 'email' => __( 'Không lưu được đăng ký, vui lòng thử lại.', 'mxt' ) ) );
 	}
+	mxt_form_rate_count_sent( 'newsletter' );
 	mxt_form_send_admin_mail(
 		'newsletter',
 		__( 'Đăng ký nhận tin mới', 'mxt' ),
@@ -100,22 +111,18 @@ add_action( 'admin_post_mxt_newsletter', 'mxt_core_handle_newsletter' );
  */
 function mxt_core_newsletter_shortcode() {
 	mxt_form_enqueue();
-	$form   = 'newsletter';
-	$state  = mxt_form_state( $form );
-	$static = mxt_is_static_export();
-	$value  = isset( $state['values']['email'] ) && is_string( $state['values']['email'] ) ? $state['values']['email'] : '';
-	$error  = isset( $state['errors']['email'] ) ? ' has-error' : '';
+	$form  = 'newsletter';
+	$state = mxt_form_state( $form );
+	$value = isset( $state['values']['email'] ) && is_string( $state['values']['email'] ) ? $state['values']['email'] : '';
+	$error = isset( $state['errors']['email'] ) ? ' has-error' : '';
 
 	$html = '<div class="mxt-ui mxt-nl-form">';
 	// Lỗi của ô email hiện ngay dưới hàng nhập; hộp trạng thái chỉ cho kết quả chung (cảm ơn, hết phiên, quá nhanh…).
 	if ( 'error' !== $state['status'] || ! $state['errors'] ) {
 		$html .= mxt_form_status_html( $form, $state );
 	}
-	if ( $static ) {
-		$html .= mxt_form_static_note();
-	}
 	$html .= mxt_form_open( $form, 'mxt-nl-f' );
-	$html .= $static ? '<fieldset disabled class="mxt-fieldset">' : '<fieldset class="mxt-fieldset">';
+	$html .= '<fieldset class="mxt-fieldset">';
 	$html .= '<legend class="mxt-sr-only">' . esc_html__( 'Đăng ký nhận ưu đãi qua email', 'mxt' ) . '</legend>';
 	$html .= mxt_form_hidden_fields( $form );
 	$html .= '<div class="mxt-row-form' . $error . '">';
@@ -124,7 +131,9 @@ function mxt_core_newsletter_shortcode() {
 	$html .= '<button class="mxt-btn mxt-btn-cta" type="submit">' . esc_html__( 'Đăng ký', 'mxt' ) . '</button>';
 	$html .= '</div>';
 	$html .= mxt_form_field_error( $form, 'email', $state );
-	$html .= '<p class="mxt-nl-note" id="mxt-newsletter-note">' . esc_html__( 'Bản demo: email chỉ được lưu trong trang quản trị, không có bản tin nào được gửi đi.', 'mxt' ) . '</p>';
+	$html .= '<p class="mxt-nl-note" id="mxt-newsletter-note">' . ( mxt_is_static_export()
+		? esc_html__( 'Bản demo: trên bản xem này email không được gửi hay lưu lại.', 'mxt' )
+		: esc_html__( 'Bản demo: email chỉ được lưu trong trang quản trị, không có bản tin nào được gửi đi.', 'mxt' ) ) . '</p>';
 	$html .= '</fieldset></form></div>';
 	return $html;
 }
