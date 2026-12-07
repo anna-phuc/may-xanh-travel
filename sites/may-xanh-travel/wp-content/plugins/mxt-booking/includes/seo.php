@@ -246,7 +246,8 @@ function mxt_seo_print_meta() {
 		$title = mxt_seo_custom_title();
 	}
 	$image = $post instanceof WP_Post ? mxt_seo_image( $post ) : array();
-	if ( ! $image && is_front_page() && defined( 'MXT_CHILD_URI' ) ) {
+	// Trang không có ảnh riêng (trang chủ, chuyên mục, thẻ, trang tĩnh) dùng ảnh hero của trang chủ khi chia sẻ.
+	if ( ! $image && defined( 'MXT_CHILD_URI' ) ) {
 		$image = array(
 			'url'    => MXT_CHILD_URI . '/assets/img/hero-1400.jpg',
 			'width'  => 1400,

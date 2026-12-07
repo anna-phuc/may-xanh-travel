@@ -60,7 +60,7 @@ function mxt_core_search_results_shortcode() {
 	<div class="mxt-ui mxt-results mxt-wrap" data-mxt-results<?php echo $valid ? ' data-query="' . esc_attr( wp_json_encode( mxt_results_query_json( $q ) ) ) . '"' : ''; ?><?php echo $out ? ' data-out="' . esc_attr( $out['id'] . '.' . $out['cabin'] ) . '"' : ''; ?>>
 		<?php echo mxt_render_steps( 1 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML dựng bằng esc_*. ?>
 		<?php if ( $static ) : ?>
-			<p class="mxt-alert mxt-alert-info mxt-static-note" role="note"><?php echo mxt_icon( 'info' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG tĩnh. ?><span><?php esc_html_e( 'Bản xem tĩnh: tìm chuyến, giữ chỗ và thanh toán chỉ hoạt động ở bản WordPress đầy đủ của Mây Xanh Travel (xem README và video demo).', 'mxt' ); ?></span></p>
+			<p class="mxt-alert mxt-alert-info mxt-static-note" role="note"><?php echo mxt_icon( 'info' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG tĩnh. ?><span><?php esc_html_e( 'Bản xem tĩnh: tìm chuyến, giữ chỗ và thanh toán chỉ hoạt động ở bản WordPress đầy đủ của Mây Xanh Travel.', 'mxt' ); ?></span></p>
 		<?php endif; ?>
 		<div class="mxt-trip-bar">
 			<div class="mxt-trip-bar-main">

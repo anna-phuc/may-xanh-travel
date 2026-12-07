@@ -145,7 +145,7 @@ function mxt_static_demo_print() {
 			);
 		} elseif ( 'lookup' === $form ) {
 			$selector               = 'form.mxt-lookup-form';
-			$parts['success']       = '<div class="mxt-alert mxt-alert-info" role="status" tabindex="-1">' . mxt_icon( 'info' ) . '<p>' . esc_html__( 'Bản xem tĩnh không có dữ liệu đặt chỗ nên không tra cứu được. Tra cứu đặt chỗ chạy ở bản WordPress đầy đủ của Mây Xanh Travel (xem video demo trong README).', 'mxt' ) . '</p></div>';
+			$parts['success']       = '<div class="mxt-alert mxt-alert-info" role="status" tabindex="-1">' . mxt_icon( 'info' ) . '<p>' . esc_html__( 'Bản xem tĩnh không có dữ liệu đặt chỗ nên không tra cứu được. Tra cứu đặt chỗ chạy ở bản WordPress đầy đủ của Mây Xanh Travel.', 'mxt' ) . '</p></div>';
 			$config['statusTarget'] = '[data-mxt-lookup-out]';
 			$config['note']         = false;
 			$config['reset']        = false;
@@ -164,20 +164,20 @@ function mxt_static_demo_print() {
  * @return array
  */
 function mxt_static_demo_site( $config ) {
-	$full = __( 'chỉ chạy ở bản WordPress đầy đủ của Mây Xanh Travel (xem video demo trong README).', 'mxt' );
+	$full = __( 'chỉ chạy ở bản WordPress đầy đủ của Mây Xanh Travel.', 'mxt' );
 
 	return array_merge(
 		(array) $config,
 		array(
 			'strings'   => array(
 				'note'    => __( '(Demo – bản xem này không gửi và không lưu dữ liệu.)', 'mxt' ),
-				/* translators: %s: "chỉ chạy ở bản WordPress đầy đủ của Mây Xanh Travel (xem video demo trong README)." */
+				/* translators: %s: "chỉ chạy ở bản WordPress đầy đủ của Mây Xanh Travel." */
 				'search'  => sprintf( __( 'Bản xem tĩnh chưa có kết quả tìm chuyến: tìm chuyến, giữ chỗ và thanh toán %s', 'mxt' ), $full ),
-				/* translators: %s: "chỉ chạy ở bản WordPress đầy đủ của Mây Xanh Travel (xem video demo trong README)." */
+				/* translators: %s: "chỉ chạy ở bản WordPress đầy đủ của Mây Xanh Travel." */
 				'booking' => sprintf( __( 'Đặt vé và thanh toán %s', 'mxt' ), $full ),
-				/* translators: %s: "chỉ chạy ở bản WordPress đầy đủ của Mây Xanh Travel (xem video demo trong README)." */
+				/* translators: %s: "chỉ chạy ở bản WordPress đầy đủ của Mây Xanh Travel." */
 				'account' => sprintf( __( 'Tài khoản khách hàng %s', 'mxt' ), $full ),
-				/* translators: %s: "chỉ chạy ở bản WordPress đầy đủ của Mây Xanh Travel (xem video demo trong README)." */
+				/* translators: %s: "chỉ chạy ở bản WordPress đầy đủ của Mây Xanh Travel." */
 				'generic' => sprintf( __( 'Tính năng này %s', 'mxt' ), $full ),
 				'close'   => __( 'Đóng thông báo', 'mxt' ),
 			),
