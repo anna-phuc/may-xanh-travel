@@ -4,7 +4,7 @@
 # Tùy chọn: STATIC_BASE_URL=https://<project>.vercel.app  → link tuyệt đối (canonical, sitemap, og:url) trỏ về domain Vercel.
 #           Không đặt → thay bằng đường dẫn tương đối "/".
 # Bản tĩnh KHÔNG có: giỏ hàng, checkout, form, bình luận, tìm kiếm, lọc AJAX, REST API, đăng nhập.
-# Các tính năng đó chỉ chạy ở bản WordPress đầy đủ (local) – xem README/video của site.
+# Các tính năng đó chỉ chạy ở bản WordPress đầy đủ (local) – xem README của site.
 # Có wget thì dùng wget; không có thì dùng trình mirror Node 22 (scripts/lib/static-mirror.mjs, không cần cài gì).
 # Chạy được từ bất kỳ thư mục nào (đường dẫn tính theo vị trí script).
 # Script chỉ tạo/ghi đè file trong static/<slug>/, không xóa file nào.
@@ -60,9 +60,9 @@ find "$OUT" -type f \( -name '*.html' -o -name '*.xml' -o -name '*.txt' -o -name
 # 4) Dải thông báo trên mọi trang: bản tĩnh, tính năng động chỉ có ở bản đầy đủ.
 LANG_CODE=$(node -e "try{console.log(require('$ROOT/qa/sites.json')['$SLUG'].lang)}catch{console.log('en')}")
 if [ "$LANG_CODE" = "vi" ]; then
-  NOTE='Bản xem tĩnh – tìm chuyến, đặt vé và thanh toán chỉ chạy ở bản WordPress đầy đủ (xem video demo trong README).'
+  NOTE="Bản xem tĩnh – tìm chuyến, đặt vé và thanh toán chỉ chạy ở bản WordPress đầy đủ. <a href=\"https://github.com/anna-phuc/$SLUG\" style=\"color:#fff;text-decoration:underline\">Mã nguồn và cách chạy trên GitHub</a>"
 else
-  NOTE='Static preview – cart, checkout, forms, comments and search run only in the full WordPress build (see the demo video in the README).'
+  NOTE="Static preview – cart, checkout, forms, comments and search run only in the full WordPress build. <a href=\"https://github.com/anna-phuc/$SLUG\" style=\"color:#fff;text-decoration:underline\">Source code and setup on GitHub</a>"
 fi
 BANNER="<div role=\"note\" style=\"background:#111;color:#fff;font:14px/1.5 system-ui,sans-serif;padding:8px 16px;text-align:center\">$NOTE</div>"
 # Dấu phân cách {} (không dùng #): BANNER chứa mã màu #111/#fff.
