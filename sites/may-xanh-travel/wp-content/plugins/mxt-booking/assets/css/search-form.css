@@ -119,32 +119,4 @@
 /* Dạng thu gọn trong trang kết quả ("Sửa tìm kiếm"). */
 .mxt-ui.mxt-sf--compact { box-shadow: none; border: 1px solid var(--mxt-border); }
 
-/* ---------- Lịch chọn ngày (datepicker.js, DR-03) ---------- */
-.mxt-dp { position: absolute; z-index: 1000; display: flex; gap: 28px; max-width: calc(100vw - 24px); padding: 16px 20px 20px; background: #fff; border: 1px solid var(--mxt-border); border-radius: var(--mxt-r-md); box-shadow: var(--mxt-sh-panel); color: var(--mxt-text); font-size: 16px; }
-.mxt-dp-m { width: 292px; }
-.mxt-dp-h { display: flex; align-items: center; justify-content: space-between; height: 44px; margin-bottom: 4px; }
-.mxt-dp-h strong { font-size: 17px; }
-.mxt-ui .mxt-dp-nav { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: none; color: var(--mxt-primary); font-size: 24px; line-height: 1; cursor: pointer; }
-.mxt-ui .mxt-dp-nav:hover { background: var(--mxt-sky-pale); color: var(--mxt-primary-dark); }
-.mxt-ui .mxt-dp-nav[disabled] { visibility: hidden; }
-.mxt-dp table { width: auto; margin: 0 auto; border: 0; border-collapse: collapse; table-layout: fixed; }
-.mxt-dp th, .mxt-dp td { width: 40px; height: 40px; padding: 1px 0; border: 0; background: none; text-align: center; vertical-align: middle; }
-.mxt-dp th { font-size: 16px; font-weight: 600; color: var(--mxt-muted); }
-.mxt-ui .mxt-dp-d { width: 40px; height: 40px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: none; color: var(--mxt-text); font: inherit; font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; }
-.mxt-ui .mxt-dp-d:hover { background: var(--mxt-sky-pale); color: var(--mxt-text); }
-.mxt-ui .mxt-dp-d[disabled] { background: none; color: #8a9bb0; cursor: not-allowed; }
-.mxt-ui .mxt-dp-d.is-today { box-shadow: inset 0 0 0 1px var(--mxt-primary); }
-.mxt-ui .mxt-dp-d.in-range { border-radius: 0; background: var(--mxt-sky-pale); }
-.mxt-ui .mxt-dp-d[aria-pressed="true"] { border-radius: 50%; background: var(--mxt-primary); color: #fff; font-weight: 700; }
-.mxt-ui .mxt-dp-d:focus-visible { outline: 3px solid var(--mxt-text); outline-offset: 1px; }
-dialog.mxt-dp-dlg { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: #fff; color: var(--mxt-text); }
-dialog.mxt-dp-dlg::backdrop { background: rgba(11, 37, 69, .5); }
-.mxt-dp-dlg .mxt-dp-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 20px; background: #fff; border-bottom: 1px solid var(--mxt-border); font-weight: 700; }
-.mxt-dp-dlg .mxt-dp-body { height: calc(100dvh - 61px); padding: 8px 16px 104px; overflow: auto; }
-.mxt-dp-dlg .mxt-dp-m { width: 100%; margin-bottom: 16px; }
-.mxt-dp-dlg table { width: 100%; }
-.mxt-dp-dlg th, .mxt-dp-dlg td { width: auto; height: 46px; }
-.mxt-ui.mxt-dp-dlg .mxt-dp-d { width: 100%; max-width: 52px; height: 44px; border-radius: 8px; }
-.mxt-ui.mxt-dp-dlg .mxt-dp-d[aria-pressed="true"] { border-radius: 8px; }
-.mxt-dp-dlg .mxt-dp-more { width: 100%; margin-bottom: 16px; }
-.mxt-dp-dlg .mxt-dp-foot { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--mxt-border); }
+/* Lịch chọn ngày (datepicker.js, DR-03): chuyển sang form-controls.css (dùng chung với lịch ngày sinh + dropdown). */

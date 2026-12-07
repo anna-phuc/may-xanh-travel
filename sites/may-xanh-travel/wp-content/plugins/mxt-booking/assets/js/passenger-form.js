@@ -248,6 +248,15 @@
 			}
 		} );
 
+		/* Chọn ngày sinh trên lịch (datepicker.js) = giá trị đầy đủ → kiểm tuổi/loại khách ngay. */
+		form.addEventListener( 'mxt-dp:pick', function ( e ) {
+			var key = keyOf( e.target );
+			if ( key ) {
+				touched[ key ] = true;
+				show( key, check( key ) );
+			}
+		} );
+
 		form.addEventListener( 'submit', function ( e ) {
 			if ( sending ) {
 				e.preventDefault();

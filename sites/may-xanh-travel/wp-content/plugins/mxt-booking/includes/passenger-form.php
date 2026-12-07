@@ -117,6 +117,42 @@ function mxt_pax_search_back_url( array $resolved ) {
 }
 
 /**
+ * Khoảng ngày sinh hợp lệ (Y-m-d) – dùng chung cho kiểm tra server (mxt_pax_validate()) và giới hạn của lịch
+ * ngày sinh (data-mxt-dob-min / -max trên ô, đọc bởi assets/js/datepicker.js).
+ *
+ * @return array{min: string, max: string}
+ */
+function mxt_pax_dob_bounds() {
+	return array(
+		'min' => '1900-01-01',
+		'max' => mxt_today(),
+	);
+}
+
+/**
+ * Tháng mở lịch ngày sinh gợi ý theo loại khách (chỉ để mở lịch gần năm sinh thường gặp, không phải giới hạn):
+ * người lớn ≈ 30 tuổi, trẻ em ≈ 6 tuổi, em bé ≈ 1 tuổi tính tới ngày tính tuổi; luôn nằm trong mxt_pax_dob_bounds().
+ *
+ * @param string $type adult|child|infant.
+ * @param string $ref  Ngày tính tuổi Y-m-d.
+ * @return string Y-m-d.
+ */
+function mxt_pax_dob_start( $type, $ref ) {
+	$years  = array(
+		'adult'  => 30,
+		'child'  => 6,
+		'infant' => 1,
+	);
+	$bounds = mxt_pax_dob_bounds();
+	$date   = DateTimeImmutable::createFromFormat( '!Y-m-d', (string) $ref, mxt_timezone() );
+	if ( false === $date ) {
+		return $bounds['max'];
+	}
+	$start = $date->modify( sprintf( '-%d years', isset( $years[ $type ] ) ? $years[ $type ] : 30 ) )->format( 'Y-m-d' );
+	return min( max( $start, $bounds['min'] ), $bounds['max'] );
+}
+
+/**
  * Câu lỗi tuổi không khớp loại khách.
  *
  * @param string $type  Loại khai báo.
@@ -210,8 +246,9 @@ function mxt_pax_validate( array $src, array $resolved ) {
 		} elseif ( 1 !== preg_match( '#^\d{2}/\d{2}/\d{4}$#', $dobraw ) || '' === mxt_parse_user_date( $dobraw ) ) {
 			$err( 'dob_' . $i, __( 'Ngày sinh theo dạng dd/mm/yyyy', 'mxt' ) );
 		} else {
-			$dob = mxt_parse_user_date( $dobraw );
-			if ( $dob > mxt_today() || $dob < '1900-01-01' ) {
+			$dob    = mxt_parse_user_date( $dobraw );
+			$limits = mxt_pax_dob_bounds();
+			if ( $dob > $limits['max'] || $dob < $limits['min'] ) {
 				$err( 'dob_' . $i, __( 'Ngày sinh không hợp lệ.', 'mxt' ) );
 			} elseif ( ! Mxt_Pricing::age_matches( $type, $dob, $resolved['ref_date'] ) ) {
 				$err( 'dob_' . $i, mxt_pax_age_message( $type, $dob, $resolved['ref_date'], $round ), true );
@@ -482,6 +519,7 @@ function mxt_core_passenger_form_shortcode() {
 			</div>
 		</fieldset>
 
+		<?php $dob_bounds = mxt_pax_dob_bounds(); ?>
 		<?php foreach ( $types as $i => $type ) : ?>
 			<?php
 			$pv = isset( $vals['pax'][ $i ] ) ? $vals['pax'][ $i ] : array(
@@ -505,7 +543,7 @@ function mxt_core_passenger_form_shortcode() {
 					<?php $f = $field( 'dob_' . $i ); ?>
 					<div class="mxt-field<?php echo esc_attr( $f['cls'] ); ?>">
 						<label for="mxt-dob_<?php echo esc_attr( (string) $i ); ?>"><?php esc_html_e( 'Ngày sinh', 'mxt' ); ?> <span class="mxt-req" aria-hidden="true">*</span></label>
-						<input class="mxt-input" id="mxt-dob_<?php echo esc_attr( (string) $i ); ?>" name="dob_<?php echo esc_attr( (string) $i ); ?>" inputmode="numeric" autocomplete="off" maxlength="10" pattern="\d{2}/\d{2}/\d{4}" placeholder="dd/mm/yyyy" required value="<?php echo esc_attr( $pv['dob'] ); ?>" data-mxt-dob aria-describedby="mxt-dob_<?php echo esc_attr( (string) $i ); ?>-hint<?php echo isset( $errs[ 'dob_' . $i ] ) ? ' mxt-dob_' . esc_attr( (string) $i ) . '-err' : ''; ?>"<?php echo isset( $errs[ 'dob_' . $i ] ) ? ' aria-invalid="true"' : ''; ?>>
+						<input class="mxt-input" id="mxt-dob_<?php echo esc_attr( (string) $i ); ?>" name="dob_<?php echo esc_attr( (string) $i ); ?>" inputmode="numeric" autocomplete="off" maxlength="10" pattern="\d{2}/\d{2}/\d{4}" placeholder="dd/mm/yyyy" required value="<?php echo esc_attr( $pv['dob'] ); ?>" data-mxt-dob data-mxt-dob-min="<?php echo esc_attr( $dob_bounds['min'] ); ?>" data-mxt-dob-max="<?php echo esc_attr( $dob_bounds['max'] ); ?>" data-mxt-dob-start="<?php echo esc_attr( mxt_pax_dob_start( $type, $resolved['ref_date'] ) ); ?>" aria-describedby="mxt-dob_<?php echo esc_attr( (string) $i ); ?>-hint<?php echo isset( $errs[ 'dob_' . $i ] ) ? ' mxt-dob_' . esc_attr( (string) $i ) . '-err' : ''; ?>"<?php echo isset( $errs[ 'dob_' . $i ] ) ? ' aria-invalid="true"' : ''; ?>>
 						<p class="mxt-hint" id="mxt-dob_<?php echo esc_attr( (string) $i ); ?>-hint"><?php esc_html_e( 'Ví dụ: 05/09/2015', 'mxt' ); ?></p>
 						<?php echo $msg( 'dob_' . $i ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- đã escape. ?>
 					</div>

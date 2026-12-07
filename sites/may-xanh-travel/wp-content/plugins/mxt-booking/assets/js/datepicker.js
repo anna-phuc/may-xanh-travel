@@ -1,8 +1,17 @@
 /**
- * Mây Xanh – lịch chọn ngày (DR-03). Vanilla, không thư viện, nạp defer chỉ ở trang có form tìm chuyến.
- * Gắn cho mọi ô [data-mxt-date="dep|ret"] trong cùng một form. Ô hiển thị dd/mm/yyyy, vẫn gõ tay được (tự chèn "/").
- * ≥ 768 px: popover 2 tháng; < 768 px: <dialog> toàn màn hình, các tháng cuộn dọc.
- * Bàn phím (mẫu ARIA date picker grid): mũi tên, PageUp/PageDown (Shift = năm), Home/End, Enter/Space chọn, Esc đóng.
+ * Mây Xanh – lịch chọn ngày (DR-03), date picker DUY NHẤT của site. Vanilla, không thư viện, nạp defer chỉ ở trang cần.
+ *
+ * 1. Form tìm chuyến – ô [data-mxt-date="dep|ret"] trong cùng một form: ô hiển thị dd/mm/yyyy, gõ tay được (tự chèn "/"),
+ *    bấm vào ô hoặc phím ↓ mở lịch. ≥ 768 px: popover 2 tháng; < 768 px: <dialog> toàn màn hình, các tháng cuộn dọc.
+ *    Ràng buộc: từ hôm nay tới hôm nay + 365; ngày về ≥ ngày đi; tuần bắt đầu thứ Hai.
+ * 2. Ngày sinh hành khách – ô [data-mxt-dob] (text dd/mm/yyyy, gõ tay vẫn là cách chính): thêm nút lịch 44 × 44 trong ô,
+ *    mở popover 1 tháng có ô chọn THÁNG + NĂM (dropdown của form-controls.js trên desktop, select native sáng trên
+ *    cảm ứng) để tới năm sinh nhanh. Giới hạn data-mxt-dob-min / -max (PHP in từ mxt_pax_dob_bounds(), cùng nguồn
+ *    với kiểm tra server); data-mxt-dob-start = tháng mở lịch gợi ý theo loại khách.
+ *
+ * Popover: đặt trong popupHost của form-controls.js (MXT: <main>, mặc định <body>), mở DƯỚI ô, lật LÊN khi dưới thiếu chỗ, bám theo khi cuộn; role="dialog" aria-modal="true";
+ * Tab/Shift+Tab xoay vòng trong lịch; Esc đóng và trả focus (ô ngày / nút lịch). Bàn phím trên lưới (mẫu APG Date Picker
+ * Dialog): ← → ±1 ngày, ↑ ↓ ±7, PageUp/PageDown ±1 tháng (Shift: ±1 năm), Home/End đầu/cuối tuần, Enter/Space chọn.
  */
 ( function () {
 	'use strict';
@@ -45,18 +54,36 @@
 	function longLabel( x ) {
 		return ( t.weekdays || [] )[ x.getDay() ] + ', ' + fmt( x );
 	}
+	// Tên ô ngày cho trình đọc màn hình: chứa đúng số ngày đang hiển thị ("ngày 5 …", WCAG 2.5.3 Label in Name).
+	function dayLabel( x ) {
+		return ( t.dayLabel || '%1$s, %2$s/%3$s/%4$s' ).replace( '%1$s', ( t.weekdays || [] )[ x.getDay() ] ).replace( '%2$s', x.getDate() ).replace( '%3$s', x.getMonth() + 1 ).replace( '%4$s', x.getFullYear() );
+	}
+	function mIndex( x ) {
+		return x.getFullYear() * 12 + x.getMonth();
+	}
 
 	var TODAY = fromIso( cfg.today ) || new Date( new Date().setHours( 0, 0, 0, 0 ) );
 	var MAX = fromIso( cfg.maxDate ) || addDays( TODAY, 365 );
+	var ICON_CAL = '<svg class="mxt-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
 
 	window.mxtDate = { parse: parse, fmt: fmt, iso: iso, fromIso: fromIso, addDays: addDays, today: TODAY, max: MAX };
 
-	var cur = null; // { input, el, dlg, view, focus, min }
+	var cur = null; // { input, el, dlg, dob, view, focus, months, … }
+	var frame = 0;
 
+	function isDob( input ) {
+		return input.hasAttribute( 'data-mxt-dob' );
+	}
 	function partner( input, role ) {
-		return input.form ? input.form.querySelector( '[data-mxt-date="' + role + '"]' ) : null;
+		return input.form && ! isDob( input ) ? input.form.querySelector( '[data-mxt-date="' + role + '"]' ) : null;
 	}
 	function bounds( input ) {
+		if ( isDob( input ) ) {
+			return {
+				min: fromIso( input.getAttribute( 'data-mxt-dob-min' ) ) || new Date( 1900, 0, 1 ),
+				max: fromIso( input.getAttribute( 'data-mxt-dob-max' ) ) || TODAY,
+			};
+		}
 		var min = TODAY;
 		if ( 'ret' === input.getAttribute( 'data-mxt-date' ) ) {
 			var dep = parse( ( partner( input, 'dep' ) || {} ).value );
@@ -66,8 +93,15 @@
 		}
 		return { min: min, max: MAX };
 	}
+	function clamp( x, b ) {
+		if ( x < b.min ) {
+			return b.min;
+		}
+		return x > b.max ? b.max : x;
+	}
 
-	function monthHtml( y, m, st, nav ) {
+	/* Một tháng. `nav` = in nút tháng trước/sau trong tiêu đề; `bare` = không tiêu đề (lịch ngày sinh có thanh riêng). */
+	function monthHtml( y, m, st, nav, bare ) {
 		var first = new Date( y, m, 1 );
 		var lead = ( first.getDay() + 6 ) % 7;
 		var days = new Date( y, m + 1, 0 ).getDate();
@@ -77,12 +111,16 @@
 		var ret = parse( ( partner( st.input, 'ret' ) || {} ).value );
 		var form = st.input.form;
 		var oneway = form && form.classList.contains( 'is-oneway' );
-		var id = 'mxt-dp-t' + y + '-' + m;
-		var h = '<div class="mxt-dp-m"><div class="mxt-dp-h">';
-		h += nav ? '<button type="button" class="mxt-dp-nav" data-n="-1" aria-label="' + t.prevMonth + '"' + ( y * 12 + m <= b.min.getFullYear() * 12 + b.min.getMonth() ? ' disabled' : '' ) + '>‹</button>' : '<span></span>';
-		h += '<strong id="' + id + '" aria-live="polite">' + ( t.months || [] )[ m ] + ', ' + y + '</strong>';
-		h += nav ? '<button type="button" class="mxt-dp-nav" data-n="1" aria-label="' + t.nextMonth + '"' + ( y * 12 + m + 1 >= MAX.getFullYear() * 12 + MAX.getMonth() ? ' disabled' : '' ) + '>›</button>' : '<span></span>';
-		h += '</div><table role="grid" aria-labelledby="' + id + '"><thead><tr>';
+		var id = bare ? st.titleId : 'mxt-dp-t' + y + '-' + m;
+		var h = '<div class="mxt-dp-m">';
+		if ( ! bare ) {
+			h += '<div class="mxt-dp-h">';
+			h += nav ? '<button type="button" class="mxt-dp-nav" data-n="-1" aria-label="' + t.prevMonth + '"' + ( y * 12 + m <= mIndex( b.min ) ? ' disabled' : '' ) + '>‹</button>' : '<span></span>';
+			h += '<strong id="' + id + '" aria-live="polite">' + ( t.months || [] )[ m ] + ', ' + y + '</strong>';
+			h += nav ? '<button type="button" class="mxt-dp-nav" data-n="1" aria-label="' + t.nextMonth + '"' + ( y * 12 + m + 1 >= mIndex( b.max ) ? ' disabled' : '' ) + '>›</button>' : '<span></span>';
+			h += '</div>';
+		}
+		h += '<table role="grid" aria-labelledby="' + id + '"><thead><tr>';
 		( t.weekdaysMin || [] ).forEach( function ( w, i ) {
 			h += '<th scope="col" abbr="' + ( t.weekdays || [] )[ ( i + 1 ) % 7 ] + '">' + w + '</th>';
 		} );
@@ -98,13 +136,14 @@
 			var x = new Date( y, m, k );
 			var dis = x < b.min || x > b.max;
 			var cls = 'mxt-dp-d';
-			if ( same( x, TODAY ) ) {
+			var today = same( x, TODAY );
+			if ( today ) {
 				cls += ' is-today';
 			}
 			if ( ! oneway && dep && ret && x > dep && x < ret ) {
 				cls += ' in-range';
 			}
-			h += '<td><button type="button" class="' + cls + '" data-v="' + iso( x ) + '" tabindex="' + ( same( x, st.focus ) ? '0' : '-1' ) + '" aria-pressed="' + ( same( x, sel ) ? 'true' : 'false' ) + '" aria-label="' + longLabel( x ) + '"' + ( dis ? ' disabled' : '' ) + '>' + k + '</button></td>';
+			h += '<td><button type="button" class="' + cls + '" data-v="' + iso( x ) + '" tabindex="' + ( same( x, st.focus ) ? '0' : '-1' ) + '" aria-pressed="' + ( same( x, sel ) ? 'true' : 'false' ) + '" aria-label="' + dayLabel( x ) + '"' + ( today ? ' aria-current="date"' : '' ) + ( dis ? ' disabled' : '' ) + '>' + k + '</button></td>';
 		}
 		while ( col % 7 ) {
 			h += '<td></td>';
@@ -115,13 +154,24 @@
 
 	function draw( st ) {
 		var html = '';
+		if ( st.dob ) {
+			var b = bounds( st.input );
+			st.grid.innerHTML = monthHtml( st.view.getFullYear(), st.view.getMonth(), st, false, true );
+			st.live.textContent = ( t.months || [] )[ st.view.getMonth() ] + ', ' + st.view.getFullYear();
+			// Gán value cho select thật → dropdown form-controls.js tự cập nhật nhãn.
+			st.month.value = String( st.view.getMonth() );
+			st.year.value = String( st.view.getFullYear() );
+			st.prev.disabled = mIndex( st.view ) <= mIndex( b.min );
+			st.next.disabled = mIndex( st.view ) >= mIndex( b.max );
+			return;
+		}
 		if ( st.dlg ) {
 			for ( var i = 0; i < st.count; i++ ) {
 				var x = addMonths( st.view, i );
 				html += monthHtml( x.getFullYear(), x.getMonth(), st, false );
 			}
 			var lastShown = addMonths( st.view, st.count - 1 );
-			if ( lastShown.getFullYear() * 12 + lastShown.getMonth() < MAX.getFullYear() * 12 + MAX.getMonth() ) {
+			if ( mIndex( lastShown ) < mIndex( MAX ) ) {
 				html += '<button type="button" class="mxt-btn mxt-btn-light mxt-dp-more" data-more>' + t.moreMonths + '</button>';
 			}
 			st.body.innerHTML = html;
@@ -139,17 +189,66 @@
 	}
 
 	function focusDay( st ) {
-		var btn = ( st.body || st.el ).querySelector( '[data-v="' + iso( st.focus ) + '"]' );
+		var btn = ( st.body || st.grid || st.el ).querySelector( '[data-v="' + iso( st.focus ) + '"]' );
 		if ( btn ) {
 			btn.focus();
 		}
 	}
 
 	function inView( st, x ) {
-		var n = st.dlg ? st.count : 2;
-		var a = st.view.getFullYear() * 12 + st.view.getMonth();
-		var v = x.getFullYear() * 12 + x.getMonth();
+		var n = st.dlg ? st.count : st.months;
+		var a = mIndex( st.view );
+		var v = mIndex( x );
 		return v >= a && v < a + n;
+	}
+
+	/* ---------- Vị trí popover: dưới ô, lật lên khi thiếu chỗ (cùng quy tắc với dropdown form-controls.js) ---------- */
+	function place( st ) {
+		var pop = st.el;
+		var r = st.anchor.getBoundingClientRect();
+		var vw = d.documentElement.clientWidth;
+		var vh = window.innerHeight;
+		var gap = 8;
+		var edge = 8;
+		var h = pop.offsetHeight;
+		var w = pop.offsetWidth;
+		var below = vh - r.bottom - gap - edge;
+		var above = r.top - gap - edge;
+		var up = h > below && above > below;
+		var left = Math.max( edge, Math.min( r.left, vw - edge - w ) );
+		// Tọa độ theo khối chứa của popover (cùng cách với form-controls.js): trang, hoặc phần tử có position chứa nó.
+		var parent = pop.offsetParent || d.body;
+		var ox = -window.scrollX;
+		var oy = -window.scrollY;
+		if ( parent !== d.body || 'static' !== window.getComputedStyle( parent ).position ) {
+			var br = parent.getBoundingClientRect();
+			ox = br.left + parent.clientLeft - ( parent === d.body ? 0 : parent.scrollLeft );
+			oy = br.top + parent.clientTop - ( parent === d.body ? 0 : parent.scrollTop );
+		}
+		pop.style.left = left - ox + 'px';
+		pop.style.top = ( up ? r.top - gap - h : r.bottom + gap ) - oy + 'px';
+		pop.classList.toggle( 'is-above', up );
+	}
+	function follow() {
+		if ( cur && ! cur.dlg && ! frame ) {
+			frame = window.requestAnimationFrame( function () {
+				frame = 0;
+				if ( cur && ! cur.dlg ) {
+					place( cur );
+				}
+			} );
+		}
+	}
+	function onResize() {
+		if ( ! cur ) {
+			return;
+		}
+		// Lịch tìm chuyến đổi kiểu (popover ↔ toàn màn hình) ở 768 px: đóng; còn lại chỉ đặt lại vị trí.
+		if ( ! cur.dob && window.matchMedia( '(max-width: 767px)' ).matches !== cur.dlg ) {
+			close( false );
+		} else {
+			follow();
+		}
 	}
 
 	function close( restore ) {
@@ -159,25 +258,40 @@
 		var st = cur;
 		cur = null;
 		d.removeEventListener( 'pointerdown', outside, true );
+		d.removeEventListener( 'focusin', outsideFocus );
 		window.removeEventListener( 'resize', onResize );
+		window.removeEventListener( 'scroll', follow, true );
 		if ( st.dlg && st.el.open ) {
 			st.el.close();
 		}
 		if ( st.el.parentNode ) {
 			st.el.parentNode.removeChild( st.el );
 		}
-		st.input.setAttribute( 'aria-expanded', 'false' );
+		if ( st.dob && window.mxtFormControls && window.mxtFormControls.prune ) {
+			window.mxtFormControls.prune(); // gỡ danh sách tháng/năm của lịch vừa đóng
+		}
+		st.opener.setAttribute( 'aria-expanded', 'false' );
+		st.opener.removeAttribute( 'aria-controls' );
+		if ( st.dob ) {
+			updateToggle( st.input, st.opener );
+		}
 		if ( false !== restore ) {
-			st.input.focus( { preventScroll: true } );
+			st.opener.focus( { preventScroll: true } );
 		}
 	}
+	// Nằm trong lịch: chính popover, ô/nút mở lịch, hoặc danh sách tháng/năm (form-controls.js đặt trong <body>).
+	function inside( node ) {
+		return !! cur && !! node && ( cur.el.contains( node ) || node === cur.input || cur.opener.contains( node ) || !! ( node.closest && node.closest( '.mxt-fc-pop' ) ) );
+	}
 	function outside( e ) {
-		if ( cur && ! cur.dlg && ! cur.el.contains( e.target ) && e.target !== cur.input ) {
+		if ( cur && ! cur.dlg && ! inside( e.target ) ) {
 			close( false );
 		}
 	}
-	function onResize() {
-		close( false );
+	function outsideFocus( e ) {
+		if ( cur && ! cur.dlg && ! inside( e.target ) ) {
+			close( false );
+		}
 	}
 
 	function choose( st, value ) {
@@ -188,6 +302,7 @@
 		st.input.value = fmt( x );
 		st.input.dispatchEvent( new Event( 'input', { bubbles: true } ) );
 		st.input.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+		st.input.dispatchEvent( new CustomEvent( 'mxt-dp:pick', { bubbles: true } ) );
 		var isDep = 'dep' === st.input.getAttribute( 'data-mxt-date' );
 		var ret = partner( st.input, 'ret' );
 		var oneway = st.input.form && st.input.form.classList.contains( 'is-oneway' );
@@ -207,6 +322,20 @@
 		}
 	}
 
+	// Tab / Shift+Tab xoay vòng trong popover (nút tháng, ô tháng/năm, ngày đang focus).
+	function trap( st, e ) {
+		var items = [].filter.call( st.el.querySelectorAll( 'button, select, [tabindex]' ), function ( n ) {
+			return ! n.disabled && n.tabIndex >= 0 && null !== n.offsetParent;
+		} );
+		if ( ! items.length ) {
+			return;
+		}
+		var pos = items.indexOf( d.activeElement );
+		e.preventDefault();
+		pos = -1 === pos ? 0 : ( pos + ( e.shiftKey ? -1 : 1 ) + items.length ) % items.length;
+		items[ pos ].focus();
+	}
+
 	function onKey( e ) {
 		var st = cur;
 		if ( ! st ) {
@@ -214,7 +343,12 @@
 		}
 		if ( 'Escape' === e.key ) {
 			e.preventDefault();
+			e.stopPropagation();
 			close( true );
+			return;
+		}
+		if ( 'Tab' === e.key && ! st.dlg ) {
+			trap( st, e );
 			return;
 		}
 		var btn = e.target.closest ? e.target.closest( '.mxt-dp-d' ) : null;
@@ -252,25 +386,24 @@
 				return;
 		}
 		e.preventDefault();
-		var b = bounds( st.input );
-		if ( nf < b.min ) {
-			nf = b.min;
-		}
-		if ( nf > b.max ) {
-			nf = b.max;
-		}
+		nf = clamp( nf, bounds( st.input ) );
 		st.focus = nf;
 		if ( ! inView( st, nf ) ) {
 			if ( st.dlg ) {
 				while ( ! inView( st, nf ) && st.count < 16 ) {
 					st.count++;
 				}
+			} else if ( 1 === st.months ) {
+				st.view = new Date( nf.getFullYear(), nf.getMonth(), 1 );
 			} else {
 				st.view = new Date( nf.getFullYear(), nf.getMonth() - ( nf < st.view ? 0 : 1 ), 1 );
 			}
 		}
 		draw( st );
 		focusDay( st );
+		if ( ! st.dlg ) {
+			place( st );
+		}
 	}
 
 	function onClick( e ) {
@@ -285,22 +418,66 @@
 			st.count += 3;
 			draw( st );
 		} else if ( b.hasAttribute( 'data-n' ) ) {
-			st.view = addMonths( new Date( st.view.getFullYear(), st.view.getMonth(), 1 ), +b.getAttribute( 'data-n' ) );
-			st.focus = new Date( st.view.getFullYear(), st.view.getMonth(), 1 );
-			var bd = bounds( st.input );
-			if ( st.focus < bd.min ) {
-				st.focus = bd.min;
-			}
+			var n = b.getAttribute( 'data-n' );
+			st.view = addMonths( new Date( st.view.getFullYear(), st.view.getMonth(), 1 ), +n );
+			st.focus = clamp( new Date( st.view.getFullYear(), st.view.getMonth(), 1 ), bounds( st.input ) );
 			draw( st );
-			var nav = st.el.querySelector( '.mxt-dp-nav[data-n="' + b.getAttribute( 'data-n' ) + '"]' );
+			var nav = st.dob ? b : st.el.querySelector( '.mxt-dp-nav[data-n="' + n + '"]' );
 			if ( nav && ! nav.disabled ) {
 				nav.focus();
 			} else {
 				focusDay( st );
 			}
+			place( st );
 		} else if ( b.hasAttribute( 'data-v' ) && ! b.disabled ) {
 			choose( st, b.getAttribute( 'data-v' ) );
 		}
+	}
+
+	/* ---------- Lịch ngày sinh: thanh tháng/năm ---------- */
+	function dobHeader( st ) {
+		var b = bounds( st.input );
+		var head = d.createElement( 'div' );
+		head.className = 'mxt-dp-h mxt-dp-h--dob';
+		st.prev = d.createElement( 'button' );
+		st.prev.type = 'button';
+		st.prev.className = 'mxt-dp-nav';
+		st.prev.setAttribute( 'data-n', '-1' );
+		st.prev.setAttribute( 'aria-label', t.prevMonth || '' );
+		st.prev.textContent = '‹';
+		st.next = st.prev.cloneNode( false );
+		st.next.setAttribute( 'data-n', '1' );
+		st.next.setAttribute( 'aria-label', t.nextMonth || '' );
+		st.next.textContent = '›';
+		st.month = d.createElement( 'select' );
+		st.month.className = 'mxt-input mxt-dp-sel mxt-dp-sel--m';
+		st.month.setAttribute( 'aria-label', t.month || '' );
+		( t.months || [] ).forEach( function ( name, i ) {
+			st.month.add( new Option( name, String( i ) ) );
+		} );
+		st.year = d.createElement( 'select' );
+		st.year.className = 'mxt-input mxt-dp-sel mxt-dp-sel--y';
+		st.year.setAttribute( 'aria-label', t.year || '' );
+		for ( var y = b.max.getFullYear(); y >= b.min.getFullYear(); y-- ) {
+			st.year.add( new Option( String( y ), String( y ) ) );
+		}
+		var selects = d.createElement( 'div' );
+		selects.className = 'mxt-dp-sels';
+		selects.appendChild( st.month );
+		selects.appendChild( st.year );
+		head.appendChild( st.prev );
+		head.appendChild( selects );
+		head.appendChild( st.next );
+		function onPick() {
+			var v = clamp( new Date( +st.year.value, +st.month.value, 1 ), b );
+			st.view = new Date( v.getFullYear(), v.getMonth(), 1 );
+			var day = Math.min( st.focus.getDate(), new Date( v.getFullYear(), v.getMonth() + 1, 0 ).getDate() );
+			st.focus = clamp( new Date( v.getFullYear(), v.getMonth(), day ), b );
+			draw( st );
+		}
+		st.month.addEventListener( 'change', onPick );
+		st.year.addEventListener( 'change', onPick );
+		return head;
 	}
 
 	function open( input ) {
@@ -308,12 +485,23 @@
 			return;
 		}
 		close( false );
+		var dob = isDob( input );
 		var b = bounds( input );
 		var sel = parse( input.value );
-		var focus = sel && sel >= b.min && sel <= b.max ? sel : b.min;
-		var narrow = window.matchMedia( '(max-width: 767px)' ).matches && 'function' === typeof window.HTMLDialogElement;
-		var label = 'ret' === input.getAttribute( 'data-mxt-date' ) ? t.pickRet : t.pickDep;
-		var st = { input: input, dlg: narrow, focus: focus, view: new Date( focus.getFullYear(), focus.getMonth(), 1 ) };
+		var start = dob ? fromIso( input.getAttribute( 'data-mxt-dob-start' ) ) : null;
+		var focus = sel && sel >= b.min && sel <= b.max ? sel : clamp( start || b.min, b );
+		var narrow = ! dob && window.matchMedia( '(max-width: 767px)' ).matches && 'function' === typeof window.HTMLDialogElement;
+		var label = dob ? t.pickDob : ( 'ret' === input.getAttribute( 'data-mxt-date' ) ? t.pickRet : t.pickDep );
+		var st = {
+			input: input,
+			opener: dob ? input.mxtToggle : input,
+			anchor: dob ? input.parentNode : input.closest( '.mxt-input-ic' ) || input,
+			dlg: narrow,
+			dob: dob,
+			months: dob ? 1 : 2,
+			focus: focus,
+			view: new Date( focus.getFullYear(), focus.getMonth(), 1 ),
+		};
 		if ( narrow ) {
 			st.view = new Date( b.min.getFullYear(), b.min.getMonth(), 1 );
 			st.count = Math.max( 4, ( focus.getFullYear() - st.view.getFullYear() ) * 12 + focus.getMonth() - st.view.getMonth() + 2 );
@@ -329,17 +517,36 @@
 			} );
 		} else {
 			st.el = d.createElement( 'div' );
-			st.el.className = 'mxt-ui mxt-dp';
+			st.el.className = 'mxt-ui mxt-dp' + ( dob ? ' mxt-dp--dob' : '' );
 			st.el.setAttribute( 'role', 'dialog' );
-			st.el.setAttribute( 'aria-modal', 'false' );
+			st.el.setAttribute( 'aria-modal', 'true' );
 			st.el.setAttribute( 'aria-label', label );
-			d.body.appendChild( st.el );
+			if ( dob ) {
+				st.titleId = input.id + '-dp-t';
+				st.live = d.createElement( 'span' );
+				st.live.id = st.titleId;
+				st.live.className = 'mxt-sr-only';
+				st.live.setAttribute( 'aria-live', 'polite' );
+				st.grid = d.createElement( 'div' );
+				st.grid.className = 'mxt-dp-g';
+				st.el.appendChild( dobHeader( st ) );
+				st.el.appendChild( st.live );
+				st.el.appendChild( st.grid );
+			}
+			// Cùng nơi đặt với dropdown (popupHost, MXT: <main> – trong landmark); <dialog> < 768 px vẫn ở <body>.
+			( window.mxtFormControls && window.mxtFormControls.host ? window.mxtFormControls.host( input ) : d.body ).appendChild( st.el );
+			if ( dob && window.mxtFormControls && window.mxtFormControls.select ) {
+				window.mxtFormControls.select( st.month );
+				window.mxtFormControls.select( st.year );
+			}
 		}
 		st.el.addEventListener( 'keydown', onKey );
 		st.el.addEventListener( 'click', onClick );
 		cur = st;
 		draw( st );
-		input.setAttribute( 'aria-expanded', 'true' );
+		st.el.id = input.id + '-dp';
+		st.opener.setAttribute( 'aria-controls', st.el.id );
+		st.opener.setAttribute( 'aria-expanded', 'true' );
 		if ( narrow ) {
 			st.el.showModal();
 			var btn = st.body.querySelector( '[data-v="' + iso( focus ) + '"]' );
@@ -348,15 +555,59 @@
 				btn.scrollIntoView( { block: 'center' } );
 			}
 		} else {
-			var r = input.getBoundingClientRect();
-			var w = st.el.offsetWidth;
-			st.el.style.top = window.scrollY + r.bottom + 8 + 'px';
-			st.el.style.left = Math.max( 12, Math.min( window.scrollX + r.left, window.scrollX + d.documentElement.clientWidth - w - 12 ) ) + 'px';
+			place( st );
 			d.addEventListener( 'pointerdown', outside, true );
+			d.addEventListener( 'focusin', outsideFocus );
 			window.addEventListener( 'resize', onResize );
+			window.addEventListener( 'scroll', follow, { capture: true, passive: true } );
+			if ( dob ) {
+				focusDay( st ); // mở bằng nút lịch: focus vào ngày (APG Date Picker Dialog)
+			}
 		}
 	}
 
+	/* ---------- Ô ngày sinh: nút lịch trong ô ---------- */
+	function updateToggle( input, btn ) {
+		var x = parse( input.value );
+		btn.setAttribute( 'aria-label', x ? ( t.changeDob || '%s' ).replace( '%s', longLabel( x ) ) : t.pickDob || '' );
+	}
+	function initDob( input ) {
+		if ( input.getAttribute( 'data-mxt-dp' ) ) {
+			return;
+		}
+		input.setAttribute( 'data-mxt-dp', '1' );
+		var wrap = d.createElement( 'div' );
+		wrap.className = 'mxt-dp-field';
+		input.parentNode.insertBefore( wrap, input );
+		wrap.appendChild( input );
+		var btn = d.createElement( 'button' );
+		btn.type = 'button';
+		btn.className = 'mxt-dp-toggle';
+		btn.setAttribute( 'aria-haspopup', 'dialog' );
+		btn.setAttribute( 'aria-expanded', 'false' );
+		btn.innerHTML = ICON_CAL;
+		wrap.appendChild( btn );
+		input.mxtToggle = btn;
+		updateToggle( input, btn );
+		input.addEventListener( 'change', function () {
+			updateToggle( input, btn );
+		} );
+		input.addEventListener( 'keydown', function ( e ) {
+			if ( 'ArrowDown' === e.key && e.altKey ) {
+				e.preventDefault();
+				open( input );
+			}
+		} );
+		btn.addEventListener( 'click', function () {
+			if ( cur && cur.input === input ) {
+				close( true );
+			} else {
+				open( input );
+			}
+		} );
+	}
+
+	/* ---------- Ô ngày đi / về ---------- */
 	function init( input ) {
 		if ( input.getAttribute( 'data-mxt-dp' ) ) {
 			return;
@@ -416,8 +667,9 @@
 
 	function boot() {
 		[].forEach.call( d.querySelectorAll( '[data-mxt-date]' ), init );
+		[].forEach.call( d.querySelectorAll( 'input[data-mxt-dob]' ), initDob );
 	}
-	window.mxtDatepicker = { init: init, open: open, close: close };
+	window.mxtDatepicker = { init: init, initDob: initDob, open: open, close: close };
 	if ( 'loading' === d.readyState ) {
 		d.addEventListener( 'DOMContentLoaded', boot );
 	} else {

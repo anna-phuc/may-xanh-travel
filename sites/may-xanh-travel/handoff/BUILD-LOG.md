@@ -977,4 +977,119 @@ Mục tiêu người dùng: sửa nội dung ngay trên khung soạn thảo tr�
   ô để chữ gõ tiếp không rơi vào ô.
 - Ô chữ ngoài trình soạn thảo khối (giới thiệu footer, ô SEO, excerpt) vẫn dùng shortcode như trước.
 
+## Form controls (2026-12-07)
+
+Yêu cầu: người dùng phàn nàn `<select>` native trên Chrome macOS nền đen/popup đè ô, lịch native nền đen. Port component
+dropdown theo bản mẫu AKD (`docs/form-controls-ux.md`) + thống nhất date picker. Không đụng wp-admin.
+
+### Kiểm kê front end (Playwright, 1280, 16 trang + kết quả + hành khách)
+| Chỗ | Trường | Trước | Sau |
+| --- | --- | --- | --- |
+| Form tìm chuyến (trang chủ, /tim-chuyen/, "Sửa tìm kiếm" ở kết quả, 404, bài viết) | `from`/`to` | combobox gõ-tìm riêng (search-form.js), select ẩn | giữ nguyên, thêm `data-mxt-fc="off"` |
+| như trên, trong hộp Hành khách | `cabin` (Hạng ghế) | select native | dropdown `mxt-fc` |
+| như trên | `date` / `return_date` | datepicker.js (text dd/mm/yyyy) | giữ, nâng cấp (dưới) |
+| /lien-he/ | `topic` (Chủ đề) | select native | dropdown `mxt-fc` |
+| /hanh-khach/ | `dob_N` (Ngày sinh) | text dd/mm/yyyy gõ tay, không lịch | gõ tay giữ nguyên + nút lịch (datepicker.js, chế độ ngày sinh) |
+| /tai-khoan/ › Địa chỉ (đăng nhập) | quốc gia (selectWoo) | Select2 mặc định | giữ selectWoo, restyle |
+| Kết quả (sắp xếp/lọc), tra cứu, giỏ, thanh toán, bản tin | – | radio/checkbox/text, checkout chỉ họ tên/SĐT/email | không có select/date → không đổi |
+Không có `input[type=date]` nào ở front end.
+
+### Quyết định
+- Select: port `form-controls.js` của AKD, CHỈ phần select (`var NS = 'mxt'`, class `mxt-fc-*`, token `--mxt-fc-*`).
+  Phần Picker (input[type=date]) KHÔNG port – không tạo date picker thứ hai. Thêm so với mẫu: Esc khi danh sách mở
+  `stopPropagation` (không đóng luôn hộp số khách/lịch cha); select không có label dùng `aria-label`; danh sách rộng
+  tối thiểu bằng ô, nở theo chữ (Hạng ghế 190 px); API `mxtFormControls.select(el)` + `.prune()`; bỏ hook Elementor.
+  Desktop (hover + pointer fine) mới thay; cảm ứng giữ select native, luôn sáng.
+- Date: MỞ RỘNG `datepicker.js` hiện có (ít rủi ro nhất – giữ nguyên hành vi tìm chuyến: một chiều/khứ hồi, min hôm nay,
+  max +365, ngày về ≥ ngày đi, tự mở ngày về, dd/mm/yyyy, tiếng Việt, thứ Hai đầu tuần, < 768 px `<dialog>` toàn màn hình,
+  selector QC `button[data-v]`, `.mxt-dp-foot [data-x]` không đổi). Thêm:
+  - popover chuyển `role="dialog" aria-modal="true"`, `aria-controls` khi mở, Tab/Shift+Tab xoay vòng trong lịch, Esc trả
+    focus, focus ra ngoài thì đóng; đặt DƯỚI ô và LẬT LÊN khi thiếu chỗ (cùng quy tắc `place()` của dropdown), bám theo khi
+    cuộn, resize chỉ đóng khi đổi kiểu popover ↔ dialog; fade + trượt 6 px 140 ms (tắt khi reduced-motion);
+  - tên ô ngày "Thứ Hai, ngày 7 tháng 12 năm 2026" (chứa số đang hiển thị – axe label-content-name-mismatch);
+  - chế độ ngày sinh `[data-mxt-dob]`: nút lịch 44 × 44 trong ô (aria-haspopup=dialog, nhãn "Chọn ngày sinh" / "Đổi ngày
+    sinh, đang chọn …"), lịch 1 tháng với ô Tháng + Năm (chính dropdown `mxt-fc` trên desktop, select native sáng trên cảm
+    ứng; năm gõ "1985" để nhảy), Alt+↓ trong ô cũng mở; giới hạn `data-mxt-dob-min/-max` từ `mxt_pax_dob_bounds()` – cùng
+    hàm `mxt_pax_validate()` dùng; tháng mở gợi ý `data-mxt-dob-start` theo loại khách (NL ≈ 30, TE ≈ 6, EB ≈ 1 tuổi tại
+    ngày tính tuổi). Chọn trên lịch phát `mxt-dp:pick` → passenger-form.js kiểm tuổi/loại khách ngay. Gõ tay giữ nguyên.
+  - Lệch design.md DR-03 ("Ô ngày sinh dùng text…, không dùng lịch"): ô vẫn là text gõ tay như thiết kế, lịch chỉ là nút phụ
+    theo yêu cầu mới (chọn năm nhanh). Reviewer/người dùng có thể tắt bằng cách bỏ `data-mxt-dob` khỏi markup.
+- CSS lịch chuyển từ search-form.css sang form-controls.css (dùng chung cho tìm chuyến + ngày sinh + dropdown):
+  nền trắng, viền border, bo 12 px, bóng panel, mục sáng sky-pale, chọn primary/primary-dark, focus navy 3 px, z 9989/9990.
+- `color-scheme: only light` cho `.mxt-ui`, form, popup; `accent-color: primary-dark` cho form (forms.css) và
+  `.woocommerce form` + selectWoo (checkout.css).
+- Enqueue: `mxt-form-controls` (style + script defer) chỉ ở trang cần: nhóm search (phụ thuộc của datepicker),
+  passengers (datepicker + CSS), form liên hệ (shortcode/block `mxt/contact`, CSS in sớm trong head).
+  `styles_inline_size_limit` 40 000 → 52 000 để form-controls.css cũng được in thẳng (không thêm request chặn hiển thị).
+
+### Tệp tạo/sửa
+- Tạo: `wp-content/plugins/mxt-booking/assets/js/form-controls.js`, `assets/css/form-controls.css`.
+- Sửa: `assets/js/datepicker.js` (viết lại phần popover/bàn phím/ngày sinh), `assets/js/search-form.js` (bấm vào danh
+  sách Hạng ghế không đóng hộp số khách), `assets/js/passenger-form.js` (kiểm ngày sinh khi chọn trên lịch),
+  `assets/css/search-form.css` (bỏ khối .mxt-dp – đã chuyển), `assets/css/forms.css` (color-scheme/accent-color),
+  `assets/css/checkout.css` (restyle selectWoo), `includes/ui.php` (đăng ký style/script, chuỗi `pickDob/changeDob/month/
+  year/dayLabel`, `mxt_core_form_controls_enqueue()`, nhóm passengers), `includes/assets.php` (in thẳng form-controls.css,
+  giới hạn 52 000), `includes/forms.php` (CSS sớm cho trang liên hệ), `includes/form-contact.php` (enqueue),
+  `includes/shortcodes.php` (`data-mxt-fc="off"` cho select sân bay), `includes/passenger-form.php`
+  (`mxt_pax_dob_bounds()`, `mxt_pax_dob_start()`, data-attribute trên ô ngày sinh, validate dùng chung giới hạn).
+
+### Tự kiểm (Chrome, test bằng URL có `?fc=` để bỏ qua WP Super Cache – không xóa cache)
+- Ảnh: `scratchpad/fc-mxt/` – home-1280-datepicker, tim-chuyen-1280-datepicker-flip-up (chụp ở trang chủ, hero sát đáy),
+  home-1280-cabin-open, contact-1280-topic-open, contact-1280-topic-flip-up, pax-1280-dob-calendar, pax-1280-dob-year-open,
+  pax-1280-dob-1985-06, account-1280-selectwoo-open, home-375-datepicker-dialog, home-375-cabin-native, pax-375-dob-calendar,
+  contact-375-topic-native, pax-1280-hold (= trang /thanh-toan/ sau khi giữ chỗ). Chụp với `colorScheme: 'dark'`: mọi popup nền
+  trắng, `color-scheme: light only`.
+- Bàn phím: lịch tìm chuyến ↓ vào lưới, → / PageDown / Shift+PageUp / Home / End đúng ngày, Tab xoay vòng nav ↔ ngày,
+  Esc đóng + focus về ô; Enter chọn ngày đi → tự mở ngày về, ngày trước ngày đi bị khóa. Hạng ghế: Space mở, ↑ Enter,
+  End Esc (không đổi, hộp số khách vẫn mở), gõ "t" → Thương gia, Esc lần nữa đóng hộp; label[for] → focus combobox.
+  Ngày sinh: Alt+↓ mở, focus ngày; Tab: Tháng trước → Tháng → Năm → Tháng sau → ngày → vòng lại; combobox Tháng Enter ↑↑
+  Enter đổi tháng; năm gõ 1985 + Enter; Esc trên combobox đóng danh sách, Esc lần nữa đóng lịch, focus về nút lịch;
+  không còn danh sách mồ côi trong body.
+- Lật lên: Chủ đề (ô sát đáy) danh sách nằm trên ô; lịch tìm chuyến ở hero 1280×800 lật lên, cuộn vẫn bám (khe 8 px).
+- Không JS: select native, ô ngày text như cũ. 375 cảm ứng: 0 combobox (native), lịch tìm chuyến `<dialog>` như cũ, lịch
+  ngày sinh vừa màn hình (27–367 px, sw = vw).
+- Luồng: trang chủ → chọn sân bay, ngày đi bằng lịch, hạng ghế bằng dropdown → /tim-chuyen/ đúng tham số (date=YYYY-MM-DD,
+  cabin) → chọn vé → /hanh-khach/ → ngày sinh NL chọn trên lịch 15/06/1985, TE gõ tay 05/09/2018 → gửi → giữ chỗ →
+  /thanh-toan/ hiển thị đúng (KHÔNG đặt hàng). Dữ liệu thử: **đặt chỗ #26 QHSVFP (pending, hold #49 tự hết hạn 15 phút,
+  không có đơn)**. Liên hệ gửi 1 lần: **bản ghi #219 LH-N5FY33** (Chủ đề "Hành lý, giấy tờ" = `hanh-ly`), 1 email ghi ra
+  `runtime/mail/may-xanh-travel/20261207-115129-6305.eml` (không gửi ra ngoài).
+- axe (wcag2a/aa/21a/21aa) khi đang mở: lịch tìm chuyến, Hạng ghế, kết quả, lịch ngày sinh, danh sách Năm, Chủ đề, 375 lịch
+  ngày sinh → 0 vi phạm. (Trước khi đổi tên ô ngày, lịch tìm chuyến có `label-content-name-mismatch` ×18 – lỗi có sẵn, đã
+  sửa.) selectWoo: axe trong danh sách báo `aria-required-attr`, `label` – markup của thư viện selectWoo (WooCommerce),
+  không phải CSS mới; trang Tài khoản › Địa chỉ cần đăng nhập → QC kiểm thật (đã kiểm bằng select dựng thử trong trình duyệt).
+- Hồi quy: `qa/scripts/mxt-qc-axe.mjs` 22 trang × 375/1280 = 44 lượt, critical/serious 0, best-practice 0, 44 link nội
+  bộ 0 lỗi, console chỉ 404 tài nguyên của chính trang 404 (có sẵn); `mxt-qc-flow.mjs` 375/1280: sw = vw, 1 H1, 0 ô
+  nhỏ, sắp xếp giờ đúng, khứ hồi bước 2, token sai → thông báo; `SITE=may-xanh-travel npx playwright test -c
+  playwright.chrome.config.ts`: 5 passed, 3 skipped (= trước khi sửa; thiếu qa/urls). Output ghi vào scratchpad (không ghi
+  vào sites/…/qa). Console 0 lỗi/cảnh báo mới ở mọi trang đã thử.
+- `php -l` 6 tệp PHP sửa: OK; `node --check` 4 tệp JS: OK; PHPCS (`sites/may-xanh-travel`, `"$WPP_PHP" vendor/bin/phpcs`):
+  exit 0, 0 lỗi; PHPUnit `dev/mxt-booking-tests`: OK (88 tests, 1318 assertions); `check-php-log.sh may-xanh-travel`:
+  C-07 PASS.
+
+### Còn lại / ghi chú
+- Trang đã được WP Super Cache lưu trước khi sửa vẫn phục vụ HTML cũ tới khi hết hạn (1800 s): không có dropdown mới (select
+  native như trước), lịch vẫn chạy (JS mới tương thích HTML cũ). Không xóa cache.
+- selectWoo trên Tài khoản › Địa chỉ chưa kiểm với tài khoản thật (cần đăng nhập) → QC.
+- Không xuất tĩnh (orchestrator làm). Bản tĩnh: dropdown/lịch chạy thuần client, không cần REST.
+- Dữ liệu thử chờ người dùng duyệt xóa: đặt chỗ #26 QHSVFP (+ hold #49), bản ghi liên hệ #219 LH-N5FY33.
+
+### Bổ sung theo orchestrator: popup trong landmark (`popupHost`)
+- Lỗi: mở dropdown Chủ đề ở /lien-he/, axe đủ rule báo `region` (1) vì danh sách nằm trong <body>, ngoài landmark.
+- Kiểm trước khi đổi (5 trang: /, /lien-he/, /tim-chuyen/, /hanh-khach/, 404): chỉ có 1 <main> (`main#inner-wrap`),
+  `position: static`, overflow visible, transform/contain/filter none; mọi ô form đều nằm trong <main>. Tổ tiên
+  `div#wrapper.site` có `overflow: clip` nhưng cũng static → khối chứa của popup absolute vẫn là trang, không bị cắt.
+- Sửa theo mẫu XDJ: `form-controls.js` thêm `popupHost(field)` = `field.closest(CFG.popupHost) || body`, danh sách gắn
+  vào đó; `place()` tính tọa độ theo `pop.offsetParent`; xuất `mxtFormControls.host` để `datepicker.js` đặt popover lịch
+  tìm chuyến + lịch ngày sinh cùng chỗ (danh sách tháng/năm trong lịch tự theo vì select nằm trong popover);
+  `place()` của datepicker cũng theo offsetParent. `<dialog>` toàn màn hình < 768 px giữ ở <body> (đã kiểm: BODY, open).
+  PHP: `mxt_core_form_controls_config()` (`'popupHost' => 'main'`, filter `mxt_core_form_controls_config`) in
+  `window.mxtFormControls` trước form-controls.js bằng `wp_add_inline_script`.
+- Tệp sửa: `assets/js/form-controls.js`, `assets/js/datepicker.js`, `includes/ui.php`.
+- Kiểm lại (1280, axe ĐỦ RULE, không lọc tag): popup nằm trong `main` (danh sách Hạng ghế, Chủ đề, lịch tìm chuyến, lịch
+  ngày sinh + 2 danh sách tháng/năm); axe 0 vi phạm khi mở dropdown /lien-he/, Hạng ghế trang chủ, lịch tìm chuyến, kết
+  quả, lịch ngày sinh, danh sách Năm, 375 lịch ngày sinh. Vị trí: lịch dưới ô khe 8 px, lệch trái 0; danh sách dưới ô
+  khe 6 px; cuộn khi mở vẫn bám (lịch khe 8, Hạng ghế 6, Chủ đề 6); lật lên đúng (Chủ đề sát đáy, lịch ở hero trang chủ,
+  lịch ngày sinh); bàn phím/Tab/Esc như trên; không JS native. Console 0. `node --check` 2 tệp OK, `php -l` ui.php OK,
+  PHPCS exit 0, `check-php-log.sh` C-07 PASS, `mxt-qc-axe.mjs` 44 lượt 0 vi phạm, 44 link 0 lỗi. Không tạo dữ liệu mới.
+
 GATE: PASS

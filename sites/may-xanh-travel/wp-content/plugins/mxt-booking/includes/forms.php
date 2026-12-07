@@ -435,5 +435,10 @@ function mxt_form_enqueue_for_content() {
 	if ( $post instanceof WP_Post && ( has_shortcode( (string) $post->post_content, 'mxt_contact_form' ) || has_shortcode( (string) $post->post_content, 'mxt_newsletter_form' ) ) ) {
 		mxt_form_enqueue();
 	}
+	// Form liên hệ (shortcode hoặc block) có ô "Chủ đề" → CSS dropdown in sớm trong <head>.
+	if ( $post instanceof WP_Post && ( has_shortcode( (string) $post->post_content, 'mxt_contact_form' ) || has_block( 'mxt/contact', $post ) || has_block( 'mxt/contact-form', $post ) ) ) {
+		mxt_form_enqueue();
+		mxt_core_form_controls_enqueue();
+	}
 }
 add_action( 'wp_enqueue_scripts', 'mxt_form_enqueue_for_content', 20 );

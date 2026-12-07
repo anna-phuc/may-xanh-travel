@@ -175,7 +175,283 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=https://may-xanh-travel.vercel.app/wp-content/themes/mxt-child/assets/fonts/fonts.css */
 </style>
 <link rel='stylesheet' id='mxt-child-css' href='/wp-content/themes/mxt-child/assets/css/main.css' media='all' />
-<link rel='stylesheet' id='mxt-forms-css' href='/wp-content/plugins/mxt-booking/assets/css/forms.css' media='all' />
+<style id="mxt-forms-inline-css">
+/*
+ * Mây Xanh Booking – thành phần dùng chung (tokens design/tokens.json, wireframe design/wireframes/*.html).
+ * Mọi selector nằm dưới .mxt-ui để thắng style form/nút mặc định của theme cha (Kadence) mà không cần !important.
+ * Chữ không dưới 16 px; vùng chạm ≥ 44 px; focus 3 px navy offset 2 px.
+ */
+:root {
+	--mxt-bg: #f5f9fe;
+	--mxt-surface: #fff;
+	--mxt-alt: #e8f2fc;
+	--mxt-text: #0b2545;
+	--mxt-muted: #4a5d73;
+	--mxt-primary: #0b66c3;
+	--mxt-primary-dark: #084e97;
+	--mxt-sky: #1e88e5;
+	--mxt-sky-pale: #dcebfa;
+	--mxt-cta: #ff8a00;
+	--mxt-cta-hover: #e87a00;
+	--mxt-border: #d5e2f0;
+	--mxt-border-strong: #7a8ca3;
+	--mxt-ok: #176b36;
+	--mxt-ok-bg: #e6f4ea;
+	--mxt-err: #b3261e;
+	--mxt-err-bg: #fdecea;
+	--mxt-warn: #7a4100;
+	--mxt-warn-bg: #fff3e0;
+	--mxt-r-sm: 8px;
+	--mxt-r-md: 12px;
+	--mxt-r-lg: 20px;
+	--mxt-sh: 0 1px 2px rgba(11, 37, 69, .06), 0 4px 12px rgba(11, 37, 69, .06);
+	--mxt-sh-panel: 0 12px 40px rgba(11, 37, 69, .18);
+	--mxt-gutter: 20px;
+}
+@media (min-width: 768px) { :root { --mxt-gutter: 32px; } }
+@media (min-width: 1280px) { :root { --mxt-gutter: 40px; } }
+
+.mxt-ui { color: var(--mxt-text); font-size: 17px; line-height: 1.6; }
+.mxt-ui *, .mxt-ui *::before, .mxt-ui *::after { box-sizing: border-box; }
+.mxt-ui :focus-visible { outline: 3px solid var(--mxt-text); outline-offset: 2px; }
+.mxt-ui a { color: var(--mxt-primary); text-underline-offset: 3px; }
+.mxt-ui a:hover { color: var(--mxt-primary-dark); }
+.mxt-ui h1, .mxt-ui h2, .mxt-ui h3 { color: var(--mxt-text); font-weight: 700; letter-spacing: -.015em; line-height: 1.22; margin: 0 0 .5em; }
+.mxt-ui p { margin: 0 0 1em; }
+.mxt-ui [hidden] { display: none !important; }
+.mxt-ui .screen-reader-text, .mxt-sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.mxt-ic { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.mxt-price, .mxt-ui .mxt-price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mxt-muted { color: var(--mxt-muted); }
+.mxt-nowrap { white-space: nowrap; }
+
+/* Khung trang của luồng đặt vé (theme cha để layout fullwidth). */
+.mxt-wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 var(--mxt-gutter); }
+
+/* ---------- Nút ---------- */
+.mxt-ui .mxt-btn {
+	display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+	min-height: 52px; padding: 0 24px; margin: 0;
+	border: 2px solid transparent; border-radius: var(--mxt-r-sm);
+	font: inherit; font-size: 17px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; text-transform: none; letter-spacing: 0;
+	box-shadow: none; cursor: pointer;
+	transition: background-color .18s ease-out, color .18s ease-out, border-color .18s ease-out;
+}
+.mxt-ui .mxt-btn .mxt-ic { width: 20px; height: 20px; }
+.mxt-ui .mxt-btn-cta { background: var(--mxt-cta); color: var(--mxt-text); }
+.mxt-ui .mxt-btn-cta:hover, .mxt-ui .mxt-btn-cta:focus { background: var(--mxt-cta-hover); color: var(--mxt-text); }
+.mxt-ui .mxt-btn-primary { background: var(--mxt-primary); color: #fff; }
+.mxt-ui .mxt-btn-primary:hover, .mxt-ui .mxt-btn-primary:focus { background: var(--mxt-primary-dark); color: #fff; }
+.mxt-ui .mxt-btn-outline { background: transparent; border-color: var(--mxt-primary); color: var(--mxt-primary); }
+.mxt-ui .mxt-btn-outline:hover { background: var(--mxt-primary); color: #fff; }
+.mxt-ui .mxt-btn-light { background: #fff; border-color: var(--mxt-border-strong); color: var(--mxt-text); }
+.mxt-ui .mxt-btn-light:hover { background: #fff; border-color: var(--mxt-text); color: var(--mxt-text); }
+.mxt-ui .mxt-btn-sm { min-height: 48px; padding: 0 18px; }
+.mxt-ui .mxt-btn-block { width: 100%; }
+.mxt-ui .mxt-btn[disabled], .mxt-ui .mxt-btn[aria-disabled="true"] { background: #e3eaf3; border-color: #e3eaf3; color: #4a5d73; cursor: not-allowed; }
+.mxt-ui .mxt-link-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--mxt-primary); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; box-shadow: none; }
+.mxt-ui .mxt-link-btn:hover { color: var(--mxt-primary-dark); background: none; }
+
+/* ---------- Ô nhập ---------- */
+.mxt-ui .mxt-field { display: block; margin: 0 0 20px; min-width: 0; }
+.mxt-ui .mxt-field > label, .mxt-ui .mxt-lbl { display: block; margin: 0 0 6px; font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--mxt-text); }
+.mxt-ui .mxt-req { color: var(--mxt-err); }
+.mxt-ui .mxt-input {
+	display: block; width: 100%; min-height: 52px; height: auto; margin: 0; padding: 0 16px;
+	border: 1px solid var(--mxt-border-strong); border-radius: var(--mxt-r-sm); background: #fff; box-shadow: none;
+	color: var(--mxt-text); font: inherit; font-size: 17px; line-height: 1.4;
+}
+.mxt-ui select.mxt-input {
+	appearance: none; -webkit-appearance: none; padding-right: 44px;
+	background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%230B2545' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+}
+.mxt-ui .mxt-input::placeholder { color: #5f7188; opacity: 1; }
+.mxt-ui .mxt-input:focus { outline: 3px solid var(--mxt-text); outline-offset: 2px; border-color: var(--mxt-text); box-shadow: none; }
+.mxt-ui .mxt-input-ic { position: relative; }
+.mxt-ui .mxt-input-ic > .mxt-ic { position: absolute; left: 12px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--mxt-primary); pointer-events: none; }
+.mxt-ui .mxt-input-ic .mxt-input { padding-left: 40px; }
+.mxt-ui .mxt-hint { margin: 6px 0 0; font-size: 16px; color: var(--mxt-muted); }
+.mxt-ui .has-error .mxt-input { border: 2px solid var(--mxt-err); }
+.mxt-ui .mxt-error-msg { display: flex; gap: 6px; align-items: flex-start; margin: 6px 0 0; color: var(--mxt-err); font-size: 16px; font-weight: 500; line-height: 1.45; }
+.mxt-ui .mxt-error-msg .mxt-ic { width: 20px; height: 20px; margin-top: 1px; }
+.mxt-ui .mxt-error-msg a { color: var(--mxt-err); font-weight: 600; }
+.mxt-ui .mxt-grid-2 { display: grid; gap: 0 20px; }
+@media (min-width: 768px) { .mxt-ui .mxt-grid-2 { grid-template-columns: 1fr 1fr; } }
+.mxt-ui .mxt-check { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 20px; font-size: 16px; }
+.mxt-ui .mxt-check input { width: 24px; height: 24px; margin: 1px 0 0; flex: none; accent-color: var(--mxt-primary); }
+/* Picker native (select trên điện thoại/tablet, lịch/thanh cuộn của trình duyệt) luôn sáng, theo màu chính –
+   kể cả khi hệ điều hành ở chế độ tối (Chrome macOS vẽ popup <select> theo dark mode). Desktop dùng form-controls.js. */
+.mxt-ui, .mxt-ui form, .mxt-dp, .mxt-dp-dlg, .mxt-fc-pop { color-scheme: only light; }
+.mxt-ui form, form.mxt-ui, .mxt-dp-dlg { accent-color: var(--mxt-primary-dark); }
+.mxt-ui .mxt-check label { margin: 0; font-weight: 400; }
+.mxt-ui .mxt-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Nhóm nút chọn dạng pill (radio). */
+.mxt-ui .mxt-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin: 0; border: 0; border-radius: 999px; background: var(--mxt-alt); }
+.mxt-ui .mxt-seg label { position: relative; margin: 0; cursor: pointer; }
+.mxt-ui .mxt-seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.mxt-ui .mxt-seg span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 16px; font-weight: 600; color: var(--mxt-text); }
+.mxt-ui .mxt-seg input:checked + span { background: var(--mxt-primary); color: #fff; }
+.mxt-ui .mxt-seg input:focus-visible + span { outline: 3px solid var(--mxt-text); outline-offset: 2px; }
+
+/* ---------- Thông báo, nhãn ---------- */
+.mxt-ui .mxt-alert { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 20px; padding: 14px 16px; border-radius: var(--mxt-r-md); font-weight: 500; }
+.mxt-ui .mxt-alert > .mxt-ic { margin-top: 1px; }
+.mxt-ui .mxt-alert p { margin: 0; }
+.mxt-ui .mxt-alert-ok { background: var(--mxt-ok-bg); color: var(--mxt-ok); border: 1px solid #a8d5b5; }
+.mxt-ui .mxt-alert-err { background: var(--mxt-err-bg); color: var(--mxt-err); border: 1px solid #f1b5b0; }
+.mxt-ui .mxt-alert-err a { color: var(--mxt-err); }
+.mxt-ui .mxt-alert-warn { background: var(--mxt-warn-bg); color: var(--mxt-warn); border: 1px solid #ffd699; }
+.mxt-ui .mxt-alert-info { background: var(--mxt-sky-pale); color: var(--mxt-primary-dark); border: 1px solid #b5d6f4; }
+.mxt-ui .mxt-alert:focus { outline: 3px solid var(--mxt-text); outline-offset: 2px; }
+.mxt-ui .mxt-alert ul { margin: 6px 0 0; padding-left: 1.2em; }
+.mxt-ui .mxt-alert li { margin: 2px 0; }
+.mxt-ui .mxt-badge { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 2px 12px; border-radius: 999px; background: var(--mxt-sky-pale); color: var(--mxt-primary-dark); font-size: 16px; font-weight: 600; white-space: nowrap; }
+.mxt-ui .mxt-badge-cta { background: var(--mxt-cta); color: var(--mxt-text); }
+
+/* ---------- Stepper 4 bước ---------- */
+.mxt-ui .mxt-steps { list-style: none; display: flex; align-items: center; gap: 6px; margin: 0; padding: 16px 0 0; }
+.mxt-ui .mxt-steps li { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 16px; font-weight: 600; color: var(--mxt-muted); }
+.mxt-ui .mxt-steps-n { display: flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--mxt-sky-pale); color: var(--mxt-primary-dark); font-weight: 700; }
+.mxt-ui .mxt-steps-n .mxt-ic { width: 18px; height: 18px; stroke-width: 2.25; }
+.mxt-ui .mxt-steps-t { display: none; }
+.mxt-ui .mxt-steps li.is-current { color: var(--mxt-text); }
+.mxt-ui .mxt-steps li.is-current .mxt-steps-t { display: inline; }
+.mxt-ui .mxt-steps li.is-current .mxt-steps-n { background: var(--mxt-primary); color: #fff; }
+.mxt-ui .mxt-steps li.is-done .mxt-steps-n { background: var(--mxt-ok); color: #fff; }
+.mxt-ui .mxt-steps li + li::before { content: ""; width: 10px; height: 2px; background: var(--mxt-border-strong); }
+@media (min-width: 768px) {
+	.mxt-ui .mxt-steps-t { display: inline; }
+	.mxt-ui .mxt-steps li + li::before { width: 32px; }
+}
+
+/* ---------- Bố cục 2 cột + panel tóm tắt ---------- */
+.mxt-ui .mxt-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; padding: 24px 0 64px; }
+.mxt-ui .mxt-layout > * { min-width: 0; }
+@media (min-width: 1024px) { .mxt-ui .mxt-layout { grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; } }
+.mxt-ui .mxt-panel { padding: 20px; background: #fff; border: 1px solid var(--mxt-border); border-radius: var(--mxt-r-md); box-shadow: var(--mxt-sh); }
+.mxt-ui .mxt-panel h2 { font-size: 22px; }
+.mxt-ui .mxt-leg { margin: 0 0 16px; padding: 0 0 16px; border-bottom: 1px solid var(--mxt-border); }
+.mxt-ui .mxt-leg:last-of-type { border-bottom: 0; }
+.mxt-ui .mxt-leg-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-weight: 700; }
+.mxt-ui .mxt-leg-h > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+.mxt-ui .mxt-leg-h .mxt-ic { color: var(--mxt-primary); }
+.mxt-ui .mxt-leg-r { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 16px; color: var(--mxt-muted); }
+.mxt-ui .mxt-leg-r strong { color: var(--mxt-text); font-size: 19px; font-variant-numeric: tabular-nums; }
+.mxt-ui .mxt-leg-r .mxt-ic { width: 18px; height: 18px; }
+.mxt-ui .mxt-dl { margin: 10px 0 0; }
+.mxt-ui .mxt-dl .r { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; font-size: 16px; }
+.mxt-ui .mxt-dl dt { color: var(--mxt-muted); font-weight: 400; margin: 0; }
+.mxt-ui .mxt-dl dd { margin: 0; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mxt-ui .mxt-dl .r.sub { font-weight: 700; }
+.mxt-ui .mxt-dl .r.sub dt { color: var(--mxt-text); font-weight: 700; }
+.mxt-ui .mxt-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 8px; padding-top: 14px; border-top: 2px solid var(--mxt-text); font-weight: 700; }
+.mxt-ui .mxt-total strong { font-size: 28px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mxt-ui .mxt-total small { display: block; font-size: 16px; font-weight: 400; color: var(--mxt-muted); }
+.mxt-ui .mxt-mob-sum { margin: 0 0 16px; }
+.mxt-ui .mxt-mob-sum > summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; padding: 0 18px; background: #fff; border: 1px solid var(--mxt-border); border-radius: var(--mxt-r-md); box-shadow: var(--mxt-sh); font-weight: 700; cursor: pointer; }
+.mxt-ui .mxt-mob-sum > summary::-webkit-details-marker { display: none; }
+.mxt-ui .mxt-mob-sum .mxt-panel { margin-top: 8px; }
+.mxt-ui .mxt-desk-sum { display: none; }
+@media (min-width: 1024px) {
+	.mxt-ui .mxt-mob-sum { display: none; }
+	.mxt-ui .mxt-desk-sum { display: block; position: sticky; top: 96px; }
+}
+
+/* ---------- Thanh tổng tiền bám đáy (< 1024) ---------- */
+.mxt-ui .mxt-buybar {
+	position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+	display: flex; align-items: center; justify-content: space-between; gap: 12px;
+	min-height: 72px; padding: 12px var(--mxt-gutter) calc(12px + env(safe-area-inset-bottom));
+	background: #fff; border-top: 1px solid var(--mxt-border); box-shadow: 0 -4px 16px rgba(11, 37, 69, .08);
+}
+.mxt-ui .mxt-buybar-t small { display: block; font-size: 16px; line-height: 1.2; color: var(--mxt-muted); }
+.mxt-ui .mxt-buybar-t strong { font-size: 19px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mxt-ui .mxt-buybar .mxt-btn { flex: 0 1 auto; max-width: 58%; min-width: 0; padding: 0 14px; font-size: 16px; line-height: 1.15; }
+.mxt-ui.has-buybar { padding-bottom: 96px; }
+.mxt-only-desk { display: none !important; }
+@media (min-width: 1024px) {
+	.mxt-ui .mxt-buybar { display: none; }
+	.mxt-ui.has-buybar { padding-bottom: 0; }
+	.mxt-only-desk { display: flex !important; }
+}
+
+/* ---------- Đồng hồ giữ chỗ ---------- */
+.mxt-ui .mxt-timer { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; padding: 12px 16px; background: var(--mxt-warn-bg); color: var(--mxt-warn); border: 1px solid #ffd699; border-radius: var(--mxt-r-md); font-weight: 600; }
+.mxt-ui .mxt-timer b { font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; }
+.mxt-ui .mxt-timer.is-urgent { background: var(--mxt-err-bg); color: var(--mxt-err); border-color: #f1b5b0; }
+
+/* ---------- Thẻ hành khách ---------- */
+.mxt-ui .mxt-pcard { min-width: 0; margin: 0 0 20px; padding: 20px; background: #fff; border: 1px solid var(--mxt-border); border-radius: var(--mxt-r-md); }
+.mxt-ui .mxt-pcard-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 16px; }
+.mxt-ui .mxt-pcard-h h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 19px; }
+.mxt-ui .mxt-pcard-h .mxt-ic { color: var(--mxt-primary); }
+.mxt-ui .mxt-pcard-h p { flex-basis: 100%; margin: 0; font-size: 16px; color: var(--mxt-muted); }
+.mxt-ui .mxt-pcard .mxt-field:last-child { margin-bottom: 0; }
+.mxt-ui .mxt-upper { text-transform: uppercase; }
+.mxt-ui .mxt-page-head h1 { margin: 16px 0; font-size: 26px; }
+@media (min-width: 768px) { .mxt-ui .mxt-page-head h1 { font-size: 32px; } }
+
+@media (prefers-reduced-motion: reduce) {
+	.mxt-ui .mxt-btn { transition: none; }
+}
+
+/* Form hành khách (T11): hộp tóm tắt lỗi, nhóm giới tính lỗi. */
+.mxt-ui .mxt-err-summary strong { display: block; font-size: 17px; }
+.mxt-ui .mxt-err-summary a { font-weight: 600; text-decoration: underline; }
+.mxt-ui .has-error .mxt-seg { box-shadow: 0 0 0 2px var(--mxt-err); }
+.mxt-ui .mxt-upper::placeholder { text-transform: none; }
+.mxt-ui .mxt-pcard > .mxt-grid-2:last-child > .mxt-field:last-child { margin-bottom: 0; }
+@media (min-width: 768px) { .mxt-ui .mxt-pcard > .mxt-grid-2:last-child > .mxt-field { margin-bottom: 0; } }
+
+/* ---------- Tra cứu đặt chỗ (T17) ---------- */
+.mxt-ui .mxt-narrow { max-width: 720px; margin: 0 auto; }
+.mxt-ui.mxt-lookup { padding-bottom: 72px; }
+.mxt-ui.mxt-lookup .mxt-page-head p { max-width: 40em; color: var(--mxt-muted); font-size: 19px; }
+.mxt-ui .mxt-lookup-form .mxt-hint { margin-top: 12px; }
+.mxt-ui .mxt-lookup-out { margin-top: 24px; }
+.mxt-ui .mxt-lookup-out:empty { display: none; }
+.mxt-ui .mxt-mono { font-variant-numeric: tabular-nums; letter-spacing: .12em; font-weight: 700; }
+.mxt-ui .mxt-lookup-result:focus { outline: none; }
+.mxt-ui .mxt-lookup-result:focus-visible { outline: 3px solid var(--mxt-text); outline-offset: 2px; }
+.mxt-ui .mxt-lookup-result h2 { margin: 0; font-size: 22px; }
+.mxt-ui .mxt-lookup-result h3 { margin: 20px 0 8px; font-size: 17px; }
+.mxt-ui .mxt-lookup-pax { margin: 0; padding: 0; list-style: none; }
+.mxt-ui .mxt-lookup-pax li { padding: 6px 0; border-bottom: 1px solid var(--mxt-border); font-size: 16px; }
+.mxt-ui .mxt-lookup-pax small { margin-left: 8px; color: var(--mxt-muted); font-size: 16px; }
+.mxt-ui .mxt-lookup-help { margin-top: 24px; font-size: 16px; color: var(--mxt-muted); }
+.mxt-ui .mxt-lookup-form[aria-busy="true"] .mxt-btn { opacity: .7; cursor: progress; }
+
+/* ---------- Form liên hệ + bản tin một hàng (T23) ---------- */
+.mxt-ui .mxt-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.mxt-ui .mxt-fieldset[disabled] { opacity: .6; }
+.mxt-ui .mxt-textarea { min-height: 160px; padding: 12px 16px; line-height: 1.55; resize: vertical; }
+.mxt-ui .mxt-form-status { margin-bottom: 20px; }
+.mxt-ui .mxt-form-status p + p { margin-top: 4px; }
+.mxt-ui .mxt-static-note { display: flex; }
+.mxt-ui .mxt-contact .mxt-check { margin-bottom: 0; }
+.mxt-ui .mxt-contact .mxt-btn { margin-top: 4px; }
+.mxt-ui .mxt-contact .mxt-btn + .mxt-hint { margin-top: 12px; }
+@media (max-width: 767px) { .mxt-ui .mxt-btn-block-m { width: 100%; } }
+
+/* Một hàng: ô email + nút dính liền, cùng cao 52 px, không xuống dòng từ 360 px; viền focus bao cả cụm. */
+.mxt-ui .mxt-row-form { display: flex; align-items: stretch; width: 100%; border-radius: var(--mxt-r-sm); }
+.mxt-ui .mxt-row-form .mxt-input { flex: 1 1 auto; min-width: 0; height: 52px; border-right: 0; border-radius: var(--mxt-r-sm) 0 0 var(--mxt-r-sm); }
+.mxt-ui .mxt-row-form .mxt-btn { flex: none; height: 52px; padding: 0 20px; border-radius: 0 var(--mxt-r-sm) var(--mxt-r-sm) 0; white-space: nowrap; }
+.mxt-ui .mxt-row-form :focus-visible, .mxt-ui .mxt-row-form .mxt-input:focus { outline: none; }
+.mxt-ui .mxt-row-form:focus-within { outline: 3px solid var(--mxt-text); outline-offset: 2px; }
+.mxt-ui .mxt-row-form.has-error .mxt-input { border: 2px solid var(--mxt-err); border-right: 0; }
+
+/* Band bản tin trên nền tối (navy): viền focus trắng, lỗi trên nền sáng để đủ tương phản. */
+.mxt-nl-form.mxt-ui { color: #fff; }
+.mxt-nl-form.mxt-ui .mxt-row-form:focus-within { outline-color: #fff; }
+.mxt-nl-form.mxt-ui .mxt-error-msg { margin-top: 10px; padding: 8px 12px; border-radius: var(--mxt-r-sm); background: var(--mxt-err-bg); }
+.mxt-nl-form.mxt-ui .mxt-nl-note { margin: 12px 0 0; color: #a9bad0; font-size: 16px; }
+.mxt-nl-form.mxt-ui .mxt-alert { margin-bottom: 16px; }
+
+/*# sourceURL=https://may-xanh-travel.vercel.app/wp-content/plugins/mxt-booking/assets/css/forms.css */
+</style>
+<link rel='stylesheet' id='mxt-form-controls-css' href='/wp-content/plugins/mxt-booking/assets/css/form-controls.css' media='all' />
 <style id="mxt-search-form-inline-css">
 /*
  * Form tìm chuyến .mxt-sf (design: wireframes/home.html .sf, DR-01/02/03) + lịch chọn ngày + combobox sân bay.
@@ -298,35 +574,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /* Dạng thu gọn trong trang kết quả ("Sửa tìm kiếm"). */
 .mxt-ui.mxt-sf--compact { box-shadow: none; border: 1px solid var(--mxt-border); }
 
-/* ---------- Lịch chọn ngày (datepicker.js, DR-03) ---------- */
-.mxt-dp { position: absolute; z-index: 1000; display: flex; gap: 28px; max-width: calc(100vw - 24px); padding: 16px 20px 20px; background: #fff; border: 1px solid var(--mxt-border); border-radius: var(--mxt-r-md); box-shadow: var(--mxt-sh-panel); color: var(--mxt-text); font-size: 16px; }
-.mxt-dp-m { width: 292px; }
-.mxt-dp-h { display: flex; align-items: center; justify-content: space-between; height: 44px; margin-bottom: 4px; }
-.mxt-dp-h strong { font-size: 17px; }
-.mxt-ui .mxt-dp-nav { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: none; color: var(--mxt-primary); font-size: 24px; line-height: 1; cursor: pointer; }
-.mxt-ui .mxt-dp-nav:hover { background: var(--mxt-sky-pale); color: var(--mxt-primary-dark); }
-.mxt-ui .mxt-dp-nav[disabled] { visibility: hidden; }
-.mxt-dp table { width: auto; margin: 0 auto; border: 0; border-collapse: collapse; table-layout: fixed; }
-.mxt-dp th, .mxt-dp td { width: 40px; height: 40px; padding: 1px 0; border: 0; background: none; text-align: center; vertical-align: middle; }
-.mxt-dp th { font-size: 16px; font-weight: 600; color: var(--mxt-muted); }
-.mxt-ui .mxt-dp-d { width: 40px; height: 40px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: none; color: var(--mxt-text); font: inherit; font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; }
-.mxt-ui .mxt-dp-d:hover { background: var(--mxt-sky-pale); color: var(--mxt-text); }
-.mxt-ui .mxt-dp-d[disabled] { background: none; color: #8a9bb0; cursor: not-allowed; }
-.mxt-ui .mxt-dp-d.is-today { box-shadow: inset 0 0 0 1px var(--mxt-primary); }
-.mxt-ui .mxt-dp-d.in-range { border-radius: 0; background: var(--mxt-sky-pale); }
-.mxt-ui .mxt-dp-d[aria-pressed="true"] { border-radius: 50%; background: var(--mxt-primary); color: #fff; font-weight: 700; }
-.mxt-ui .mxt-dp-d:focus-visible { outline: 3px solid var(--mxt-text); outline-offset: 1px; }
-dialog.mxt-dp-dlg { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: #fff; color: var(--mxt-text); }
-dialog.mxt-dp-dlg::backdrop { background: rgba(11, 37, 69, .5); }
-.mxt-dp-dlg .mxt-dp-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 20px; background: #fff; border-bottom: 1px solid var(--mxt-border); font-weight: 700; }
-.mxt-dp-dlg .mxt-dp-body { height: calc(100dvh - 61px); padding: 8px 16px 104px; overflow: auto; }
-.mxt-dp-dlg .mxt-dp-m { width: 100%; margin-bottom: 16px; }
-.mxt-dp-dlg table { width: 100%; }
-.mxt-dp-dlg th, .mxt-dp-dlg td { width: auto; height: 46px; }
-.mxt-ui.mxt-dp-dlg .mxt-dp-d { width: 100%; max-width: 52px; height: 44px; border-radius: 8px; }
-.mxt-ui.mxt-dp-dlg .mxt-dp-d[aria-pressed="true"] { border-radius: 8px; }
-.mxt-dp-dlg .mxt-dp-more { width: 100%; margin-bottom: 16px; }
-.mxt-dp-dlg .mxt-dp-foot { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--mxt-border); }
+/* Lịch chọn ngày (datepicker.js, DR-03): chuyển sang form-controls.css (dùng chung với lịch ngày sinh + dropdown). */
 
 /*# sourceURL=https://may-xanh-travel.vercel.app/wp-content/plugins/mxt-booking/assets/css/search-form.css */
 </style>
@@ -371,7 +619,7 @@ dialog.mxt-dp-dlg::backdrop { background: rgba(11, 37, 69, .5); }
 <figure class="wp-block-image size-full mxt-hero-img"><img width="1400" height="787" decoding="async" fetchpriority="high" sizes="(min-width: 1024px) 50vw, 100vw" srcset="/wp-content/uploads/2026/12/hero-wing-sunset.webp 1400w, /wp-content/uploads/2026/12/hero-wing-sunset-300x169.webp 300w, /wp-content/uploads/2026/12/hero-wing-sunset-1024x576.webp 1024w, /wp-content/uploads/2026/12/hero-wing-sunset-768x432.webp 768w, /wp-content/uploads/2026/12/hero-wing-sunset-600x337.webp 600w" src="/wp-content/uploads/2026/12/hero-wing-sunset.webp" alt="Cánh máy bay trên biển mây lúc hoàng hôn" class="wp-image-186"/></figure>
 
 
-<a class="mxt-hero-badge" href="/tim-chuyen/?trip=oneway&#038;from=HAN&#038;to=DAD&#038;date=2026-12-07&#038;adults=1&#038;children=0&#038;infants=0&#038;cabin=eco">
+<a class="mxt-hero-badge" href="/tim-chuyen/?trip=oneway&#038;from=HAN&#038;to=DAD&#038;date=2026-12-08&#038;adults=1&#038;children=0&#038;infants=0&#038;cabin=eco">
 							<svg class="mxt-ic" aria-hidden="true" focusable="false"><use href="#mxt-i-plane"></use></svg><span><strong>Giá tốt hôm nay</strong>
 							Hà Nội → Đà Nẵng từ 1.450.000 ₫							</span>
 						</a></div>
@@ -419,7 +667,7 @@ dialog.mxt-dp-dlg::backdrop { background: rgba(11, 37, 69, .5); }
 			<div class="mxt-sf-route">
 									<div class="mxt-field mxt-fr mxt-ac">
 						<label for="mxt-sf1-from">Điểm đi</label>
-						<div class="mxt-input-ic"><svg class="mxt-ic" aria-hidden="true" focusable="false"><use href="#mxt-i-plane-takeoff"></use></svg>							<select class="mxt-input" id="mxt-sf1-from" name="from" data-mxt-airport="from" data-placeholder="Chọn điểm đi">
+						<div class="mxt-input-ic"><svg class="mxt-ic" aria-hidden="true" focusable="false"><use href="#mxt-i-plane-takeoff"></use></svg>							<select class="mxt-input" id="mxt-sf1-from" name="from" data-mxt-fc="off" data-mxt-airport="from" data-placeholder="Chọn điểm đi">
 								<option value="">Chọn điểm đi</option>
 																	<option value="HAN" data-city="Hà Nội" selected='selected'>Hà Nội (HAN)</option>
 																	<option value="SGN" data-city="TP. Hồ Chí Minh">TP. Hồ Chí Minh (SGN)</option>
@@ -435,7 +683,7 @@ dialog.mxt-dp-dlg::backdrop { background: rgba(11, 37, 69, .5); }
 											<button class="mxt-sf-swap" type="button" aria-label="Đổi chiều điểm đi và điểm đến" hidden><svg class="mxt-ic" aria-hidden="true" focusable="false"><use href="#mxt-i-arrow-left-right"></use></svg></button>
 														<div class="mxt-field mxt-fr mxt-ac">
 						<label for="mxt-sf1-to">Điểm đến</label>
-						<div class="mxt-input-ic"><svg class="mxt-ic" aria-hidden="true" focusable="false"><use href="#mxt-i-plane-landing"></use></svg>							<select class="mxt-input" id="mxt-sf1-to" name="to" data-mxt-airport="to" data-placeholder="Chọn thành phố">
+						<div class="mxt-input-ic"><svg class="mxt-ic" aria-hidden="true" focusable="false"><use href="#mxt-i-plane-landing"></use></svg>							<select class="mxt-input" id="mxt-sf1-to" name="to" data-mxt-fc="off" data-mxt-airport="to" data-placeholder="Chọn thành phố">
 								<option value="">Chọn thành phố</option>
 																	<option value="HAN" data-city="Hà Nội">Hà Nội (HAN)</option>
 																	<option value="SGN" data-city="TP. Hồ Chí Minh">TP. Hồ Chí Minh (SGN)</option>
@@ -541,7 +789,7 @@ dialog.mxt-dp-dlg::backdrop { background: rgba(11, 37, 69, .5); }
 </div>
 
 
-<ul class="mxt-ui mxt-routes" data-mxt-routes><li><article class="mxt-rc mxt-reveal" data-route="HAN-SGN"><div class="mxt-zoom"><img src="/wp-content/plugins/mxt-booking/assets/img/routes/landmark-81-640.jpg" srcset="/wp-content/plugins/mxt-booking/assets/img/routes/landmark-81-320.jpg 320w, /wp-content/plugins/mxt-booking/assets/img/routes/landmark-81-640.jpg 640w" sizes="auto, (min-width: 1024px) 290px, (min-width: 768px) 140px, 112px" width="640" height="480" alt="" loading="lazy" decoding="async"></div><div class="mxt-rc-body"><span class="mxt-rc-code">HAN → SGN</span><h3 class="mxt-rc-title"><a class="mxt-stretch" href="/tim-chuyen/?trip=oneway&#038;from=HAN&#038;to=SGN&#038;date=2026-12-07&#038;adults=1&#038;children=0&#038;infants=0&#038;cabin=eco">Hà Nội → TP. Hồ Chí Minh</a></h3><span class="mxt-rc-meta">Bay thẳng · <span class="mxt-nowrap">2 giờ 5 phút</span></span><p class="mxt-rc-from"><small>từ</small> <strong class="mxt-price" data-mxt-from="1650000">1.650.000 ₫</strong></p><span class="mxt-rc-note">1 người lớn, đã gồm thuế phí</span></div></article></li><li><article class="mxt-rc mxt-reveal" data-route="SGN-DAD"><div class="mxt-zoom"><img src="/wp-content/plugins/mxt-booking/assets/img/routes/cau-rong-640.jpg" srcset="/wp-content/plugins/mxt-booking/assets/img/routes/cau-rong-320.jpg 320w, /wp-content/plugins/mxt-booking/assets/img/routes/cau-rong-640.jpg 640w" sizes="auto, (min-width: 1024px) 290px, (min-width: 768px) 140px, 112px" width="640" height="480" alt="" loading="lazy" decoding="async"></div><div class="mxt-rc-body"><span class="mxt-rc-code">SGN → DAD</span><h3 class="mxt-rc-title"><a class="mxt-stretch" href="/tim-chuyen/?trip=oneway&#038;from=SGN&#038;to=DAD&#038;date=2026-12-07&#038;adults=1&#038;children=0&#038;infants=0&#038;cabin=eco">TP. Hồ Chí Minh → Đà Nẵng</a></h3><span class="mxt-rc-meta">Bay thẳng · <span class="mxt-nowrap">1 giờ 25 phút</span></span><p class="mxt-rc-from"><small>từ</small> <strong class="mxt-price" data-mxt-from="1080000">1.080.000 ₫</strong></p><span class="mxt-rc-note">1 người lớn, đã gồm thuế phí</span></div></article></li><li><article class="mxt-rc mxt-reveal" data-route="HAN-DAD"><div class="mxt-zoom"><img src="/wp-content/plugins/mxt-booking/assets/img/routes/cau-vang-640.jpg" srcset="/wp-content/plugins/mxt-booking/assets/img/routes/cau-vang-320.jpg 320w, /wp-content/plugins/mxt-booking/assets/img/routes/cau-vang-640.jpg 640w" sizes="auto, (min-width: 1024px) 290px, (min-width: 768px) 140px, 112px" width="640" height="480" alt="" loading="lazy" decoding="async"></div><div class="mxt-rc-body"><span class="mxt-rc-code">HAN → DAD</span><h3 class="mxt-rc-title"><a class="mxt-stretch" href="/tim-chuyen/?trip=oneway&#038;from=HAN&#038;to=DAD&#038;date=2026-12-07&#038;adults=1&#038;children=0&#038;infants=0&#038;cabin=eco">Hà Nội → Đà Nẵng</a></h3><span class="mxt-rc-meta">Bay thẳng · <span class="mxt-nowrap">1 giờ 25 phút</span></span><p class="mxt-rc-from"><small>từ</small> <strong class="mxt-price" data-mxt-from="1450000">1.450.000 ₫</strong></p><span class="mxt-rc-note">1 người lớn, đã gồm thuế phí</span></div></article></li><li><article class="mxt-rc mxt-reveal" data-route="SGN-PQC"><div class="mxt-zoom"><img src="/wp-content/plugins/mxt-booking/assets/img/routes/phu-quoc-sunset-town-640.jpg" srcset="/wp-content/plugins/mxt-booking/assets/img/routes/phu-quoc-sunset-town-320.jpg 320w, /wp-content/plugins/mxt-booking/assets/img/routes/phu-quoc-sunset-town-640.jpg 640w" sizes="auto, (min-width: 1024px) 290px, (min-width: 768px) 140px, 112px" width="640" height="480" alt="" loading="lazy" decoding="async"></div><div class="mxt-rc-body"><span class="mxt-rc-code">SGN → PQC</span><h3 class="mxt-rc-title"><a class="mxt-stretch" href="/tim-chuyen/?trip=oneway&#038;from=SGN&#038;to=PQC&#038;date=2026-12-07&#038;adults=1&#038;children=0&#038;infants=0&#038;cabin=eco">TP. Hồ Chí Minh → Phú Quốc</a></h3><span class="mxt-rc-meta">Bay thẳng · <span class="mxt-nowrap">1 giờ</span></span><p class="mxt-rc-from"><small>từ</small> <strong class="mxt-price" data-mxt-from="1090000">1.090.000 ₫</strong></p><span class="mxt-rc-note">1 người lớn, đã gồm thuế phí</span></div></article></li><li><article class="mxt-rc mxt-reveal" data-route="HAN-CXR"><div class="mxt-zoom"><img src="/wp-content/plugins/mxt-booking/assets/img/routes/nha-trang-640.jpg" srcset="/wp-content/plugins/mxt-booking/assets/img/routes/nha-trang-320.jpg 320w, /wp-content/plugins/mxt-booking/assets/img/routes/nha-trang-640.jpg 640w" sizes="auto, (min-width: 1024px) 290px, (min-width: 768px) 140px, 112px" width="640" height="480" alt="" loading="lazy" decoding="async"></div><div class="mxt-rc-body"><span class="mxt-rc-code">HAN → CXR</span><h3 class="mxt-rc-title"><a class="mxt-stretch" href="/tim-chuyen/?trip=oneway&#038;from=HAN&#038;to=CXR&#038;date=2026-12-07&#038;adults=1&#038;children=0&#038;infants=0&#038;cabin=eco">Hà Nội → Nha Trang</a></h3><span class="mxt-rc-meta">Bay thẳng · <span class="mxt-nowrap">1 giờ 50 phút</span></span><p class="mxt-rc-from"><small>từ</small> <strong class="mxt-price" data-mxt-from="1470000">1.470.000 ₫</strong></p><span class="mxt-rc-note">1 người lớn, đã gồm thuế phí</span></div></article></li><li><article class="mxt-rc mxt-reveal" data-route="SGN-DLI"><div class="mxt-zoom"><img src="/wp-content/plugins/mxt-booking/assets/img/routes/da-lat-640.jpg" srcset="/wp-content/plugins/mxt-booking/assets/img/routes/da-lat-320.jpg 320w, /wp-content/plugins/mxt-booking/assets/img/routes/da-lat-640.jpg 640w" sizes="auto, (min-width: 1024px) 290px, (min-width: 768px) 140px, 112px" width="640" height="480" alt="" loading="lazy" decoding="async"></div><div class="mxt-rc-body"><span class="mxt-rc-code">SGN → DLI</span><h3 class="mxt-rc-title"><a class="mxt-stretch" href="/tim-chuyen/?trip=oneway&#038;from=SGN&#038;to=DLI&#038;date=2026-12-07&#038;adults=1&#038;children=0&#038;infants=0&#038;cabin=eco">TP. Hồ Chí Minh → Đà Lạt</a></h3><span class="mxt-rc-meta">Bay thẳng · <span class="mxt-nowrap">55 phút</span></span><p class="mxt-rc-from"><small>từ</small> <strong class="mxt-price" data-mxt-from="1080000">1.080.000 ₫</strong></p><span class="mxt-rc-note">1 người lớn, đã gồm thuế phí</span></div></article></li><li><article class="mxt-rc mxt-reveal" data-route="SGN-HAN"><div class="mxt-zoom"><img src="/wp-content/plugins/mxt-booking/assets/img/routes/hoan-kiem-640.jpg" srcset="/wp-content/plugins/mxt-booking/assets/img/routes/hoan-kiem-320.jpg 320w, /wp-content/plugins/mxt-booking/assets/img/routes/hoan-kiem-640.jpg 640w" sizes="auto, (min-width: 1024px) 290px, (min-width: 768px) 140px, 112px" width="640" height="480" alt="" loading="lazy" decoding="async"></div><div class="mxt-rc-body"><span class="mxt-rc-code">SGN → HAN</span><h3 class="mxt-rc-title"><a class="mxt-stretch" href="/tim-chuyen/?trip=oneway&#038;from=SGN&#038;to=HAN&#038;date=2026-12-07&#038;adults=1&#038;children=0&#038;infants=0&#038;cabin=eco">TP. Hồ Chí Minh → Hà Nội</a></h3><span class="mxt-rc-meta">Bay thẳng · <span class="mxt-nowrap">2 giờ 5 phút</span></span><p class="mxt-rc-from"><small>từ</small> <strong class="mxt-price" data-mxt-from="1650000">1.650.000 ₫</strong></p><span class="mxt-rc-note">1 người lớn, đã gồm thuế phí</span></div></article></li><li><article class="mxt-rc mxt-reveal" data-route="HPH-SGN"><div class="mxt-zoom"><img src="/wp-content/plugins/mxt-booking/assets/img/routes/ben-thanh-640.jpg" srcset="/wp-content/plugins/mxt-booking/assets/img/routes/ben-thanh-320.jpg 320w, /wp-content/plugins/mxt-booking/assets/img/routes/ben-thanh-640.jpg 640w" sizes="auto, (min-width: 1024px) 290px, (min-width: 768px) 140px, 112px" width="640" height="480" alt="" loading="lazy" decoding="async"></div><div class="mxt-rc-body"><span class="mxt-rc-code">HPH → SGN</span><h3 class="mxt-rc-title"><a class="mxt-stretch" href="/tim-chuyen/?trip=oneway&#038;from=HPH&#038;to=SGN&#038;date=2026-12-07&#038;adults=1&#038;children=0&#038;infants=0&#038;cabin=eco">Hải Phòng → TP. Hồ Chí Minh</a></h3><span class="mxt-rc-meta">Bay thẳng · <span class="mxt-nowrap">2 giờ 5 phút</span></span><p class="mxt-rc-from"><small>từ</small> <strong class="mxt-price" data-mxt-from="1450000">1.450.000 ₫</strong></p><span class="mxt-rc-note">1 người lớn, đã gồm thuế phí</span></div></article></li></ul></div>
+<ul class="mxt-ui mxt-routes" data-mxt-routes><li><article class="mxt-rc mxt-reveal" data-route="HAN-SGN"><div class="mxt-zoom"><img src="/wp-content/plugins/mxt-booking/assets/img/routes/landmark-81-640.jpg" srcset="/wp-content/plugins/mxt-booking/assets/img/routes/landmark-81-320.jpg 320w, /wp-content/plugins/mxt-booking/assets/img/routes/landmark-81-640.jpg 640w" sizes="auto, (min-width: 1024px) 290px, (min-width: 768px) 140px, 112px" width="640" height="480" alt="" loading="lazy" decoding="async"></div><div class="mxt-rc-body"><span class="mxt-rc-code">HAN → SGN</span><h3 class="mxt-rc-title"><a class="mxt-stretch" href="/tim-chuyen/?trip=oneway&#038;from=HAN&#038;to=SGN&#038;date=2026-12-08&#038;adults=1&#038;children=0&#038;infants=0&#038;cabin=eco">Hà Nội → TP. Hồ Chí Minh</a></h3><span class="mxt-rc-meta">Bay thẳng · <span class="mxt-nowrap">2 giờ 5 phút</span></span><p class="mxt-rc-from"><small>từ</small> <strong class="mxt-price" data-mxt-from="1650000">1.650.000 ₫</strong></p><span class="mxt-rc-note">1 người lớn, đã gồm thuế phí</span></div></article></li><li><article class="mxt-rc mxt-reveal" data-route="SGN-DAD"><div class="mxt-zoom"><img src="/wp-content/plugins/mxt-booking/assets/img/routes/cau-rong-640.jpg" srcset="/wp-content/plugins/mxt-booking/assets/img/routes/cau-rong-320.jpg 320w, /wp-content/plugins/mxt-booking/assets/img/routes/cau-rong-640.jpg 640w" sizes="auto, (min-width: 1024px) 290px, (min-width: 768px) 140px, 112px" width="640" height="480" alt="" loading="lazy" decoding="async"></div><div class="mxt-rc-body"><span class="mxt-rc-code">SGN → DAD</span><h3 class="mxt-rc-title"><a class="mxt-stretch" href="/tim-chuyen/?trip=oneway&#038;from=SGN&#038;to=DAD&#038;date=2026-12-08&#038;adults=1&#038;children=0&#038;infants=0&#038;cabin=eco">TP. Hồ Chí Minh → Đà Nẵng</a></h3><span class="mxt-rc-meta">Bay thẳng · <span class="mxt-nowrap">1 giờ 25 phút</span></span><p class="mxt-rc-from"><small>từ</small> <strong class="mxt-price" data-mxt-from="1080000">1.080.000 ₫</strong></p><span class="mxt-rc-note">1 người lớn, đã gồm thuế phí</span></div></article></li><li><article class="mxt-rc mxt-reveal" data-route="HAN-DAD"><div class="mxt-zoom"><img src="/wp-content/plugins/mxt-booking/assets/img/routes/cau-vang-640.jpg" srcset="/wp-content/plugins/mxt-booking/assets/img/routes/cau-vang-320.jpg 320w, /wp-content/plugins/mxt-booking/assets/img/routes/cau-vang-640.jpg 640w" sizes="auto, (min-width: 1024px) 290px, (min-width: 768px) 140px, 112px" width="640" height="480" alt="" loading="lazy" decoding="async"></div><div class="mxt-rc-body"><span class="mxt-rc-code">HAN → DAD</span><h3 class="mxt-rc-title"><a class="mxt-stretch" href="/tim-chuyen/?trip=oneway&#038;from=HAN&#038;to=DAD&#038;date=2026-12-08&#038;adults=1&#038;children=0&#038;infants=0&#038;cabin=eco">Hà Nội → Đà Nẵng</a></h3><span class="mxt-rc-meta">Bay thẳng · <span class="mxt-nowrap">1 giờ 25 phút</span></span><p class="mxt-rc-from"><small>từ</small> <strong class="mxt-price" data-mxt-from="1450000">1.450.000 ₫</strong></p><span class="mxt-rc-note">1 người lớn, đã gồm thuế phí</span></div></article></li><li><article class="mxt-rc mxt-reveal" data-route="SGN-PQC"><div class="mxt-zoom"><img src="/wp-content/plugins/mxt-booking/assets/img/routes/phu-quoc-sunset-town-640.jpg" srcset="/wp-content/plugins/mxt-booking/assets/img/routes/phu-quoc-sunset-town-320.jpg 320w, /wp-content/plugins/mxt-booking/assets/img/routes/phu-quoc-sunset-town-640.jpg 640w" sizes="auto, (min-width: 1024px) 290px, (min-width: 768px) 140px, 112px" width="640" height="480" alt="" loading="lazy" decoding="async"></div><div class="mxt-rc-body"><span class="mxt-rc-code">SGN → PQC</span><h3 class="mxt-rc-title"><a class="mxt-stretch" href="/tim-chuyen/?trip=oneway&#038;from=SGN&#038;to=PQC&#038;date=2026-12-08&#038;adults=1&#038;children=0&#038;infants=0&#038;cabin=eco">TP. Hồ Chí Minh → Phú Quốc</a></h3><span class="mxt-rc-meta">Bay thẳng · <span class="mxt-nowrap">1 giờ</span></span><p class="mxt-rc-from"><small>từ</small> <strong class="mxt-price" data-mxt-from="1090000">1.090.000 ₫</strong></p><span class="mxt-rc-note">1 người lớn, đã gồm thuế phí</span></div></article></li><li><article class="mxt-rc mxt-reveal" data-route="HAN-CXR"><div class="mxt-zoom"><img src="/wp-content/plugins/mxt-booking/assets/img/routes/nha-trang-640.jpg" srcset="/wp-content/plugins/mxt-booking/assets/img/routes/nha-trang-320.jpg 320w, /wp-content/plugins/mxt-booking/assets/img/routes/nha-trang-640.jpg 640w" sizes="auto, (min-width: 1024px) 290px, (min-width: 768px) 140px, 112px" width="640" height="480" alt="" loading="lazy" decoding="async"></div><div class="mxt-rc-body"><span class="mxt-rc-code">HAN → CXR</span><h3 class="mxt-rc-title"><a class="mxt-stretch" href="/tim-chuyen/?trip=oneway&#038;from=HAN&#038;to=CXR&#038;date=2026-12-08&#038;adults=1&#038;children=0&#038;infants=0&#038;cabin=eco">Hà Nội → Nha Trang</a></h3><span class="mxt-rc-meta">Bay thẳng · <span class="mxt-nowrap">1 giờ 50 phút</span></span><p class="mxt-rc-from"><small>từ</small> <strong class="mxt-price" data-mxt-from="1470000">1.470.000 ₫</strong></p><span class="mxt-rc-note">1 người lớn, đã gồm thuế phí</span></div></article></li><li><article class="mxt-rc mxt-reveal" data-route="SGN-DLI"><div class="mxt-zoom"><img src="/wp-content/plugins/mxt-booking/assets/img/routes/da-lat-640.jpg" srcset="/wp-content/plugins/mxt-booking/assets/img/routes/da-lat-320.jpg 320w, /wp-content/plugins/mxt-booking/assets/img/routes/da-lat-640.jpg 640w" sizes="auto, (min-width: 1024px) 290px, (min-width: 768px) 140px, 112px" width="640" height="480" alt="" loading="lazy" decoding="async"></div><div class="mxt-rc-body"><span class="mxt-rc-code">SGN → DLI</span><h3 class="mxt-rc-title"><a class="mxt-stretch" href="/tim-chuyen/?trip=oneway&#038;from=SGN&#038;to=DLI&#038;date=2026-12-08&#038;adults=1&#038;children=0&#038;infants=0&#038;cabin=eco">TP. Hồ Chí Minh → Đà Lạt</a></h3><span class="mxt-rc-meta">Bay thẳng · <span class="mxt-nowrap">55 phút</span></span><p class="mxt-rc-from"><small>từ</small> <strong class="mxt-price" data-mxt-from="1080000">1.080.000 ₫</strong></p><span class="mxt-rc-note">1 người lớn, đã gồm thuế phí</span></div></article></li><li><article class="mxt-rc mxt-reveal" data-route="SGN-HAN"><div class="mxt-zoom"><img src="/wp-content/plugins/mxt-booking/assets/img/routes/hoan-kiem-640.jpg" srcset="/wp-content/plugins/mxt-booking/assets/img/routes/hoan-kiem-320.jpg 320w, /wp-content/plugins/mxt-booking/assets/img/routes/hoan-kiem-640.jpg 640w" sizes="auto, (min-width: 1024px) 290px, (min-width: 768px) 140px, 112px" width="640" height="480" alt="" loading="lazy" decoding="async"></div><div class="mxt-rc-body"><span class="mxt-rc-code">SGN → HAN</span><h3 class="mxt-rc-title"><a class="mxt-stretch" href="/tim-chuyen/?trip=oneway&#038;from=SGN&#038;to=HAN&#038;date=2026-12-08&#038;adults=1&#038;children=0&#038;infants=0&#038;cabin=eco">TP. Hồ Chí Minh → Hà Nội</a></h3><span class="mxt-rc-meta">Bay thẳng · <span class="mxt-nowrap">2 giờ 5 phút</span></span><p class="mxt-rc-from"><small>từ</small> <strong class="mxt-price" data-mxt-from="1650000">1.650.000 ₫</strong></p><span class="mxt-rc-note">1 người lớn, đã gồm thuế phí</span></div></article></li><li><article class="mxt-rc mxt-reveal" data-route="HPH-SGN"><div class="mxt-zoom"><img src="/wp-content/plugins/mxt-booking/assets/img/routes/ben-thanh-640.jpg" srcset="/wp-content/plugins/mxt-booking/assets/img/routes/ben-thanh-320.jpg 320w, /wp-content/plugins/mxt-booking/assets/img/routes/ben-thanh-640.jpg 640w" sizes="auto, (min-width: 1024px) 290px, (min-width: 768px) 140px, 112px" width="640" height="480" alt="" loading="lazy" decoding="async"></div><div class="mxt-rc-body"><span class="mxt-rc-code">HPH → SGN</span><h3 class="mxt-rc-title"><a class="mxt-stretch" href="/tim-chuyen/?trip=oneway&#038;from=HPH&#038;to=SGN&#038;date=2026-12-08&#038;adults=1&#038;children=0&#038;infants=0&#038;cabin=eco">Hải Phòng → TP. Hồ Chí Minh</a></h3><span class="mxt-rc-meta">Bay thẳng · <span class="mxt-nowrap">2 giờ 5 phút</span></span><p class="mxt-rc-from"><small>từ</small> <strong class="mxt-price" data-mxt-from="1450000">1.450.000 ₫</strong></p><span class="mxt-rc-note">1 người lớn, đã gồm thuế phí</span></div></article></li></ul></div>
 </section>
 
 
@@ -865,7 +1113,7 @@ dialog.mxt-dp-dlg::backdrop { background: rgba(11, 37, 69, .5); }
 <p class="wp-block-paragraph">Mỗi thứ Năm một email ngắn: đường bay đang giảm giá và mã khuyến mãi mới. Huỷ đăng ký bất cứ lúc nào.</p>
 
 
-<div class="mxt-ui mxt-nl-form"><p class="mxt-alert mxt-alert-info mxt-static-note" role="note"><svg class="mxt-ic" aria-hidden="true" focusable="false"><use href="#mxt-i-info"></use></svg><span>Bản xem tĩnh: form này chỉ hoạt động ở bản WordPress đầy đủ của Mây Xanh Travel (xem README và video demo).</span></p><form class="mxt-nl-f" action="/wp-admin/admin-post.php" method="post" novalidate data-mxt-form="newsletter"><fieldset disabled class="mxt-fieldset"><legend class="mxt-sr-only">Đăng ký nhận ưu đãi qua email</legend><input type="hidden" name="action" value="mxt_newsletter"><input type="hidden" id="_mxt_nonce" name="_mxt_nonce" value="1a5e199293" /><input type="hidden" name="_mxt_return" value="/"><input type="hidden" name="mxt_tt" value="" data-mxt-tt><div class="mxt-hp" aria-hidden="true"><label for="mxt-newsletter-website">Để trống ô này</label><input type="text" id="mxt-newsletter-website" name="mxt_website" value="" tabindex="-1" autocomplete="off"></div><div class="mxt-row-form"><label class="mxt-sr-only" for="mxt-newsletter-email">Email của bạn</label><input class="mxt-input" id="mxt-newsletter-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" maxlength="100" required placeholder="Email của bạn" value="" aria-describedby="mxt-newsletter-email-err mxt-newsletter-note"><button class="mxt-btn mxt-btn-cta" type="submit">Đăng ký</button></div><p class="mxt-error-msg" id="mxt-newsletter-email-err" hidden><svg class="mxt-ic" aria-hidden="true" focusable="false"><use href="#mxt-i-alert"></use></svg><span></span></p><p class="mxt-nl-note" id="mxt-newsletter-note">Bản demo: email chỉ được lưu trong trang quản trị, không có bản tin nào được gửi đi.</p></fieldset></form></div>
+<div class="mxt-ui mxt-nl-form"><p class="mxt-alert mxt-alert-info mxt-static-note" role="note"><svg class="mxt-ic" aria-hidden="true" focusable="false"><use href="#mxt-i-info"></use></svg><span>Bản xem tĩnh: form này chỉ hoạt động ở bản WordPress đầy đủ của Mây Xanh Travel (xem README và video demo).</span></p><form class="mxt-nl-f" action="/wp-admin/admin-post.php" method="post" novalidate data-mxt-form="newsletter"><fieldset disabled class="mxt-fieldset"><legend class="mxt-sr-only">Đăng ký nhận ưu đãi qua email</legend><input type="hidden" name="action" value="mxt_newsletter"><input type="hidden" id="_mxt_nonce" name="_mxt_nonce" value="e5a1fe6de0" /><input type="hidden" name="_mxt_return" value="/"><input type="hidden" name="mxt_tt" value="" data-mxt-tt><div class="mxt-hp" aria-hidden="true"><label for="mxt-newsletter-website">Để trống ô này</label><input type="text" id="mxt-newsletter-website" name="mxt_website" value="" tabindex="-1" autocomplete="off"></div><div class="mxt-row-form"><label class="mxt-sr-only" for="mxt-newsletter-email">Email của bạn</label><input class="mxt-input" id="mxt-newsletter-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" maxlength="100" required placeholder="Email của bạn" value="" aria-describedby="mxt-newsletter-email-err mxt-newsletter-note"><button class="mxt-btn mxt-btn-cta" type="submit">Đăng ký</button></div><p class="mxt-error-msg" id="mxt-newsletter-email-err" hidden><svg class="mxt-ic" aria-hidden="true" focusable="false"><use href="#mxt-i-alert"></use></svg><span></span></p><p class="mxt-nl-note" id="mxt-newsletter-note">Bản demo: email chỉ được lưu trong trang quản trị, không có bản tin nào được gửi đi.</p></fieldset></form></div>
 </div>
 </div>
 </section>
@@ -930,8 +1178,13 @@ var kadenceConfig = {"screenReader":{"expand":"Child menu","expandOf":"Child men
 </script>
 <script id="kadence-navigation-js" src="/wp-content/themes/kadence/assets/js/navigation.min.js" async></script>
 <script data-wp-strategy="defer" defer id="mxt-child-js" src="/wp-content/themes/mxt-child/assets/js/theme.js"></script>
+<script id="mxt-form-controls-js-before">
+window.mxtFormControls = {"popupHost":"main"};
+//# sourceURL=mxt-form-controls-js-before
+</script>
+<script data-wp-strategy="defer" defer id="mxt-form-controls-js" src="/wp-content/plugins/mxt-booking/assets/js/form-controls.js"></script>
 <script id="mxt-datepicker-js-extra">
-var mxtCfg = {"today":"2026-12-06","maxDate":"2027-12-06","airports":[{"code":"HAN","city":"H\u00e0 N\u1ed9i","name":"S\u00e2n bay N\u1ed9i B\u00e0i (gi\u1ea3 l\u1eadp)"},{"code":"SGN","city":"TP. H\u1ed3 Ch\u00ed Minh","name":"S\u00e2n bay T\u00e2n S\u01a1n Nh\u1ea5t (gi\u1ea3 l\u1eadp)"},{"code":"DAD","city":"\u0110\u00e0 N\u1eb5ng","name":"S\u00e2n bay \u0110\u00e0 N\u1eb5ng (gi\u1ea3 l\u1eadp)"},{"code":"CXR","city":"Nha Trang","name":"S\u00e2n bay Cam Ranh (gi\u1ea3 l\u1eadp)"},{"code":"PQC","city":"Ph\u00fa Qu\u1ed1c","name":"S\u00e2n bay Ph\u00fa Qu\u1ed1c (gi\u1ea3 l\u1eadp)"},{"code":"HPH","city":"H\u1ea3i Ph\u00f2ng","name":"S\u00e2n bay C\u00e1t Bi (gi\u1ea3 l\u1eadp)"},{"code":"VCA","city":"C\u1ea7n Th\u01a1","name":"S\u00e2n bay C\u1ea7n Th\u01a1 (gi\u1ea3 l\u1eadp)"},{"code":"DLI","city":"\u0110\u00e0 L\u1ea1t","name":"S\u00e2n bay Li\u00ean Kh\u01b0\u01a1ng (gi\u1ea3 l\u1eadp)"}],"maxPax":"9","i18n":{"months":["Th\u00e1ng 1","Th\u00e1ng 2","Th\u00e1ng 3","Th\u00e1ng 4","Th\u00e1ng 5","Th\u00e1ng 6","Th\u00e1ng 7","Th\u00e1ng 8","Th\u00e1ng 9","Th\u00e1ng 10","Th\u00e1ng 11","Th\u00e1ng 12"],"weekdays":["Ch\u1ee7 Nh\u1eadt","Th\u1ee9 Hai","Th\u1ee9 Ba","Th\u1ee9 T\u01b0","Th\u1ee9 N\u0103m","Th\u1ee9 S\u00e1u","Th\u1ee9 B\u1ea3y"],"weekdaysMin":["T2","T3","T4","T5","T6","T7","CN"],"pickDate":"Ch\u1ecdn ng\u00e0y","pickDep":"Ch\u1ecdn ng\u00e0y \u0111i","pickRet":"Ch\u1ecdn ng\u00e0y v\u1ec1","dateHint":"G\u00f5 ng\u00e0y d\u1ea1ng dd/mm/yyyy ho\u1eb7c nh\u1ea5n ph\u00edm m\u0169i t\u00ean xu\u1ed1ng \u0111\u1ec3 m\u1edf l\u1ecbch.","prevMonth":"Th\u00e1ng tr\u01b0\u1edbc","nextMonth":"Th\u00e1ng sau","moreMonths":"Xem th\u00eam th\u00e1ng","close":"\u0110\u00f3ng","done":"Xong","noMatch":"Kh\u00f4ng c\u00f3 s\u00e2n bay ph\u00f9 h\u1ee3p","adults":"%d ng\u01b0\u1eddi l\u1edbn","children":"%d tr\u1ebb em","infants":"%d em b\u00e9","paxShort":"%d kh\u00e1ch","errFrom":"Vui l\u00f2ng ch\u1ecdn \u0111i\u1ec3m \u0111i.","errTo":"Vui l\u00f2ng ch\u1ecdn \u0111i\u1ec3m \u0111\u1ebfn.","errSame":"\u0110i\u1ec3m \u0111\u1ebfn ph\u1ea3i kh\u00e1c \u0111i\u1ec3m \u0111i.","errDate":"Vui l\u00f2ng ch\u1ecdn ng\u00e0y \u0111i.","errFormat":"Ng\u00e0y theo d\u1ea1ng dd/mm/yyyy, v\u00ed d\u1ee5 15/12/2026.","errPast":"Kh\u00f4ng th\u1ec3 ch\u1ecdn ng\u00e0y trong qu\u00e1 kh\u1ee9.","errFar":"Ch\u1ec9 t\u00ecm \u0111\u01b0\u1ee3c chuy\u1ebfn bay trong v\u00f2ng 365 ng\u00e0y t\u1edbi.","errRet":"Vui l\u00f2ng ch\u1ecdn ng\u00e0y v\u1ec1 ho\u1eb7c chuy\u1ec3n sang M\u1ed9t chi\u1ec1u.","errRetOrder":"Ng\u00e0y v\u1ec1 kh\u00f4ng \u0111\u01b0\u1ee3c tr\u01b0\u1edbc ng\u00e0y \u0111i.","errPaxMax":"M\u1ed7i \u0111\u1eb7t ch\u1ed7 t\u1ed1i \u0111a 9 h\u00e0nh kh\u00e1ch (t\u00ednh c\u1ea3 em b\u00e9).","errInfants":"S\u1ed1 em b\u00e9 kh\u00f4ng \u0111\u01b0\u1ee3c nhi\u1ec1u h\u01a1n s\u1ed1 ng\u01b0\u1eddi l\u1edbn (m\u1ed7i em b\u00e9 ng\u1ed3i c\u00f9ng m\u1ed9t ng\u01b0\u1eddi l\u1edbn).","errAdults":"C\u1ea7n \u00edt nh\u1ea5t 1 ng\u01b0\u1eddi l\u1edbn trong m\u1ed7i \u0111\u1eb7t ch\u1ed7."}};
+var mxtCfg = {"today":"2026-12-07","maxDate":"2027-12-07","airports":[{"code":"HAN","city":"H\u00e0 N\u1ed9i","name":"S\u00e2n bay N\u1ed9i B\u00e0i (gi\u1ea3 l\u1eadp)"},{"code":"SGN","city":"TP. H\u1ed3 Ch\u00ed Minh","name":"S\u00e2n bay T\u00e2n S\u01a1n Nh\u1ea5t (gi\u1ea3 l\u1eadp)"},{"code":"DAD","city":"\u0110\u00e0 N\u1eb5ng","name":"S\u00e2n bay \u0110\u00e0 N\u1eb5ng (gi\u1ea3 l\u1eadp)"},{"code":"CXR","city":"Nha Trang","name":"S\u00e2n bay Cam Ranh (gi\u1ea3 l\u1eadp)"},{"code":"PQC","city":"Ph\u00fa Qu\u1ed1c","name":"S\u00e2n bay Ph\u00fa Qu\u1ed1c (gi\u1ea3 l\u1eadp)"},{"code":"HPH","city":"H\u1ea3i Ph\u00f2ng","name":"S\u00e2n bay C\u00e1t Bi (gi\u1ea3 l\u1eadp)"},{"code":"VCA","city":"C\u1ea7n Th\u01a1","name":"S\u00e2n bay C\u1ea7n Th\u01a1 (gi\u1ea3 l\u1eadp)"},{"code":"DLI","city":"\u0110\u00e0 L\u1ea1t","name":"S\u00e2n bay Li\u00ean Kh\u01b0\u01a1ng (gi\u1ea3 l\u1eadp)"}],"maxPax":"9","i18n":{"months":["Th\u00e1ng 1","Th\u00e1ng 2","Th\u00e1ng 3","Th\u00e1ng 4","Th\u00e1ng 5","Th\u00e1ng 6","Th\u00e1ng 7","Th\u00e1ng 8","Th\u00e1ng 9","Th\u00e1ng 10","Th\u00e1ng 11","Th\u00e1ng 12"],"weekdays":["Ch\u1ee7 Nh\u1eadt","Th\u1ee9 Hai","Th\u1ee9 Ba","Th\u1ee9 T\u01b0","Th\u1ee9 N\u0103m","Th\u1ee9 S\u00e1u","Th\u1ee9 B\u1ea3y"],"weekdaysMin":["T2","T3","T4","T5","T6","T7","CN"],"pickDate":"Ch\u1ecdn ng\u00e0y","pickDep":"Ch\u1ecdn ng\u00e0y \u0111i","pickRet":"Ch\u1ecdn ng\u00e0y v\u1ec1","dayLabel":"%1$s, ng\u00e0y %2$s th\u00e1ng %3$s n\u0103m %4$s","pickDob":"Ch\u1ecdn ng\u00e0y sinh","changeDob":"\u0110\u1ed5i ng\u00e0y sinh, \u0111ang ch\u1ecdn %s","month":"Th\u00e1ng","year":"N\u0103m","dateHint":"G\u00f5 ng\u00e0y d\u1ea1ng dd/mm/yyyy ho\u1eb7c nh\u1ea5n ph\u00edm m\u0169i t\u00ean xu\u1ed1ng \u0111\u1ec3 m\u1edf l\u1ecbch.","prevMonth":"Th\u00e1ng tr\u01b0\u1edbc","nextMonth":"Th\u00e1ng sau","moreMonths":"Xem th\u00eam th\u00e1ng","close":"\u0110\u00f3ng","done":"Xong","noMatch":"Kh\u00f4ng c\u00f3 s\u00e2n bay ph\u00f9 h\u1ee3p","adults":"%d ng\u01b0\u1eddi l\u1edbn","children":"%d tr\u1ebb em","infants":"%d em b\u00e9","paxShort":"%d kh\u00e1ch","errFrom":"Vui l\u00f2ng ch\u1ecdn \u0111i\u1ec3m \u0111i.","errTo":"Vui l\u00f2ng ch\u1ecdn \u0111i\u1ec3m \u0111\u1ebfn.","errSame":"\u0110i\u1ec3m \u0111\u1ebfn ph\u1ea3i kh\u00e1c \u0111i\u1ec3m \u0111i.","errDate":"Vui l\u00f2ng ch\u1ecdn ng\u00e0y \u0111i.","errFormat":"Ng\u00e0y theo d\u1ea1ng dd/mm/yyyy, v\u00ed d\u1ee5 15/12/2026.","errPast":"Kh\u00f4ng th\u1ec3 ch\u1ecdn ng\u00e0y trong qu\u00e1 kh\u1ee9.","errFar":"Ch\u1ec9 t\u00ecm \u0111\u01b0\u1ee3c chuy\u1ebfn bay trong v\u00f2ng 365 ng\u00e0y t\u1edbi.","errRet":"Vui l\u00f2ng ch\u1ecdn ng\u00e0y v\u1ec1 ho\u1eb7c chuy\u1ec3n sang M\u1ed9t chi\u1ec1u.","errRetOrder":"Ng\u00e0y v\u1ec1 kh\u00f4ng \u0111\u01b0\u1ee3c tr\u01b0\u1edbc ng\u00e0y \u0111i.","errPaxMax":"M\u1ed7i \u0111\u1eb7t ch\u1ed7 t\u1ed1i \u0111a 9 h\u00e0nh kh\u00e1ch (t\u00ednh c\u1ea3 em b\u00e9).","errInfants":"S\u1ed1 em b\u00e9 kh\u00f4ng \u0111\u01b0\u1ee3c nhi\u1ec1u h\u01a1n s\u1ed1 ng\u01b0\u1eddi l\u1edbn (m\u1ed7i em b\u00e9 ng\u1ed3i c\u00f9ng m\u1ed9t ng\u01b0\u1eddi l\u1edbn).","errAdults":"C\u1ea7n \u00edt nh\u1ea5t 1 ng\u01b0\u1eddi l\u1edbn trong m\u1ed7i \u0111\u1eb7t ch\u1ed7."}};
 //# sourceURL=mxt-datepicker-js-extra
 </script>
 <script data-wp-strategy="defer" defer id="mxt-datepicker-js" src="/wp-content/plugins/mxt-booking/assets/js/datepicker.js"></script>

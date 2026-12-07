@@ -368,7 +368,8 @@
 			}
 		} );
 		d.addEventListener( 'pointerdown', function ( e ) {
-			if ( det.open && ! det.contains( e.target ) ) {
+			// Danh sách "Hạng ghế" (form-controls.js) nằm trong <body>: bấm vào đó không phải bấm ra ngoài hộp.
+			if ( det.open && ! det.contains( e.target ) && ! ( e.target.closest && e.target.closest( '.mxt-fc-pop' ) ) ) {
 				det.open = false;
 			}
 		} );

@@ -267,7 +267,9 @@ function mxt_core_register_assets() {
 	};
 
 	wp_register_style( 'mxt-forms', $url . 'css/forms.css', array(), $v( 'css/forms.css' ) );
-	wp_register_style( 'mxt-search-form', $url . 'css/search-form.css', array( 'mxt-forms' ), $v( 'css/search-form.css' ) );
+	// Dropdown + lịch theo giao diện (dùng chung): form-controls.js / datepicker.js. Xem docs/form-controls-ux.md.
+	wp_register_style( 'mxt-form-controls', $url . 'css/form-controls.css', array( 'mxt-forms' ), $v( 'css/form-controls.css' ) );
+	wp_register_style( 'mxt-search-form', $url . 'css/search-form.css', array( 'mxt-forms', 'mxt-form-controls' ), $v( 'css/search-form.css' ) );
 	wp_register_style( 'mxt-results', $url . 'css/results.css', array( 'mxt-search-form' ), $v( 'css/results.css' ) );
 	wp_register_style( 'mxt-checkout', $url . 'css/checkout.css', array( 'mxt-forms' ), $v( 'css/checkout.css' ) );
 
@@ -275,7 +277,9 @@ function mxt_core_register_assets() {
 		'in_footer' => true,
 		'strategy'  => 'defer',
 	);
-	wp_register_script( 'mxt-datepicker', $url . 'js/datepicker.js', array(), $v( 'js/datepicker.js' ), $defer );
+	wp_register_script( 'mxt-form-controls', $url . 'js/form-controls.js', array(), $v( 'js/form-controls.js' ), $defer );
+	wp_add_inline_script( 'mxt-form-controls', 'window.mxtFormControls = ' . wp_json_encode( mxt_core_form_controls_config() ) . ';', 'before' );
+	wp_register_script( 'mxt-datepicker', $url . 'js/datepicker.js', array( 'mxt-form-controls' ), $v( 'js/datepicker.js' ), $defer );
 	wp_register_script( 'mxt-search-form', $url . 'js/search-form.js', array( 'mxt-datepicker' ), $v( 'js/search-form.js' ), $defer );
 	wp_register_script( 'mxt-results', $url . 'js/results.js', array( 'mxt-search-form' ), $v( 'js/results.js' ), $defer );
 	wp_register_script( 'mxt-passenger-form', $url . 'js/passenger-form.js', array(), $v( 'js/passenger-form.js' ), $defer );
@@ -370,6 +374,13 @@ function mxt_core_js_config() {
 			'pickDate'    => __( 'Chọn ngày', 'mxt' ),
 			'pickDep'     => __( 'Chọn ngày đi', 'mxt' ),
 			'pickRet'     => __( 'Chọn ngày về', 'mxt' ),
+			/* translators: 1: thứ, 2: ngày, 3: tháng, 4: năm (số, không thêm số 0). */
+			'dayLabel'    => __( '%1$s, ngày %2$s tháng %3$s năm %4$s', 'mxt' ),
+			'pickDob'     => __( 'Chọn ngày sinh', 'mxt' ),
+			/* translators: %s: ngày sinh đang chọn, vd "Thứ Bảy, 05/09/2015". */
+			'changeDob'   => __( 'Đổi ngày sinh, đang chọn %s', 'mxt' ),
+			'month'       => __( 'Tháng', 'mxt' ),
+			'year'        => __( 'Năm', 'mxt' ),
 			'dateHint'    => __( 'Gõ ngày dạng dd/mm/yyyy hoặc nhấn phím mũi tên xuống để mở lịch.', 'mxt' ),
 			'prevMonth'   => __( 'Tháng trước', 'mxt' ),
 			'nextMonth'   => __( 'Tháng sau', 'mxt' ),
@@ -414,6 +425,8 @@ function mxt_core_enqueue( $group ) {
 			break;
 		case 'passengers':
 			wp_enqueue_style( 'mxt-forms' );
+			wp_enqueue_style( 'mxt-form-controls' );
+			wp_enqueue_script( 'mxt-datepicker' ); // Nút lịch ngày sinh (kéo theo form-controls.js cho ô tháng/năm).
 			wp_enqueue_script( 'mxt-passenger-form' );
 			if ( ! mxt_is_static_export() ) {
 				wp_enqueue_script( 'mxt-form-stamp' );
@@ -423,6 +436,37 @@ function mxt_core_enqueue( $group ) {
 			wp_enqueue_style( 'mxt-search-form' );
 			wp_enqueue_script( 'mxt-search-form' );
 	}
+}
+
+/**
+ * Cấu hình cho form-controls.js (window.mxtFormControls, in trước script).
+ *
+ * `popupHost` = selector nơi đặt danh sách dropdown + popover lịch (datepicker.js dùng chung): 'main' giữ popup
+ * trong landmark (axe "region"). <main id="inner-wrap"> của Kadence static, không overflow/transform nên không cắt
+ * popup; chuỗi rỗng = <body>.
+ *
+ * @return array
+ */
+function mxt_core_form_controls_config() {
+	/**
+	 * Lọc cấu hình dropdown / lịch.
+	 *
+	 * @param array $config popupHost.
+	 */
+	return (array) apply_filters( 'mxt_core_form_controls_config', array( 'popupHost' => 'main' ) );
+}
+
+/**
+ * Nạp dropdown theo giao diện (form có <select> nhưng không có ô ngày, vd. form liên hệ). Gọi lại nhiều lần vô hại.
+ *
+ * @return void
+ */
+function mxt_core_form_controls_enqueue() {
+	if ( ! wp_script_is( 'mxt-form-controls', 'registered' ) ) {
+		return;
+	}
+	wp_enqueue_style( 'mxt-form-controls' );
+	wp_enqueue_script( 'mxt-form-controls' );
 }
 
 /**

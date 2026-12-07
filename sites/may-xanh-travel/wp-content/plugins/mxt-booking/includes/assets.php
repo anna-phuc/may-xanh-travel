@@ -51,9 +51,10 @@ function mxt_core_inline_small_styles() {
 		return;
 	}
 	$files = array(
-		'mxt-forms'       => 'forms.css',
-		'mxt-search-form' => 'search-form.css',
-		'mxt-routes'      => 'routes.css',
+		'mxt-forms'         => 'forms.css',
+		'mxt-form-controls' => 'form-controls.css',
+		'mxt-search-form'   => 'search-form.css',
+		'mxt-routes'        => 'routes.css',
 	);
 	foreach ( $files as $handle => $file ) {
 		if ( wp_style_is( $handle, 'enqueued' ) || wp_style_is( $handle, 'registered' ) ) {
@@ -64,13 +65,13 @@ function mxt_core_inline_small_styles() {
 add_action( 'wp_enqueue_scripts', 'mxt_core_inline_small_styles', 100 );
 
 /**
- * Giới hạn tổng số byte CSS được in thẳng (mặc định core 20 000) → đủ cho CSS form + tìm chuyến + đường bay
- * phổ biến + font (khoảng 39 KB chưa nén); main.css của theme vẫn là tệp riêng để trình duyệt cache.
+ * Giới hạn tổng số byte CSS được in thẳng (mặc định core 20 000) → đủ cho CSS form + dropdown/lịch + tìm chuyến
+ * + đường bay phổ biến + font (khoảng 48 KB chưa nén); main.css của theme vẫn là tệp riêng để trình duyệt cache.
  *
  * @return int
  */
 function mxt_core_inline_styles_limit() {
-	return 40000;
+	return 52000;
 }
 add_filter( 'styles_inline_size_limit', 'mxt_core_inline_styles_limit' );
 

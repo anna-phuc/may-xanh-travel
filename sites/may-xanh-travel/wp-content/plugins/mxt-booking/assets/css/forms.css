@@ -101,6 +101,10 @@
 @media (min-width: 768px) { .mxt-ui .mxt-grid-2 { grid-template-columns: 1fr 1fr; } }
 .mxt-ui .mxt-check { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 20px; font-size: 16px; }
 .mxt-ui .mxt-check input { width: 24px; height: 24px; margin: 1px 0 0; flex: none; accent-color: var(--mxt-primary); }
+/* Picker native (select trên điện thoại/tablet, lịch/thanh cuộn của trình duyệt) luôn sáng, theo màu chính –
+   kể cả khi hệ điều hành ở chế độ tối (Chrome macOS vẽ popup <select> theo dark mode). Desktop dùng form-controls.js. */
+.mxt-ui, .mxt-ui form, .mxt-dp, .mxt-dp-dlg, .mxt-fc-pop { color-scheme: only light; }
+.mxt-ui form, form.mxt-ui, .mxt-dp-dlg { accent-color: var(--mxt-primary-dark); }
 .mxt-ui .mxt-check label { margin: 0; font-weight: 400; }
 .mxt-ui .mxt-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 

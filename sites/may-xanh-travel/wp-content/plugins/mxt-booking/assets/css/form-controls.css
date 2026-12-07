@@ -1,0 +1,239 @@
+/*
+ * Mây Xanh – dropdown theo giao diện (assets/js/form-controls.js, port từ bản mẫu AKD – docs/form-controls-ux.md)
+ * + lịch chọn ngày (assets/js/datepicker.js: tìm chuyến DR-03 + ngày sinh). Hai loại popup dùng CHUNG token bên dưới:
+ * nền trắng, viền --mxt-border, bo 12 px, bóng panel, mở dưới ô / lật lên, fade + trượt 6 px 140 ms, luôn sáng.
+ * Popup nằm trong <body> (ngoài .mxt-ui của form) nên tự khai báo chữ, font, màu.
+ */
+.mxt-fc-select,
+.mxt-fc-pop,
+.mxt-dp,
+.mxt-dp-dlg,
+.mxt-dp-field {
+	--mxt-fc-accent: var(--mxt-primary, #0b66c3);            /* ngày đã chọn (chữ trắng 5,6:1) */
+	--mxt-fc-accent-strong: var(--mxt-primary-dark, #084e97); /* dấu ✓, chữ mục đã chọn, icon, nút tháng */
+	--mxt-fc-on-accent: #fff;
+	--mxt-fc-hover: var(--mxt-sky-pale, #dcebfa);             /* hover / mục đang sáng (giống gợi ý sân bay) */
+	--mxt-fc-bg: var(--mxt-surface, #fff);
+	--mxt-fc-text: var(--mxt-text, #0b2545);
+	--mxt-fc-muted: var(--mxt-muted, #4a5d73);
+	--mxt-fc-border: var(--mxt-border, #d5e2f0);
+	--mxt-fc-border-strong: var(--mxt-border-strong, #7a8ca3);
+	--mxt-fc-focus: var(--mxt-text, #0b2545);                 /* vòng focus navy 3 px (design.md) */
+	--mxt-fc-radius: var(--mxt-r-sm, 8px);
+	--mxt-fc-radius-pop: var(--mxt-r-md, 12px);
+	--mxt-fc-shadow: var(--mxt-sh-panel, 0 12px 40px rgba(11, 37, 69, .18));
+	--mxt-fc-font: var(--mxt-font, 'Be Vietnam Pro', system-ui, sans-serif);
+	--mxt-fc-ease: cubic-bezier(.2, .7, .2, 1);
+	--mxt-fc-z: 9990;
+	color-scheme: only light;
+}
+
+/* ---------- A. Dropdown: khung, ô combobox, select thật ẩn ---------- */
+.mxt-fc-select { position: relative; }
+.mxt-fc-select > select.mxt-fc-native {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+.mxt-fc-select > .mxt-fc-select__button.mxt-fc-select__button {
+	position: relative;
+	display: flex;
+	align-items: center;
+	padding-right: 44px;
+	background: var(--mxt-fc-bg);
+	color: var(--mxt-fc-text);
+	text-align: left;
+	cursor: pointer;
+	user-select: none;
+	-webkit-user-select: none;
+}
+.mxt-fc-select__value { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mxt-fc-select__button.is-placeholder .mxt-fc-select__value { color: #5f7188; } /* = placeholder của .mxt-input */
+/* Mũi tên cùng màu chữ, lật khi mở (giống mũi tên của select.mxt-input). */
+.mxt-fc-select__button::after {
+	content: "";
+	position: absolute;
+	right: 12px;
+	top: 50%;
+	width: 24px;
+	height: 24px;
+	margin-top: -12px;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+	transition: transform .15s var(--mxt-fc-ease);
+}
+.mxt-fc-select.is-open .mxt-fc-select__button::after { transform: rotate(180deg); }
+/* Focus = các ô khác (navy 3 px, offset 2 px), cả khi focus bằng chuột như ô nhập. */
+.mxt-fc-select > .mxt-fc-select__button.mxt-fc-select__button[role="combobox"]:focus {
+	outline: 3px solid var(--mxt-fc-focus);
+	outline-offset: 2px;
+	border-color: var(--mxt-fc-focus);
+	box-shadow: none;
+}
+.mxt-fc-select > .mxt-fc-select__button[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }
+/* Ô hạng ghế trong hộp số khách (search-form.css cho select.mxt-input cùng chỗ). */
+.mxt-sf .mxt-pax-cabin .mxt-fc-select { flex: none; }
+.mxt-sf .mxt-pax-cabin .mxt-fc-select__button.mxt-fc-select__button { width: auto; min-width: 190px; min-height: 48px; }
+@media (max-width: 767px) {
+	.mxt-sf .mxt-field.mxt-fr .mxt-pax-cabin .mxt-fc-select__button.mxt-fc-select__button { min-height: 44px; padding-right: 32px; }
+	.mxt-sf .mxt-field.mxt-fr .mxt-pax-cabin .mxt-fc-select__button::after { right: 0; }
+}
+
+/* ---------- Popup dùng chung (danh sách + lịch desktop) ---------- */
+.mxt-fc-pop,
+.mxt-dp {
+	position: absolute;
+	z-index: var(--mxt-fc-z);
+	box-sizing: border-box;
+	margin: 0;
+	background: var(--mxt-fc-bg);
+	color: var(--mxt-fc-text);
+	border: 1px solid var(--mxt-fc-border);
+	border-radius: var(--mxt-fc-radius-pop);
+	box-shadow: var(--mxt-fc-shadow);
+	font-family: var(--mxt-fc-font);
+	font-size: 16px;
+	line-height: 1.4;
+	text-align: left;
+}
+.mxt-dp { z-index: calc(var(--mxt-fc-z) - 1); } /* danh sách tháng/năm của lịch ngày sinh nổi trên lịch */
+.mxt-fc-pop[hidden] { display: none; }
+/* Hiệu ứng mở (chạy lại mỗi lần hiện vì popup trở về từ display:none / vừa được tạo). */
+.mxt-fc-pop:not([hidden]),
+.mxt-dp { animation: mxt-fc-in .14s var(--mxt-fc-ease); }
+.mxt-fc-pop.is-above:not([hidden]),
+.mxt-dp.is-above { animation-name: mxt-fc-in-up; }
+@keyframes mxt-fc-in { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes mxt-fc-in-up { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- Danh sách ---------- */
+.mxt-fc-listbox {
+	width: max-content;
+	max-width: min(360px, calc(100vw - 16px));
+	max-height: 320px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 6px;
+	outline: 0;
+}
+.mxt-fc-option {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	padding: 10px 12px;
+	border-radius: var(--mxt-fc-radius);
+	cursor: pointer;
+	color: var(--mxt-fc-text);
+	font-size: 17px;
+}
+.mxt-fc-option__check { flex: none; width: 18px; height: 18px; }
+.mxt-fc-option[aria-selected="true"] { font-weight: 600; color: var(--mxt-fc-accent-strong); }
+.mxt-fc-option[aria-selected="true"] .mxt-fc-option__check {
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+}
+.mxt-fc-option.is-placeholder { color: var(--mxt-fc-muted); }
+/* Mục đang sáng (chuột trỏ / phím mũi tên): nền xanh nhạt; bằng phím có thêm viền navy. */
+.mxt-fc-option.is-active { background: var(--mxt-fc-hover); }
+.mxt-fc-listbox[data-input="keyboard"] .mxt-fc-option.is-active { box-shadow: inset 0 0 0 2px var(--mxt-fc-focus); }
+.mxt-fc-option[aria-disabled="true"] { color: var(--mxt-fc-muted); opacity: .55; cursor: not-allowed; background: none; }
+.mxt-fc-group + .mxt-fc-group,
+.mxt-fc-option + .mxt-fc-group { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--mxt-fc-border); }
+.mxt-fc-group__label { padding: 6px 12px; font-size: 16px; font-weight: 600; color: var(--mxt-fc-muted); }
+
+/* ---------- B. Lịch (datepicker.js) ---------- */
+.mxt-dp { display: flex; gap: 28px; max-width: calc(100vw - 16px); padding: 16px 20px 20px; }
+.mxt-dp-m { width: 292px; }
+.mxt-dp-h { display: flex; align-items: center; justify-content: space-between; height: 44px; margin-bottom: 4px; }
+.mxt-dp-h strong { font-size: 17px; }
+.mxt-ui .mxt-dp-nav { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: none; color: var(--mxt-fc-accent-strong); font-size: 24px; line-height: 1; cursor: pointer; }
+.mxt-ui .mxt-dp-nav:hover { background: var(--mxt-fc-hover); color: var(--mxt-fc-accent-strong); }
+.mxt-ui .mxt-dp-nav[disabled] { visibility: hidden; }
+.mxt-ui .mxt-dp-nav:focus-visible { outline: 3px solid var(--mxt-fc-focus); outline-offset: 1px; }
+.mxt-dp table { width: auto; margin: 0 auto; border: 0; border-collapse: collapse; table-layout: fixed; background: none; }
+.mxt-dp th, .mxt-dp td { width: 40px; height: 40px; padding: 1px 0; border: 0; background: none; text-align: center; vertical-align: middle; }
+.mxt-dp th { font-size: 16px; font-weight: 600; color: var(--mxt-fc-muted); }
+.mxt-ui .mxt-dp-d { width: 40px; height: 40px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: none; color: var(--mxt-fc-text); font: inherit; font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; }
+.mxt-ui .mxt-dp-d:hover { background: var(--mxt-fc-hover); color: var(--mxt-fc-text); }
+.mxt-ui .mxt-dp-d[disabled] { background: none; color: #8a9bb0; cursor: not-allowed; }
+.mxt-ui .mxt-dp-d.is-today { box-shadow: inset 0 0 0 1px var(--mxt-fc-accent); }
+.mxt-ui .mxt-dp-d.in-range { border-radius: 0; background: var(--mxt-fc-hover); }
+.mxt-ui .mxt-dp-d[aria-pressed="true"] { border-radius: 50%; background: var(--mxt-fc-accent); color: var(--mxt-fc-on-accent); font-weight: 700; }
+.mxt-ui .mxt-dp-d:focus-visible { outline: 3px solid var(--mxt-fc-focus); outline-offset: 1px; }
+
+/* Lịch ngày sinh: 1 tháng, thanh [‹] [Tháng ▾] [Năm ▾] [›]. */
+.mxt-dp.mxt-dp--dob { display: block; width: 340px; padding: 12px 16px 16px; }
+.mxt-dp--dob .mxt-dp-h { gap: 4px; height: auto; margin-bottom: 8px; }
+.mxt-dp--dob .mxt-dp-sels { display: flex; flex: 1 1 auto; gap: 6px; min-width: 0; }
+.mxt-dp--dob .mxt-dp-sels > * { min-width: 0; }
+.mxt-dp--dob .mxt-dp-sels > :first-child { flex: 1 1 auto; }
+.mxt-dp--dob .mxt-dp-sels > :last-child { flex: 0 0 92px; }
+.mxt-dp--dob .mxt-dp-sel.mxt-input,
+.mxt-dp--dob .mxt-dp-sels .mxt-fc-select__button.mxt-fc-select__button { min-height: 44px; padding: 0 28px 0 10px; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mxt-dp--dob select.mxt-dp-sel.mxt-input { width: 100%; background-position: right 4px center; }
+.mxt-dp--dob .mxt-fc-select__button::after { right: 4px; }
+.mxt-dp--dob .mxt-dp-m { width: 100%; }
+.mxt-dp--dob table { width: 100%; }
+.mxt-dp--dob th, .mxt-dp--dob td { width: auto; }
+
+/* Ô ngày sinh: nút lịch 44 × 44 trong ô, bên phải. */
+.mxt-ui .mxt-dp-field { position: relative; }
+.mxt-ui .mxt-dp-field > .mxt-input { padding-right: 56px; }
+.mxt-ui .mxt-dp-field > .mxt-dp-toggle {
+	position: absolute;
+	top: 50%;
+	right: 4px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	margin: -22px 0 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--mxt-fc-radius);
+	background: transparent;
+	box-shadow: none;
+	color: var(--mxt-fc-accent-strong);
+	cursor: pointer;
+	transition: background-color .15s var(--mxt-fc-ease);
+}
+.mxt-ui .mxt-dp-field > .mxt-dp-toggle:is(:hover, :focus) { background: var(--mxt-fc-hover); color: var(--mxt-fc-accent-strong); }
+.mxt-ui .mxt-dp-field > .mxt-dp-toggle:focus-visible { outline: 3px solid var(--mxt-fc-focus); outline-offset: 0; }
+.mxt-ui .mxt-dp-field > .mxt-dp-toggle .mxt-ic { width: 22px; height: 22px; stroke-width: 1.75; }
+
+/* < 768: lịch tìm chuyến là <dialog> toàn màn hình. */
+dialog.mxt-dp-dlg { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: #fff; color: var(--mxt-fc-text); }
+dialog.mxt-dp-dlg::backdrop { background: rgba(11, 37, 69, .5); }
+.mxt-dp-dlg .mxt-dp-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 20px; background: #fff; border-bottom: 1px solid var(--mxt-fc-border); font-weight: 700; }
+.mxt-dp-dlg .mxt-dp-body { height: calc(100dvh - 61px); padding: 8px 16px 104px; overflow: auto; }
+.mxt-dp-dlg .mxt-dp-m { width: 100%; margin-bottom: 16px; }
+.mxt-dp-dlg table { width: 100%; }
+.mxt-dp-dlg th, .mxt-dp-dlg td { width: auto; height: 46px; }
+.mxt-ui.mxt-dp-dlg .mxt-dp-d { width: 100%; max-width: 52px; height: 44px; border-radius: 8px; }
+.mxt-ui.mxt-dp-dlg .mxt-dp-d[aria-pressed="true"] { border-radius: 8px; }
+.mxt-dp-dlg .mxt-dp-more { width: 100%; margin-bottom: 16px; }
+.mxt-dp-dlg .mxt-dp-foot { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--mxt-fc-border); }
+
+@media (prefers-reduced-motion: reduce) {
+	.mxt-fc-pop:not([hidden]),
+	.mxt-fc-pop.is-above:not([hidden]),
+	.mxt-dp,
+	.mxt-dp.is-above { animation: none; }
+	.mxt-fc-select__button::after,
+	.mxt-ui .mxt-dp-field > .mxt-dp-toggle { transition: none; }
+}
+
+@media (forced-colors: active) {
+	.mxt-fc-option.is-active,
+	.mxt-ui .mxt-dp-d[aria-pressed="true"] { outline: 2px solid Highlight; }
+	.mxt-fc-select__button::after,
+	.mxt-fc-option[aria-selected="true"] .mxt-fc-option__check { background: CanvasText; }
+}

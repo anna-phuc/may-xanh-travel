@@ -224,7 +224,7 @@ function mxt_render_search_form( array $args = array() ) {
 					<div class="<?php echo esc_attr( $field_cls( $field, 'mxt-field mxt-fr mxt-ac' ) ); ?>">
 						<label for="<?php echo esc_attr( $id . '-' . $field ); ?>"><?php echo esc_html( $meta[0] ); ?></label>
 						<div class="mxt-input-ic"><?php echo mxt_icon( $meta[1] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG tĩnh đã escape trong mxt_icon(). ?>
-							<select class="mxt-input" id="<?php echo esc_attr( $id . '-' . $field ); ?>" name="<?php echo esc_attr( $field ); ?>" data-mxt-airport="<?php echo esc_attr( $field ); ?>" data-placeholder="<?php echo esc_attr( $meta[2] ); ?>"<?php echo $err_attr( $field ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- thuộc tính đã escape. ?>>
+							<select class="mxt-input" id="<?php echo esc_attr( $id . '-' . $field ); ?>" name="<?php echo esc_attr( $field ); ?>" data-mxt-fc="off" data-mxt-airport="<?php echo esc_attr( $field ); ?>" data-placeholder="<?php echo esc_attr( $meta[2] ); ?>"<?php echo $err_attr( $field ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- thuộc tính đã escape. ?>>
 								<option value=""><?php echo esc_html( $meta[2] ); ?></option>
 								<?php foreach ( mxt_airports() as $code => $airport ) : ?>
 									<option value="<?php echo esc_attr( $code ); ?>" data-city="<?php echo esc_attr( $airport['city'] ); ?>"<?php selected( $code, $q[ $field ] ); ?>><?php echo esc_html( $airport['city'] . ' (' . $code . ')' ); ?></option>

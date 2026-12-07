@@ -188,6 +188,7 @@ add_action( 'admin_post_mxt_contact', 'mxt_core_handle_contact' );
  */
 function mxt_core_contact_shortcode() {
 	mxt_form_enqueue();
+	mxt_core_form_controls_enqueue(); // Ô "Chủ đề": dropdown theo giao diện.
 	$form   = 'contact';
 	$state  = mxt_form_state( $form );
 	$static = mxt_is_static_export();
